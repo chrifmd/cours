@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chimie Terminale - Acides & Bases : Loi d'Action de Masse & Évolution Spontanée</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        /* 3D Flip Card Effect */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        .card-inner {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-inner.flipped {
+            transform: rotateY(180deg);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header Section -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Programme Tunisien</span>
+                    <span class="bg-slate-100 text-slate-700 text-xs font-semibold px-2.5 py-1 rounded-full">Terminale Chimie</span>
+                </div>
+                <h1 class="text-2xl font-extrabold text-slate-900 mt-1">Reactions Acide-Base & Évolution Spontanee</h1>
+                <p class="text-sm text-slate-500">Constante d'acidite Kₐ, pKₐ, Force des couples & Critere d'evolution πᵢ vs K</p>
+            </div>
+            <!-- Navigation Tabs -->
+            <div class="flex bg-slate-100 p-1 rounded-xl gap-1 overflow-x-auto">
+                <button id="tab-btn-cours" onclick="switchTab('cours')" class="px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 bg-white text-indigo-600 shadow-sm whitespace-nowrap">
+                    📖 Fiche de Cours
+                </button>
+                <button id="tab-btn-simu" onclick="switchTab('simu')" class="px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900 whitespace-nowrap">
+                    🧪 Simulateur Acide-Base
+                </button>
+                <button id="tab-btn-exos" onclick="switchTab('exos')" class="px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900 whitespace-nowrap">
+                    ✏️ 4 Exercices Bac Corriges
+                </button>
+                <button id="tab-btn-flashcards" onclick="switchTab('flashcards')" class="px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900 whitespace-nowrap">
+                    🎴 Flashcards (10)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8">
+
+        <!-- TAB 1: FICHE DE COURS -->
+        <div id="tab-cours" class="space-y-6">
+
+            <!-- Focus Banner -->
+            <div class="bg-gradient-to-r from-emerald-50 to-indigo-50 border border-emerald-200 rounded-2xl p-5 text-emerald-950">
+                <div class="flex items-start gap-3">
+                    <div class="bg-emerald-600 text-white p-2.5 rounded-xl text-xl flex-shrink-0 mt-0.5">⚗️</div>
+                    <div>
+                        <h3 class="font-bold text-emerald-950 text-base">Reaction Acide-Base Modèle (Transfert de Proton H⁺)</h3>
+                        <p class="text-sm text-emerald-900 mt-1">
+                            Dans le programme tunisien de Terminale, l'interaction entre deux couples acide-base A₁H / A₁⁻ et A₂H / A₂⁻ s'ecrit :
+                        </p>
+                        <div class="bg-white/90 backdrop-blur-sm border border-emerald-200 rounded-xl px-4 py-3 mt-3 text-center text-slate-900 font-extrabold text-base shadow-sm">
+                            A₁H + A₂⁻ &nbsp;⇌&nbsp; A₁⁻ + A₂H &nbsp;&nbsp;(Sens 1 direct / Sens 2 inverse)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 1: Definition de Brönsted & Couples -->
+            <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+                    <span class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-sm">1</span>
+                    <h2 class="text-lg font-bold text-slate-900">1. Définition de Brönsted & Couples Acide/Base</h2>
+                </div>
+
+                <div class="text-slate-700 space-y-3 leading-relaxed text-sm">
+                    <ul class="space-y-2">
+                        <li class="flex items-start gap-2">
+                            <span class="text-emerald-600 font-bold">•</span>
+                            <span><strong>Acide (selon Brönsted) :</strong> Espèce chimique capable de céder au moins un proton H⁺. Exemple : CH₃COOH ⇌ CH₃COO⁻ + H⁺.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-emerald-600 font-bold">•</span>
+                            <span><strong>Base (selon Brönsted) :</strong> Espèce chimique capable de capter au moins un proton H⁺. Exemple : NH₃ + H⁺ ⇌ NH₄⁺.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-emerald-600 font-bold">•</span>
+                            <span><strong>Couples de référence de l'eau :</strong>
+                                <ul class="pl-4 mt-1 space-y-1 text-xs text-slate-600">
+                                    <li>- Couple H₃O⁺ / H₂O (H₃O⁺ est l'acide le plus fort dans l'eau, pKₐ = -1,74).</li>
+                                    <li>- Couple H₂O / OH⁻ (OH⁻ est la base la plus forte dans l'eau, pKₐ = 14,0 à 25°C).</li>
+                                </ul>
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Card 2: Constante d'acidite Ka et pKa -->
+            <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+                    <span class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-sm">2</span>
+                    <h2 class="text-lg font-bold text-slate-900">2. Constante d'Acidité Kₐ & pKₐ d'un Couple AH / A⁻</h2>
+                </div>
+
+                <div class="text-slate-700 space-y-3 leading-relaxed text-sm">
+                    <p>
+                        Pour la réaction d'un acide AH avec l'eau : AH + H₂O &nbsp;⇌&nbsp; A⁻ + H₃O⁺
+                    </p>
+                    <div class="bg-slate-50 p-4 rounded-xl text-center border border-slate-200 font-bold text-slate-900 text-base">
+                        Kₐ = ([A⁻]ₑᵦ · [H₃O⁺]ₑᵦ) / [AH]ₑᵦ &nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp; pKₐ = -log(Kₐ) &nbsp;⇔&nbsp; Kₐ = 10⁻ᵖᴷᵃ
+                    </div>
+                    <div class="bg-emerald-50 border-l-4 border-emerald-500 p-4 rounded-r-xl text-xs text-emerald-950 space-y-1">
+                        <p class="font-bold">💡 Propriété essentielle :</p>
+                        <p>Kₐ et pKₐ sont des constantes caractéristiques d'un couple acide/base donné qui ne dépendent <strong>que de la température T</strong>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Card 3: Comparaison des forces -->
+            <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+                    <span class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-sm">3</span>
+                    <h2 class="text-lg font-bold text-slate-900">3. Comparaison de la Force des Acides et des Bases</h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4 text-sm">
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4 text-indigo-950 space-y-2">
+                        <h4 class="font-extrabold text-indigo-900">Force relative des Acides</h4>
+                        <p class="text-xs">
+                            Un acide A₁H est <strong>plus fort</strong> qu'un acide A₂H si son pKₐ₁ est <strong>plus petit</strong> (soit Kₐ₁ &gt; Kₐ₂).
+                        </p>
+                        <div class="bg-white p-2 rounded border border-indigo-200 text-center text-xs font-bold">
+                            pKₐ ↓ &nbsp;⇒&nbsp; Acide plus fort (cède plus facilement H⁺)
+                        </div>
+                    </div>
+                    <div class="bg-purple-50 border border-purple-200 rounded-xl p-4 text-purple-950 space-y-2">
+                        <h4 class="font-extrabold text-purple-900">Force relative des Bases</h4>
+                        <p class="text-xs">
+                            Une base A₁⁻ est d'autant <strong>plus faible</strong> que son acide conjugué A₁H est fort. Une base A₂⁻ est <strong>plus forte</strong> si son pKₐ₂ est <strong>plus grand</strong>.
+                        </p>
+                        <div class="bg-white p-2 rounded border border-purple-200 text-center text-xs font-bold">
+                            pKₐ ↑ &nbsp;⇒&nbsp; Base plus forte (capte plus facilement H⁺)
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Card 4: LAM et Critere d'evolution -->
+            <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+                    <span class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-sm">4</span>
+                    <h2 class="text-lg font-bold text-slate-900">4. Loi d'Action de Masse & Critère d'Évolution Spontanée</h2>
+                </div>
+
+                <div class="text-slate-700 space-y-3 leading-relaxed text-sm">
+                    <p>Pour la réaction : A₁H + A₂⁻ &nbsp;⇌&nbsp; A₁⁻ + A₂H</p>
+                    
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-center space-y-2">
+                        <div class="font-semibold text-slate-900">
+                            Fonction des concentrations initiale : &nbsp; <strong>πᵢ = (nᵢ(A₁⁻) · nᵢ(A₂H)) / (nᵢ(A₁H) · nᵢ(A₂⁻))</strong>
+                        </div>
+                        <div class="font-extrabold text-indigo-700 text-base">
+                            Constante d'équilibre : &nbsp; <strong>K = Kₐ₁ / Kₐ₂ = 10^(pKₐ₂ - pKₐ₁)</strong>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-3 pt-2">
+                        <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-center">
+                            <span class="text-xs font-bold text-blue-700">Cas 1 : πᵢ &lt; K</span>
+                            <p class="text-xs font-bold text-blue-950 mt-1">Évolution SENS DIRECT (1)</p>
+                            <p class="text-xs text-blue-800 mt-1">A₁H réagit avec A₂⁻ pour former A₁⁻ et A₂H.</p>
+                        </div>
+                        <div class="bg-purple-50 border border-purple-200 rounded-xl p-3 text-center">
+                            <span class="text-xs font-bold text-purple-700">Cas 2 : πᵢ &gt; K</span>
+                            <p class="text-xs font-bold text-purple-950 mt-1">Évolution SENS INVERSE (2)</p>
+                            <p class="text-xs text-purple-800 mt-1">A₁⁻ réagit avec A₂H pour former A₁H et A₂⁻.</p>
+                        </div>
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-center">
+                            <span class="text-xs font-bold text-emerald-700">Cas 3 : πᵢ = K</span>
+                            <p class="text-xs font-bold text-emerald-950 mt-1">ÉQUILIBRE DYNAMIQUE</p>
+                            <p class="text-xs text-emerald-800 mt-1">Aucune variation macroscopique observée.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- TAB 2: SIMULATEUR ACIDE-BASE & COURBES -->
+        <div id="tab-simu" class="hidden space-y-6">
+
+            <div class="grid lg:grid-cols-3 gap-6">
+
+                <!-- Inputs Form -->
+                <div class="lg:col-span-1 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <h3 class="font-extrabold text-slate-900 text-base flex items-center gap-2">
+                            <span>⚙️</span> Paramètres des Couples
+                        </h3>
+                    </div>
+
+                    <div class="space-y-3 text-xs">
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">pKₐ du couple 1 (A₁H / A₁⁻)</label>
+                            <input id="input-pka1" type="number" step="0.1" min="-2" max="16" value="3.8" oninput="runSimu()" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-bold focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                            <span class="text-slate-400 text-[10px]">Ex: Acide méthanoïque (pKₐ = 3.8)</span>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">pKₐ du couple 2 (A₂H / A₂⁻)</label>
+                            <input id="input-pka2" type="number" step="0.1" min="-2" max="16" value="4.8" oninput="runSimu()" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-bold focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                            <span class="text-slate-400 text-[10px]">Ex: Acide éthanoïque (pKₐ = 4.8)</span>
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-100 space-y-2">
+                            <span class="font-extrabold text-slate-800">Quantités initiales (moles) :</span>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block font-semibold text-slate-600">nᵢ(A₁H)</label>
+                                    <input id="input-n-a1h" type="number" step="0.01" min="0" value="0.10" oninput="runSimu()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg font-bold">
+                                </div>
+                                <div>
+                                    <label class="block font-semibold text-slate-600">nᵢ(A₂⁻)</label>
+                                    <input id="input-n-a2base" type="number" step="0.01" min="0" value="0.10" oninput="runSimu()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg font-bold">
+                                </div>
+                                <div>
+                                    <label class="block font-semibold text-slate-600">nᵢ(A₁⁻)</label>
+                                    <input id="input-n-a1base" type="number" step="0.01" min="0" value="0.00" oninput="runSimu()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg font-bold">
+                                </div>
+                                <div>
+                                    <label class="block font-semibold text-slate-600">nᵢ(A₂H)</label>
+                                    <input id="input-n-a2h" type="number" step="0.01" min="0" value="0.00" oninput="runSimu()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg font-bold">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Preset buttons -->
+                    <div class="pt-1 flex flex-wrap gap-1.5">
+                        <button onclick="preset1()" class="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-2.5 py-1.5 rounded-lg">
+                            Méthanoïque + Éthanoate
+                        </button>
+                        <button onclick="preset2()" class="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-2.5 py-1.5 rounded-lg">
+                            NH₄⁺ + CH₃COO⁻
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Outputs & Diagnostics -->
+                <div class="lg:col-span-2 space-y-4">
+
+                    <div class="grid sm:grid-cols-4 gap-3">
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm text-center">
+                            <span class="text-xs font-bold text-slate-400 uppercase">Constante K</span>
+                            <div id="simu-k" class="text-xl font-extrabold text-indigo-600 mt-1">10.0</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm text-center">
+                            <span class="text-xs font-bold text-slate-400 uppercase">Quotient πᵢ</span>
+                            <div id="simu-pi-i" class="text-xl font-extrabold text-slate-800 mt-1">0.00</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm text-center">
+                            <span class="text-xs font-bold text-slate-400 uppercase">Avancement x_f</span>
+                            <div id="simu-xf" class="text-xl font-extrabold text-emerald-600 mt-1">0.076 mol</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm text-center">
+                            <span class="text-xs font-bold text-slate-400 uppercase">Taux Final τ_f</span>
+                            <div id="simu-tau" class="text-xl font-extrabold text-blue-600 mt-1">76.0%</div>
+                        </div>
+                    </div>
+
+                    <!-- Diagnostic Alert -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-extrabold text-slate-900 text-sm">Diagnostic d'Évolution Spontanée</h4>
+                            <span id="simu-badge-sens" class="text-xs font-extrabold px-3 py-1 rounded-full bg-blue-100 text-blue-700">Sens (1) Direct</span>
+                        </div>
+                        <div id="simu-explanation" class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-700 leading-relaxed">
+                            Calcul en cours...
+                        </div>
+                    </div>
+
+                    <!-- Animated Chart -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                            <h4 class="font-extrabold text-slate-900 text-sm">📈 Évolution des Quantités de Matière n(t)</h4>
+                            <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">4 espèces en solution</span>
+                        </div>
+                        <div class="relative w-full h-60">
+                            <canvas id="chart-acides-bases"></canvas>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- TAB 3: 4 EXERCICES BAC CORRIGÉS -->
+        <div id="tab-exos" class="hidden space-y-6">
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+                <div>
+                    <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider">Entraînement Bac Tunisien</span>
+                    <h3 class="text-xl font-extrabold text-slate-900">4 Exercices d'Application Corrigés</h3>
+                    <p class="text-sm text-slate-500">Calculs de K_a, pK_a, prévision d'évolution spontanée, constante K et taux d'avancement τ_f.</p>
+                </div>
+                <span class="text-3xl">✏️</span>
+            </div>
+
+            <!-- Exo 1 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center text-sm">1</span>
+                        <h4 class="font-extrabold text-slate-900 text-base">Exercice 1 : Détermination expérimentale du K_a d'un acide faible</h4>
+                    </div>
+                    <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">Bac Sc. Exp. & Math</span>
+                </div>
+
+                <div class="text-sm text-slate-700 leading-relaxed space-y-2">
+                    <p>
+                        On prépare une solution aqueuse d'acide éthanoïque CH₃COOH de concentration C = 0.10 mol/L. La mesure du pH à 25°C donne pH = 2.90.
+                    </p>
+                    <p class="font-bold text-slate-900 pt-1">
+                        1. Calculer la concentration des ions H₃O⁺ à l'équilibre.<br>
+                        2. Déterminer le taux d'avancement final τ_f de la réaction avec l'eau. Conclure.<br>
+                        3. Calculer la constante d'acidité K_a et le pK_a du couple CH₃COOH / CH₃COO⁻.
+                    </p>
+                </div>
+
+                <div class="pt-2">
+                    <button onclick="toggleSol('sol-exo-1')" class="px-4 py-2 bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold text-xs rounded-xl hover:bg-emerald-100 transition-colors flex items-center gap-2">
+                        <span>💡 Voir la Solution Détaillée</span>
+                    </button>
+                    <div id="sol-exo-1" class="hidden mt-3 p-4 bg-emerald-50/70 border border-emerald-200 rounded-xl text-xs text-emerald-950 space-y-2 leading-relaxed">
+                        <h5 class="font-bold text-emerald-900">Solution Détaillée :</h5>
+                        <p>
+                            <strong>1. Concentration en H₃O⁺ :</strong><br>
+                            [H₃O⁺]ₑᵦ = 10⁻ᵖᴴ = 10⁻²·⁹⁰ = 1.26 × 10⁻³ mol/L.
+                        </p>
+                        <p>
+                            <strong>2. Taux d'avancement final τ_f :</strong><br>
+                            τ_f = [H₃O⁺]ₑᵦ / C = (1.26 × 10⁻³) / 0.10 = 0.0126 = 1.26%.<br>
+                            Comme τ_f &lt; 1 (1.26%), l'acide éthanoïque est un <strong>acide faible</strong> (réaction limitée).
+                        </p>
+                        <p>
+                            <strong>3. Calcul de K_a et pK_a :</strong><br>
+                            K_a = ([CH₃COO⁻]ₑᵦ · [H₃O⁺]ₑᵦ) / [CH₃COOH]ₑᵦ.<br>
+                            Or [CH₃COO⁻]ₑᵦ = [H₃O⁺]ₑᵦ = 1.26 × 10⁻³ mol/L et [CH₃COOH]ₑᵦ = C - [H₃O⁺]ₑᵦ = 0.10 - 0.00126 = 0.0987 mol/L.<br>
+                            K_a = (1.26 × 10⁻³)² / 0.0987 = 1.61 × 10⁻⁵.<br>
+                            pK_a = -log(1.61 × 10⁻⁵) = 4.79 (valeur usuelle : 4.8).
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exo 2 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center text-sm">2</span>
+                        <h4 class="font-extrabold text-slate-900 text-base">Exercice 2 : Comparaison de la force de deux acides</h4>
+                    </div>
+                    <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">Bac Technique & Sc. Exp</span>
+                </div>
+
+                <div class="text-sm text-slate-700 leading-relaxed space-y-2">
+                    <p>
+                        On donne les constantes d'acidité à 25°C de deux couples :<br>
+                        - Acide méthanoïque HCOOH / HCOO⁻ : pKₐ₁ = 3.8 (Kₐ₁ = 1.6 × 10⁻⁴)<br>
+                        - Acide éthanoïque CH₃COOH / CH₃COO⁻ : pKₐ₂ = 4.8 (Kₐ₂ = 1.6 × 10⁻⁵)
+                    </p>
+                    <p class="font-bold text-slate-900 pt-1">
+                        1. Quel est l'acide le plus fort entre HCOOH et CH₃COOH ? Justifier.<br>
+                        2. Quelle est la base la plus forte entre HCOO⁻ et CH₃COO⁻ ? Justifier.
+                    </p>
+                </div>
+
+                <div class="pt-2">
+                    <button onclick="toggleSol('sol-exo-2')" class="px-4 py-2 bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold text-xs rounded-xl hover:bg-emerald-100 transition-colors flex items-center gap-2">
+                        <span>💡 Voir la Solution Détaillée</span>
+                    </button>
+                    <div id="sol-exo-2" class="hidden mt-3 p-4 bg-emerald-50/70 border border-emerald-200 rounded-xl text-xs text-emerald-950 space-y-2 leading-relaxed">
+                        <h5 class="font-bold text-emerald-900">Solution Détaillée :</h5>
+                        <p>
+                            <strong>1. Comparaison des acides :</strong><br>
+                            pKₐ₁(HCOOH) = 3.8 &lt; pKₐ₂(CH₃COOH) = 4.8 (donc Kₐ₁ &gt; Kₐ₂).<br>
+                            L'acide méthanoïque HCOOH est donc <strong>plus fort</strong> que l'acide éthanoïque CH₃COOH (il se dissocie davantage dans l'eau).
+                        </p>
+                        <p>
+                            <strong>2. Comparaison des bases :</strong><br>
+                            Plus un acide est fort, plus sa base conjuguée est faible.<br>
+                            Comme HCOOH est plus fort que CH₃COOH, la base éthanoate CH₃COO⁻ est <strong>plus forte</strong> que la base méthanoate HCOO⁻.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exo 3 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center text-sm">3</span>
+                        <h4 class="font-extrabold text-slate-900 text-base">Exercice 3 : Prévision du sens d'évolution spontanée d'un mélange acide-base</h4>
+                    </div>
+                    <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">Bac Math & Sc. Exp</span>
+                </div>
+
+                <div class="text-sm text-slate-700 leading-relaxed space-y-2">
+                    <p>
+                        On mélange initialement dans une fiole aqueuse :<br>
+                        nᵢ(HCOOH) = 0.10 mol, nᵢ(CH₃COO⁻) = 0.10 mol, nᵢ(HCOO⁻) = 0.20 mol, nᵢ(CH₃COOH) = 0.05 mol.<br>
+                        Données : pKₐ₁(HCOOH/HCOO⁻) = 3.8 et pKₐ₂(CH₃COOH/CH₃COO⁻) = 4.8.
+                    </p>
+                    <p class="font-bold text-slate-900 pt-1">
+                        1. Écrire l'équation de la réaction acide-base entre HCOOH et CH₃COO⁻.<br>
+                        2. Calculer la constante d'équilibre K de la réaction.<br>
+                        3. Calculer le quotient de réaction initial πᵢ et déterminer le sens d'évolution spontanée du système.
+                    </p>
+                </div>
+
+                <div class="pt-2">
+                    <button onclick="toggleSol('sol-exo-3')" class="px-4 py-2 bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold text-xs rounded-xl hover:bg-emerald-100 transition-colors flex items-center gap-2">
+                        <span>💡 Voir la Solution Détaillée</span>
+                    </button>
+                    <div id="sol-exo-3" class="hidden mt-3 p-4 bg-emerald-50/70 border border-emerald-200 rounded-xl text-xs text-emerald-950 space-y-2 leading-relaxed">
+                        <h5 class="font-bold text-emerald-900">Solution Détaillée :</h5>
+                        <p>
+                            <strong>1. Équation de la réaction :</strong><br>
+                            HCOOH + CH₃COO⁻ &nbsp;⇌&nbsp; HCOO⁻ + CH₃COOH &nbsp;&nbsp;(Sens 1 / Sens 2)
+                        </p>
+                        <p>
+                            <strong>2. Constante d'équilibre K :</strong><br>
+                            K = Kₐ₁ / Kₐ₂ = 10^(pKₐ₂ - pKₐ₁) = 10^(4.8 - 3.8) = 10^1.0 = 10.0.
+                        </p>
+                        <p>
+                            <strong>3. Quotient initial πᵢ et critère d'évolution :</strong><br>
+                            πᵢ = [nᵢ(HCOO⁻) · nᵢ(CH₃COOH)] / [nᵢ(HCOOH) · nᵢ(CH₃COO⁻)] = (0.20 × 0.05) / (0.10 × 0.10) = 0.010 / 0.010 = 1.0.<br>
+                            Comparaison : πᵢ = 1.0 &lt; K = 10.0.<br>
+                            Conclusion : Le système n'est pas à l'équilibre et évolue spontanément dans le <strong>SENS DIRECT (1)</strong>. HCOOH et CH₃COO⁻ réagissent pour former HCOO⁻ et CH₃COOH jusqu'à ce que π atteigne K = 10.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exo 4 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center text-sm">4</span>
+                        <h4 class="font-extrabold text-slate-900 text-base">Exercice 4 : Composition à l'équilibre et taux d'avancement final τ_f</h4>
+                    </div>
+                    <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">Bac Math & Tech</span>
+                </div>
+
+                <div class="text-sm text-slate-700 leading-relaxed space-y-2">
+                    <p>
+                        On introduit 0.10 mol de HCOOH et 0.10 mol de CH₃COO⁻ dans de l'eau (sans HCOO⁻ ni CH₃COOH au départ). K = 10.0.
+                    </p>
+                    <p class="font-bold text-slate-900 pt-1">
+                        1. Dresser le tableau d'avancement.<br>
+                        2. Déterminer l'avancement final x_f et calculer τ_f.<br>
+                        3. En déduire la composition du mélange à l'équilibre.
+                    </p>
+                </div>
+
+                <div class="pt-2">
+                    <button onclick="toggleSol('sol-exo-4')" class="px-4 py-2 bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold text-xs rounded-xl hover:bg-emerald-100 transition-colors flex items-center gap-2">
+                        <span>💡 Voir la Solution Détaillée</span>
+                    </button>
+                    <div id="sol-exo-4" class="hidden mt-3 p-4 bg-emerald-50/70 border border-emerald-200 rounded-xl text-xs text-emerald-950 space-y-2 leading-relaxed">
+                        <h5 class="font-bold text-emerald-900">Solution Détaillée :</h5>
+                        <p>
+                            <strong>1. Tableau d'avancement :</strong><br>
+                            À t=0 : n(HCOOH)=0.10, n(CH₃COO⁻)=0.10, n(HCOO⁻)=0, n(CH₃COOH)=0.<br>
+                            À l'équilibre : nₑᵦ(HCOOH) = 0.10 - x_f, nₑᵦ(CH₃COO⁻) = 0.10 - x_f, nₑᵦ(HCOO⁻) = x_f, nₑᵦ(CH₃COOH) = x_f.
+                        </p>
+                        <p>
+                            <strong>2. Calcul de x_f et τ_f :</strong><br>
+                            πₑᵦ = x_f² / (0.10 - x_f)² = K = 10.0.<br>
+                            x_f / (0.10 - x_f) = √10 ≈ 3.162.<br>
+                            x_f = 3.162 × (0.10 - x_f) = 0.3162 - 3.162 x_f ⇒ 4.162 x_f = 0.3162 ⇒ <strong>x_f ≈ 0.076 mol</strong>.<br>
+                            x_max = 0.10 mol, d'où <strong>τ_f = 0.076 / 0.10 = 0.76 (soit 76.0%)</strong>.
+                        </p>
+                        <p>
+                            <strong>3. Composition à l'équilibre :</strong><br>
+                            nₑᵦ(HCOO⁻) = nₑᵦ(CH₃COOH) = 0.076 mol.<br>
+                            nₑᵦ(HCOOH) = nₑᵦ(CH₃COO⁻) = 0.10 - 0.076 = 0.024 mol.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- TAB 4: FLASHCARDS INTERACTIVES -->
+        <div id="tab-flashcards" class="hidden space-y-6">
+
+            <!-- Flashcard Header Bar -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <div>
+                    <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider">Révisions Interactives</span>
+                    <h3 class="text-lg font-extrabold text-slate-900">Flashcards Acide-Base Recto/Verso</h3>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="shuffleCards()" class="px-3.5 py-1.5 text-xs font-semibold bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 transition-colors flex items-center gap-1.5">
+                        🔀 Mélanger
+                    </button>
+                    <span id="card-counter" class="text-sm font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">
+                        Carte 1 / 10
+                    </span>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                <div id="progress-bar" class="bg-emerald-600 h-full w-1/10 transition-all duration-300"></div>
+            </div>
+
+            <!-- 3D Card Display Area -->
+            <div class="perspective-1000 w-full max-w-2xl mx-auto h-80 cursor-pointer" onclick="flipCard()">
+                <div id="flashcard-container" class="card-inner relative w-full h-full transform-style-3d shadow-lg rounded-3xl">
+
+                    <!-- FRONT (RECTO) -->
+                    <div class="absolute inset-0 w-full h-full bg-white border-2 border-emerald-200 rounded-3xl p-6 md:p-8 flex flex-col justify-between backface-hidden shadow-sm hover:border-emerald-400 transition-colors">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">Question (Recto)</span>
+                            <span class="text-xs text-slate-400">Clic ou Espace pour tourner 🔄</span>
+                        </div>
+                        <div class="flex-grow flex items-center justify-center text-center px-4">
+                            <div id="card-question" class="text-lg md:text-xl font-bold text-slate-800 leading-relaxed">
+                                Chargement...
+                            </div>
+                        </div>
+                        <div class="text-center text-xs font-semibold text-slate-400">
+                            💡 Touche [Espace] ou Clic pour afficher la réponse
+                        </div>
+                    </div>
+
+                    <!-- BACK (VERSO) -->
+                    <div class="absolute inset-0 w-full h-full bg-slate-900 text-white rounded-3xl p-6 md:p-8 flex flex-col justify-between backface-hidden rotate-y-180 shadow-md">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/80 px-3 py-1 rounded-full border border-emerald-800">Réponse de Cours (Verso)</span>
+                            <span class="text-xs text-slate-400">Acides & Bases</span>
+                        </div>
+                        <div class="flex-grow flex items-center justify-center text-center px-4 overflow-y-auto">
+                            <div id="card-answer" class="text-base md:text-lg font-medium text-slate-100 leading-relaxed w-full">
+                                Chargement...
+                            </div>
+                        </div>
+                        <div class="text-center text-xs font-semibold text-slate-400 pt-2 border-t border-slate-800">
+                            ← Flèche Gauche / Droite → pour naviguer
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Flashcard Navigation Controls -->
+            <div class="flex items-center justify-center gap-3 pt-2">
+                <button onclick="prevCard()" class="px-5 py-2.5 bg-white border border-slate-200 text-slate-700 font-semibold rounded-xl hover:bg-slate-50 transition-all flex items-center gap-2 text-sm shadow-xs">
+                    ⬅️ Précédent
+                </button>
+                <button onclick="flipCard()" class="px-6 py-2.5 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 shadow-md transition-all flex items-center gap-2 text-sm">
+                    🔄 Voir le Verso (Réponse)
+                </button>
+                <button onclick="nextCard()" class="px-5 py-2.5 bg-white border border-slate-200 text-slate-700 font-semibold rounded-xl hover:bg-slate-50 transition-all flex items-center gap-2 text-sm shadow-xs">
+                    Suivant ➡️
+                </button>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 text-center text-xs text-slate-500">
+            Fiche de cours interactive Acides & Bases conforme au programme tunisien de Chimie (Terminales) • K_a, pK_a, forces & évolution spontanée
+        <p>&copy simphysique.tn - chrif.md@gmail.com</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // 10 Flashcards Acide-Base (Clean HTML without unrendered code)
+        const flashcardsData = [
+            {
+                q: "Comment est définie la constante d'acidité Kₐ et le pKₐ d'un couple AH / A⁻ ?",
+                a: "Pour la réaction AH + H₂O ⇌ A⁻ + H₃O⁺ :<br><br><strong>Kₐ = ([A⁻]ₑᵦ · [H₃O⁺]ₑᵦ) / [AH]ₑᵦ</strong><br><br>et <strong>pKₐ = -log(Kₐ)</strong> (soit Kₐ = 10⁻ᵖᴷᵃ). Kₐ ne dépend que de la température T."
+            },
+            {
+                q: "Quels sont les deux couples de référence de l'eau et leurs pKₐ à 25°C ?",
+                a: "1. <strong>H₃O⁺ / H₂O</strong> : pKₐ = -1,74 (l'acide le plus fort dans l'eau).<br>2. <strong>H₂O / OH⁻</strong> : pKₐ = 14,0 (la base la plus forte dans l'eau)."
+            },
+            {
+                q: "Comment compare-t-on la force de deux acides à partir de leurs pKₐ ?",
+                a: "Un acide A₁H est <strong>plus fort</strong> qu'un acide A₂H si son <strong>pKₐ₁ est plus petit</strong> (soit Kₐ₁ > Kₐ₂). L'acide le plus fort cède plus facilement son proton H⁺."
+            },
+            {
+                q: "Quelle est la relation entre la force d'un acide et celle de sa base conjuguée ?",
+                a: "Plus un acide AH est fort (pKₐ petit), <strong>plus sa base conjuguée A⁻ est faible</strong>. Réciproquement, la base la plus forte possède le pKₐ le plus grand."
+            },
+            {
+                q: "Quelle est l'expression de la constante d'équilibre K pour la réaction A₁H + A₂⁻ ⇌ A₁⁻ + A₂H ?",
+                a: "<strong>K = Kₐ₁ / Kₐ₂ = 10^(pKₐ₂ - pKₐ₁)</strong><br><br>La constante d'équilibre dépend uniquement de la différence entre les pKₐ des deux couples."
+            },
+            {
+                q: "Comment prévoie-t-on le sens d'évolution spontanée d'un mélange acide-base ?",
+                a: "On calcule πᵢ = (nᵢ(A₁⁻) · nᵢ(A₂H)) / (nᵢ(A₁H) · nᵢ(A₂⁻)) et on compare à K :<br>• Si <strong>πᵢ < K</strong> : Évolution dans le <strong>Sens Direct (1)</strong>.<br>• Si <strong>πᵢ > K</strong> : Évolution dans le <strong>Sens Inverse (2)</strong>."
+            },
+            {
+                q: "Quelle est l'espèce prédominante d'un couple AH / A⁻ si le pH de la solution est supérieur au pKₐ ?",
+                a: "Si <strong>pH > pKₐ</strong>, c'est la <strong>forme basique A⁻ qui prédomine</strong> ([A⁻] > [AH]).<br>Si pH < pKₐ, c'est la forme acide AH qui prédomine. Si pH = pKₐ, [AH] = [A⁻]."
+            },
+            {
+                q: "Pourquoi le volume total V de la solution se simplifie-t-il dans l'expression de πᵢ d'une réaction acide-base ?",
+                a: "Parce que le nombre total de moles de réactifs est égal à celui des produits (Δn = 0). Le volume V au numérateur et au dénominateur s'annule exactement !"
+            },
+            {
+                q: "Que vaut la constante d'équilibre K d'une réaction entre l'acide méthanoïque (pKₐ=3,8) et l'ion éthanoate (pKₐ=4,8) ?",
+                a: "K = 10^(pKₐ₂ - pKₐ₁) = 10^(4,8 - 3,8) = 10^1 = <strong>10,0</strong>.<br>La réaction favorise la formation de méthanoate et d'acide éthanoïque."
+            },
+            {
+                q: "Quelle est la valeur du produit ionique de l'eau K∯ à 25°C et quelle relation lie Kₐ et K_b d'un couple ?",
+                a: "<strong>K∯ = [H₃O⁺]ₑᵦ · [OH⁻]ₑᵦ = 10⁻¹⁴</strong> à 25°C.<br>Pour un couple AH/A⁻ : <strong>Kₐ · K_b = K∯ = 10⁻¹⁴</strong> (soit pKₐ + pK_b = 14)."
+            }
+        ];
+
+        let currentIndex = 0;
+        let cards = [...flashcardsData];
+
+        let chartSimuInstance = null;
+
+        function renderCard() {
+            const container = document.getElementById('flashcard-container');
+            if(!container) return;
+            container.classList.remove('flipped');
+            
+            setTimeout(() => {
+                const currentCard = cards[currentIndex];
+                document.getElementById('card-question').innerHTML = currentCard.q;
+                document.getElementById('card-answer').innerHTML = currentCard.a;
+                document.getElementById('card-counter').innerText = `Carte ${currentIndex + 1} / ${cards.length}`;
+                document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / cards.length) * 100}%`;
+            }, 100);
+        }
+
+        function flipCard() {
+            const container = document.getElementById('flashcard-container');
+            if(container) {
+                container.classList.toggle('flipped');
+            }
+        }
+
+        function nextCard() {
+            currentIndex = (currentIndex + 1) % cards.length;
+            renderCard();
+        }
+
+        function prevCard() {
+            currentIndex = (currentIndex - 1 + cards.length) % cards.length;
+            renderCard();
+        }
+
+        function shuffleCards() {
+            for (let i = cards.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [cards[i], cards[j]] = [cards[j], cards[i]];
+            }
+            currentIndex = 0;
+            renderCard();
+        }
+
+        function toggleSol(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.classList.toggle('hidden');
+            }
+        }
+
+        function switchTab(tab) {
+            const tabs = ['cours', 'simu', 'exos', 'flashcards'];
+            tabs.forEach(t => {
+                const el = document.getElementById(`tab-${t}`);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (t === tab) {
+                    el.classList.remove('hidden');
+                    btn.className = "px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 bg-white text-indigo-600 shadow-sm whitespace-nowrap";
+                } else {
+                    el.classList.add('hidden');
+                    btn.className = "px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900 whitespace-nowrap";
+                }
+            });
+
+            if (tab === 'flashcards') {
+                renderCard();
+            } else if (tab === 'simu') {
+                if (!chartSimuInstance) {
+                    initChartSimu();
+                }
+                runSimu();
+            }
+        }
+
+        // --- SIMULATION LOGIC ---
+        function runSimu() {
+            const pka1 = parseFloat(document.getElementById('input-pka1').value) || 3.8;
+            const pka2 = parseFloat(document.getElementById('input-pka2').value) || 4.8;
+            const nA1H = parseFloat(document.getElementById('input-n-a1h').value) || 0;
+            const nA2base = parseFloat(document.getElementById('input-n-a2base').value) || 0;
+            const nA1base = parseFloat(document.getElementById('input-n-a1base').value) || 0;
+            const nA2H = parseFloat(document.getElementById('input-n-a2h').value) || 0;
+
+            const K = Math.pow(10, pka2 - pka1);
+
+            const num = nA1base * nA2H;
+            const den = nA1H * nA2base;
+            let piI = den > 1e-9 ? num / den : 9999;
+
+            let xf = 0;
+            let sens = 1;
+
+            if (Math.abs(piI - K) < 1e-4) {
+                sens = 0;
+                xf = 0;
+            } else if (piI < K) {
+                sens = 1;
+                const a = 1 - K;
+                const b = (nA1base + nA2H) + K * (nA1H + nA2base);
+                const c = (nA1base * nA2H) - K * (nA1H * nA2base);
+
+                let xMax = Math.min(nA1H, nA2base);
+                if (Math.abs(a) < 1e-6) {
+                    xf = -c / b;
+                } else {
+                    const delta = b * b - 4 * a * c;
+                    const r1 = (-b + Math.sqrt(delta)) / (2 * a);
+                    const r2 = (-b - Math.sqrt(delta)) / (2 * a);
+                    if (r1 > 0 && r1 <= xMax + 1e-5) xf = r1;
+                    else if (r2 > 0 && r2 <= xMax + 1e-5) xf = r2;
+                }
+            } else {
+                sens = 2; // Hydrolyse / Inverse
+                const a = 1 - K;
+                const b = -(nA1base + nA2H) - K * (nA1H + nA2base);
+                const c = (nA1base * nA2H) - K * (nA1H * nA2base);
+
+                let xMax = Math.min(nA1base, nA2H);
+                if (Math.abs(a) < 1e-6) {
+                    xf = -c / b;
+                } else {
+                    const delta = b * b - 4 * a * c;
+                    const r1 = (-b + Math.sqrt(delta)) / (2 * a);
+                    const r2 = (-b - Math.sqrt(delta)) / (2 * a);
+                    if (r1 > 0 && r1 <= xMax + 1e-5) xf = r1;
+                    else if (r2 > 0 && r2 <= xMax + 1e-5) xf = r2;
+                }
+            }
+
+            let xMaxRef = (sens === 1) ? Math.min(nA1H, nA2base) : Math.min(nA1base, nA2H);
+            let tau = xMaxRef > 0 ? (xf / xMaxRef) * 100 : 0;
+
+            document.getElementById('simu-k').innerText = K > 1000 ? K.toExponential(2) : K.toFixed(2);
+            document.getElementById('simu-pi-i').innerText = piI > 1000 ? "∞" : piI.toFixed(2);
+            document.getElementById('simu-xf').innerText = (sens === 2 ? "-" : "+") + xf.toFixed(3) + " mol";
+            document.getElementById('simu-tau').innerText = tau.toFixed(1) + "%";
+
+            const badge = document.getElementById('simu-badge-sens');
+            const diag = document.getElementById('simu-explanation');
+
+            if (sens === 1) {
+                badge.className = "text-xs font-extrabold px-3 py-1 rounded-full bg-blue-100 text-blue-700";
+                badge.innerText = "Sens (1) Direct";
+                diag.innerHTML = `Puisque πᵢ (${piI.toFixed(2)}) < K (${K.toFixed(2)}), le système évolue spontanément dans le <strong>SENS DIRECT (1)</strong>. L'acide A₁H réagit avec la base A₂⁻.`;
+            } else if (sens === 2) {
+                badge.className = "text-xs font-extrabold px-3 py-1 rounded-full bg-purple-100 text-purple-700";
+                badge.innerText = "Sens (2) Inverse";
+                diag.innerHTML = `Puisque πᵢ (${piI > 1000 ? "∞" : piI.toFixed(2)}) > K (${K.toFixed(2)}), le système évolue spontanément dans le <strong>SENS INVERSE (2)</strong>. La base A₁⁻ réagit avec l'acide A₂H.`;
+            } else {
+                badge.className = "text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700";
+                badge.innerText = "Équilibre Dynamique";
+                diag.innerHTML = `Puisque πᵢ = K = ${K.toFixed(2)}, le système est <strong>déjà à l'état d'équilibre</strong>.`;
+            }
+
+            updateChartSimu(nA1H, nA2base, nA1base, nA2H, xf, sens);
+        }
+
+        function preset1() {
+            document.getElementById('input-pka1').value = "3.8";
+            document.getElementById('input-pka2').value = "4.8";
+            document.getElementById('input-n-a1h').value = "0.10";
+            document.getElementById('input-n-a2base').value = "0.10";
+            document.getElementById('input-n-a1base').value = "0.00";
+            document.getElementById('input-n-a2h').value = "0.00";
+            runSimu();
+        }
+
+        function preset2() {
+            document.getElementById('input-pka1').value = "9.2";
+            document.getElementById('input-pka2').value = "4.8";
+            document.getElementById('input-n-a1h').value = "0.10";
+            document.getElementById('input-n-a2base').value = "0.10";
+            document.getElementById('input-n-a1base').value = "0.00";
+            document.getElementById('input-n-a2h').value = "0.00";
+            runSimu();
+        }
+
+        function initChartSimu() {
+            const ctx = document.getElementById('chart-acides-bases').getContext('2d');
+            chartSimuInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [
+                        { label: 'n(A₁H)', data: [], borderColor: '#dc2626', borderWidth: 2, tension: 0.3, pointRadius: 0 },
+                        { label: 'n(A₂⁻)', data: [], borderColor: '#ea580c', borderWidth: 2, tension: 0.3, pointRadius: 0 },
+                        { label: 'n(A₁⁻)', data: [], borderColor: '#16a34a', borderWidth: 2.5, tension: 0.3, pointRadius: 0 },
+                        { label: 'n(A₂H)', data: [], borderColor: '#0284c7', borderWidth: 2.5, tension: 0.3, pointRadius: 0 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: { duration: 400 },
+                    scales: {
+                        x: { title: { display: true, text: 'Temps (u.a.)', font: { weight: 'bold', size: 10 } } },
+                        y: { title: { display: true, text: 'Quantité de matière (mol)', font: { weight: 'bold', size: 10 } }, beginAtZero: true }
+                    },
+                    plugins: { legend: { position: 'top', labels: { boxWidth: 10, font: { size: 10, weight: 'bold' } } } }
+                }
+            });
+        }
+
+        function updateChartSimu(nA1H, nA2base, nA1base, nA2H, xf, sens) {
+            if (!chartSimuInstance) return;
+
+            const labels = [];
+            const dA1H = [], dA2base = [], dA1base = [], dA2H = [];
+            const steps = 30;
+
+            for (let i = 0; i <= steps; i++) {
+                const progress = i / steps;
+                const alpha = 1 - Math.exp(-4.0 * progress);
+                const dx = xf * alpha;
+
+                labels.push(i);
+
+                if (sens === 1) { // Direct
+                    dA1H.push(Math.max(0, nA1H - dx));
+                    dA2base.push(Math.max(0, nA2base - dx));
+                    dA1base.push(nA1base + dx);
+                    dA2H.push(nA2H + dx);
+                } else if (sens === 2) { // Inverse
+                    dA1H.push(nA1H + dx);
+                    dA2base.push(nA2base + dx);
+                    dA1base.push(Math.max(0, nA1base - dx));
+                    dA2H.push(Math.max(0, nA2H - dx));
+                } else {
+                    dA1H.push(nA1H);
+                    dA2base.push(nA2base);
+                    dA1base.push(nA1base);
+                    dA2H.push(nA2H);
+                }
+            }
+
+            chartSimuInstance.data.labels = labels;
+            chartSimuInstance.data.datasets[0].data = dA1H;
+            chartSimuInstance.data.datasets[1].data = dA2base;
+            chartSimuInstance.data.datasets[2].data = dA1base;
+            chartSimuInstance.data.datasets[3].data = dA2H;
+            chartSimuInstance.update();
+        }
+
+        // Keyboard Controls
+        document.addEventListener('keydown', (e) => {
+            const flashcardsTab = document.getElementById('tab-flashcards');
+            if (flashcardsTab && !flashcardsTab.classList.contains('hidden')) {
+                if (e.key === 'ArrowRight') nextCard();
+                if (e.key === 'ArrowLeft') prevCard();
+                if (e.key === ' ' || e.key === 'Enter') {
+                    e.preventDefault();
+                    flipCard();
+                }
+            }
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCard();
+        });
+    </script>
+
+<!-- NAV-FLOTTANTE:début -->
+<style>
+  .nvf-btn{position:fixed;z-index:2147483000;display:inline-flex;align-items:center;justify-content:center;
+    border:0;cursor:pointer;text-decoration:none;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:#1e293b;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.28);
+    transition:transform .2s ease,opacity .25s ease,background-color .2s ease,visibility .25s}
+  .nvf-btn:hover{background:#0f172a;transform:translateY(-2px)}
+  .nvf-btn:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+  .nvf-btn svg{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .nvf-home{left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));
+    gap:8px;height:46px;padding:0 18px 0 14px;border-radius:999px;font-size:14px;font-weight:600;line-height:1}
+  .nvf-top{right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));
+    width:48px;height:48px;border-radius:50%;opacity:0;visibility:hidden;transform:translateY(12px)}
+  .nvf-top.nvf-show{opacity:1;visibility:visible;transform:translateY(0)}
+  .nvf-top.nvf-show:hover{transform:translateY(-2px)}
+  @media (max-width:480px){.nvf-home span{display:none}.nvf-home{width:46px;padding:0}}
+  @media print{.nvf-btn{display:none!important}}
+  @media (prefers-reduced-motion:reduce){.nvf-btn{transition:none}}
+</style>
+<a class="nvf-btn nvf-home" href="page_cours.html" aria-label="Retour à l’accueil" title="Retour à l’accueil">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
+  <span>Les cours</span>
+</a>
+<button type="button" class="nvf-btn nvf-top" id="nvfTop" aria-label="Remonter en haut de la page" title="Haut de page">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+<script>
+(function(){
+  var b=document.getElementById('nvfTop');if(!b)return;
+  var seuil=300,tick=false;
+  function maj(){
+    var y=window.pageYOffset||document.documentElement.scrollTop||0;
+    b.classList.toggle('nvf-show',y>seuil);tick=false;
+  }
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(maj);}},{passive:true});
+  b.addEventListener('click',function(){
+    var reduit=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:0,behavior:reduit?'auto':'smooth'});
+  });
+  maj();
+})();
+</script>
+<!-- NAV-FLOTTANTE:fin -->
+</body>
+</html>

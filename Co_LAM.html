@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche de Cours, Flashcards, Simulateur & Exercices - Loi d'Action de Masse</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- KaTeX CSS & JS (Progressive Enhancement) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        /* 3D Flip Card Scene */
+        .card-scene {
+            perspective: 1000px;
+            -webkit-perspective: 1000px;
+        }
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            -webkit-transform-style: preserve-3d;
+        }
+        .card-inner.flipped {
+            transform: rotateY(180deg);
+            -webkit-transform: rotateY(180deg);
+        }
+        .card-face {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-sizing: border-box;
+        }
+        .card-front {
+            transform: rotateY(0deg);
+            -webkit-transform: rotateY(0deg);
+            background-color: #ffffff;
+            border: 2px solid #e0e7ff;
+        }
+        .card-back {
+            transform: rotateY(180deg);
+            -webkit-transform: rotateY(180deg);
+            background-color: #0f172a;
+            color: #ffffff;
+            border: 2px solid #334155;
+        }
+        /* Math fraction styling */
+        .math-frac {
+            display: inline-flex;
+            flex-direction: column;
+            vertical-align: middle;
+            text-align: center;
+            padding: 0 4px;
+        }
+        .math-num {
+            border-bottom: 1.5px solid currentColor;
+            padding-bottom: 2px;
+            font-weight: 600;
+        }
+        .math-den {
+            padding-top: 2px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header Section -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Programme Tunisien</span>
+                    <span class="bg-slate-100 text-slate-700 text-xs font-semibold px-2.5 py-1 rounded-full">Terminale Chimie</span>
+                </div>
+                <h1 class="text-2xl font-extrabold text-slate-900 mt-1">Loi d'Action de Masse & Évolution Spontanée</h1>
+                <p class="text-sm text-slate-500">Exemple fondamental : Équilibre d'Estérification - Hydrolyse</p>
+            </div>
+            <!-- Navigation Tabs -->
+            <div class="flex bg-slate-100 p-1 rounded-xl gap-1 overflow-x-auto">
+                <button id="tab-btn-cours" onclick="switchTab('cours')" class="px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 bg-white text-indigo-600 shadow-sm whitespace-nowrap">
+                    📖 Fiche de Cours
+                </button>
+                <button id="tab-btn-simu" onclick="switchTab('simu')" class="px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900 whitespace-nowrap">
+                    🧪 Simulateur & Courbes
+                </button>
+                <button id="tab-btn-exos" onclick="switchTab('exos')" class="px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900 whitespace-nowrap">
+                    ✏️ Exercices Bac (3)
+                </button>
+                <button id="tab-btn-flashcards" onclick="switchTab('flashcards')" class="px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900 whitespace-nowrap">
+                    🎴 Flashcards (10)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8">
+
+        <!-- TAB 1: FICHE DE COURS -->
+        <div id="tab-cours" class="space-y-6">
+
+            <!-- Focus Banner -->
+            <div class="bg-gradient-to-r from-indigo-50 to-blue-50 border border-indigo-200 rounded-2xl p-5 text-indigo-900">
+                <div class="flex items-start gap-3">
+                    <div class="bg-indigo-600 text-white p-2 rounded-lg text-lg flex-shrink-0 mt-0.5">📌</div>
+                    <div>
+                        <h3 class="font-bold text-indigo-950 text-base">Équilibre Modèle : Estérification - Hydrolyse</h3>
+                        <p class="text-sm text-indigo-800/90 mt-1">
+                            Dans ce chapitre du programme tunisien, la loi d'action de masse et le critère d'évolution spontanée sont illustrés par la réaction réversible :
+                        </p>
+                        <div class="bg-white/90 border border-indigo-200 rounded-xl px-4 py-3 mt-3 text-center text-indigo-950 font-bold shadow-xs text-base md:text-lg">
+                            <div class="mb-1">Acide carboxylique + Alcool &nbsp;<span class="text-indigo-600 font-extrabold">⇇ (1) / (2) ⇉</span>&nbsp; Ester + Eau</div>
+                            <div class="text-slate-600 text-sm font-semibold">R-COOH + R'-OH &nbsp;⇌&nbsp; R-COO-R' + H<sub>2</sub>O</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 1: Quotient de reaction -->
+            <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+                    <span class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-sm">1</span>
+                    <h2 class="text-lg font-bold text-slate-900">Fonction des concentrations π(t) / Quotient de réaction Q<sub>r</sub>(t)</h2>
+                </div>
+
+                <div class="text-slate-700 space-y-3 leading-relaxed">
+                    <p class="text-sm">
+                        Pour un système homogène décrit par la réaction <span class="font-semibold">a A + b B ⇌ c C + d D</span>, la <strong>fonction des concentrations π(t)</strong> à un instant <span class="font-semibold">t</span> s'exprime par :
+                    </p>
+                    <div class="bg-slate-50 p-4 rounded-xl text-center border border-slate-200 text-slate-900 font-bold text-base flex justify-center items-center gap-3">
+                        <span>π(t) =</span>
+                        <div class="math-frac">
+                            <span class="math-num">[C]<sup>c</sup> · [D]<sup>d</sup></span>
+                            <span class="math-den">[A]<sup>a</sup> · [B]<sup>b</sup></span>
+                        </div>
+                    </div>
+                    <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl space-y-2">
+                        <h4 class="font-bold text-amber-900 text-sm">⚠️ Application directe à l'estérification-hydrolyse :</h4>
+                        <p class="text-sm text-amber-800">
+                            Dans un mélange d'estérification (sans solvant réactif), l'eau est un produit formé et sa concentration <strong>intervient explicitement</strong> dans π(t) :
+                        </p>
+                        <div class="text-center font-bold text-amber-950 my-2 text-base flex justify-center items-center gap-2">
+                            <span>π(t) =</span>
+                            <div class="math-frac">
+                                <span class="math-num">[Ester] · [Eau]</span>
+                                <span class="math-den">[Acide] · [Alcool]</span>
+                            </div>
+                            <span>=</span>
+                            <div class="math-frac">
+                                <span class="math-num">n<sub>ester</sub> · n<sub>eau</sub></span>
+                                <span class="math-den">n<sub>acide</sub> · n<sub>alcool</sub></span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-amber-900 leading-relaxed">
+                            <em>Remarque essentielle :</em> Le volume total <strong>V</strong> se simplifie exactement au numérateur et au dénominateur car le nombre de moles de produits égale celui des réactifs (Δn = 0). π(t) est donc totalement <strong>indépendant du volume du réacteur</strong> !
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Card 2: Loi d'action de masse -->
+            <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+                    <span class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-sm">2</span>
+                    <h2 class="text-lg font-bold text-slate-900">Loi d'Action de Masse (LAM) & Constante d'Équilibre K</h2>
+                </div>
+
+                <div class="text-slate-700 space-y-3 leading-relaxed">
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-emerald-950">
+                        <h4 class="font-bold text-emerald-900 text-sm">Énoncé de la Loi d'Action de Masse :</h4>
+                        <p class="text-sm mt-1">
+                            À l'état d'équilibre dynamique et à une température donnée <strong>T</strong>, la fonction des concentrations π(t) prend une valeur constante particulière notée <strong>K(T)</strong>, appelée <strong>constante d'équilibre</strong>.
+                        </p>
+                        <div class="text-center font-bold text-emerald-950 my-3 text-base flex justify-center items-center gap-2">
+                            <span>π<sub>éq</sub> =</span>
+                            <div class="math-frac">
+                                <span class="math-num">[Ester]<sub>éq</sub> · [Eau]<sub>éq</sub></span>
+                                <span class="math-den">[Acide]<sub>éq</sub> · [Alcool]<sub>éq</sub></span>
+                            </div>
+                            <span>= K(T)</span>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4 pt-2">
+                        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50">
+                            <h4 class="font-semibold text-slate-900 text-sm">Propriété capitale de K</h4>
+                            <p class="text-xs text-slate-600 mt-1">
+                                K dépend <strong>uniquement de la température T</strong>. Elle ne dépend ni des concentrations initiales, ni du volume du mélange.
+                            </p>
+                        </div>
+                        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50">
+                            <h4 class="font-semibold text-slate-900 text-sm">Valeur type pour l'estérification</h4>
+                            <p class="text-xs text-slate-600 mt-1">
+                                Pour l'estérification d'un acide carboxylique par un <strong>alcool primaire</strong> à 100°C, <strong>K = 4,0</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Card 3: Critères d'évolution spontanée -->
+            <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+                    <span class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-sm">3</span>
+                    <h2 class="text-lg font-bold text-slate-900">Critère d'Évolution Spontanée</h2>
+                </div>
+
+                <p class="text-slate-700 text-sm">
+                    Pour prévoir le sens d'évolution spontanée d'un mélange d'estérification-hydrolyse préparé à l'état initial, on calcule la fonction des concentrations initiale <strong>π<sub>i</sub></strong> et on la compare à <strong>K</strong> :
+                </p>
+
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-center space-y-2">
+                        <span class="text-xs font-bold text-blue-600 bg-blue-100 px-2.5 py-0.5 rounded-full uppercase">Cas 1</span>
+                        <h4 class="font-extrabold text-blue-950 text-xl">π<sub>i</sub> &lt; K</h4>
+                        <p class="text-xs font-bold text-blue-900">Évolution dans le SENS DIRECT (1)</p>
+                        <p class="text-xs text-blue-800">
+                            Le système favorise l'<strong>Estérification</strong> (formation d'ester et d'eau) pour faire augmenter π jusqu'à la valeur K.
+                        </p>
+                    </div>
+
+                    <div class="bg-purple-50 border border-purple-200 rounded-xl p-4 text-center space-y-2">
+                        <span class="text-xs font-bold text-purple-600 bg-purple-100 px-2.5 py-0.5 rounded-full uppercase">Cas 2</span>
+                        <h4 class="font-extrabold text-purple-950 text-xl">π<sub>i</sub> &gt; K</h4>
+                        <p class="text-xs font-bold text-purple-900">Évolution dans le SENS INVERSE (2)</p>
+                        <p class="text-xs text-purple-800">
+                            Le système favorise l'<strong>Hydrolyse</strong> (consommation d'ester et d'eau) pour faire diminuer π jusqu'à K.
+                        </p>
+                    </div>
+
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-center space-y-2">
+                        <span class="text-xs font-bold text-emerald-600 bg-emerald-100 px-2.5 py-0.5 rounded-full uppercase">Cas 3</span>
+                        <h4 class="font-extrabold text-emerald-950 text-xl">π<sub>i</sub> = K</h4>
+                        <p class="text-xs font-bold text-emerald-900">ÉQUILIBRE DYNAMIQUE</p>
+                        <p class="text-xs text-emerald-800">
+                            Le système est déjà à l'état d'équilibre. Pas de modification macroscopique observée.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Card 4: Taux d'avancement final -->
+            <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+                    <span class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-sm">4</span>
+                    <h2 class="text-lg font-bold text-slate-900">Taux d'Avancement Final (τ<sub>f</sub>)</h2>
+                </div>
+
+                <div class="text-slate-700 space-y-3 leading-relaxed">
+                    <p class="text-sm">
+                        Le taux d'avancement final mesure l'état d'avancement d'une réaction limitée à l'équilibre :
+                    </p>
+                    <div class="bg-slate-50 p-3 rounded-xl text-center border border-slate-200 font-bold text-slate-900 text-base flex justify-center items-center gap-2">
+                        <span>τ<sub>f</sub> =</span>
+                        <div class="math-frac">
+                            <span class="math-num">x<sub>f</sub></span>
+                            <span class="math-den">x<sub>max</sub></span>
+                        </div>
+                    </div>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-start gap-2">
+                            <span class="text-indigo-600 font-bold">•</span>
+                            <span><strong>Mélange initial équimolaire (1 mol d'acide + 1 mol d'alcool primaire) :</strong> À l'équilibre, x<sub>f</sub> = 2/3 mol ≈ 0,67 mol, donc τ<sub>f</sub> = (2/3)/1 ≈ 0,67 (soit <strong>67%</strong>). La réaction est limitée.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-indigo-600 font-bold">•</span>
+                            <span><strong>Influence d'un excès de réactif :</strong> En ajoutant un excès d'alcool ou d'acide, π<sub>i</sub> diminue, le système évolue dans le sens direct (1), ce qui augmente le taux d'avancement final par rapport au réactif limitant.</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- TAB 2: SIMULATEUR & COURBES ANIMÉES -->
+        <div id="tab-simu" class="hidden space-y-6">
+
+            <!-- Controls Panel & Realtime Diagnostics -->
+            <div class="grid lg:grid-cols-3 gap-6">
+
+                <!-- Inputs Form -->
+                <div class="lg:col-span-1 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <h3 class="font-extrabold text-slate-900 text-base flex items-center gap-2">
+                            <span>⚙️</span> Conditions Initiales
+                        </h3>
+                        <button onclick="presetEquimolar()" class="text-xs text-indigo-600 font-semibold bg-indigo-50 px-2.5 py-1 rounded-md hover:bg-indigo-100 transition-colors">
+                            Équimolaire
+                        </button>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Acide carboxylique n<sub>i</sub>(Acide) (mol)</label>
+                            <input id="input-n-acide" type="number" step="0.1" min="0" value="1.0" oninput="runSimulation()" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Alcool n<sub>i</sub>(Alcool) (mol)</label>
+                            <input id="input-n-alcool" type="number" step="0.1" min="0" value="1.0" oninput="runSimulation()" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Ester n<sub>i</sub>(Ester) (mol)</label>
+                            <input id="input-n-ester" type="number" step="0.1" min="0" value="0.0" oninput="runSimulation()" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Eau n<sub>i</sub>(Eau) (mol)</label>
+                            <input id="input-n-eau" type="number" step="0.1" min="0" value="0.0" oninput="runSimulation()" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Constante d'équilibre K</label>
+                            <input id="input-k" type="number" step="0.1" min="0.1" value="4.0" oninput="runSimulation()" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Presets buttons -->
+                    <div class="pt-2 flex flex-wrap gap-2">
+                        <button onclick="presetExcesAlcool()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-2.5 py-1.5 rounded-lg transition-colors">
+                            + Excès Alcool (2 mol)
+                        </button>
+                        <button onclick="presetHydrolyse()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-2.5 py-1.5 rounded-lg transition-colors">
+                            💧 Hydrolyse pure (1 mol)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Simulation Output Metrics & Diagnostics -->
+                <div class="lg:col-span-2 space-y-4">
+
+                    <div class="grid sm:grid-cols-4 gap-3">
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm text-center">
+                            <span class="text-xs font-bold text-slate-400 uppercase">Quotient Initial π<sub>i</sub></span>
+                            <div id="metric-pi-i" class="text-xl font-extrabold text-indigo-600 mt-1">0.00</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm text-center">
+                            <span class="text-xs font-bold text-slate-400 uppercase">Constante K</span>
+                            <div id="metric-k" class="text-xl font-extrabold text-slate-800 mt-1">4.00</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm text-center">
+                            <span class="text-xs font-bold text-slate-400 uppercase">Avancement x<sub>f</sub></span>
+                            <div id="metric-xf" class="text-xl font-extrabold text-emerald-600 mt-1">0.67 mol</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm text-center">
+                            <span class="text-xs font-bold text-slate-400 uppercase">Taux Final τ<sub>f</sub></span>
+                            <div id="metric-tau" class="text-xl font-extrabold text-blue-600 mt-1">66.7%</div>
+                        </div>
+                    </div>
+
+                    <!-- Diagnostic Alert -->
+                    <div id="diag-container" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-extrabold text-slate-900 text-sm">Diagnostic d'Évolution Spontanée</h4>
+                            <span id="badge-sens" class="text-xs font-extrabold px-3 py-1 rounded-full bg-blue-100 text-blue-700">Sens (1) Estérification</span>
+                        </div>
+                        <div id="diag-explanation" class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-700 leading-relaxed font-medium">
+                            Diagnostic en cours...
+                        </div>
+                    </div>
+
+                    <!-- Animation Control Bar -->
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-2">
+                            <button onclick="startAnimation()" class="px-4 py-2 bg-indigo-600 text-white font-bold text-xs rounded-xl hover:bg-indigo-700 transition-colors flex items-center gap-1.5 shadow-sm">
+                                ▶️ Lancer la Cinétique
+                            </button>
+                            <button onclick="pauseAnimation()" class="px-3 py-2 bg-slate-100 text-slate-700 font-semibold text-xs rounded-xl hover:bg-slate-200 transition-colors">
+                                ⏸️ Pause
+                            </button>
+                            <button onclick="resetAnimation()" class="px-3 py-2 bg-slate-100 text-slate-700 font-semibold text-xs rounded-xl hover:bg-slate-200 transition-colors">
+                                🔄 Réinitialiser
+                            </button>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold text-slate-500">Vitesse :</span>
+                            <select id="select-speed" onchange="changeSpeed()" class="text-xs font-semibold bg-slate-100 border border-slate-200 rounded-lg px-2 py-1 focus:outline-none">
+                                <option value="1">1x Normal</option>
+                                <option value="2">2x Rapide</option>
+                                <option value="0.5">0.5x Lent</option>
+                            </select>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Animated Charts Grid -->
+            <div class="grid md:grid-cols-2 gap-6">
+
+                <!-- Chart 1: Trajectory of pi(t) -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                        <h4 class="font-extrabold text-slate-900 text-sm">📈 Évolution de la Fonction des Concentrations π(t)</h4>
+                        <span class="text-xs font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">Asymptote → K</span>
+                    </div>
+                    <div class="relative w-full h-64">
+                        <canvas id="chart-pi"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 2: Quantities of Matter n(t) -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                        <h4 class="font-extrabold text-slate-900 text-sm">🧪 Évolution des Quantités de Matière n(t)</h4>
+                        <span class="text-xs font-semibold text-slate-400">4 espèces (mol)</span>
+                    </div>
+                    <div class="relative w-full h-64">
+                        <canvas id="chart-n"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- TAB 3: EXERCICES D'APPLICATION CORRIGÉS (TYPE BAC) -->
+        <div id="tab-exos" class="hidden space-y-6">
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+                <div>
+                    <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">Entraînement Bac Tunisien</span>
+                    <h3 class="text-xl font-extrabold text-slate-900">Exercices d'Application Corrigés</h3>
+                    <p class="text-sm text-slate-500">Calculs de π<sub>i</sub>, constante K, prévision de l'évolution spontanée et taux d'avancement τ<sub>f</sub>.</p>
+                </div>
+                <span class="text-3xl">✏️</span>
+            </div>
+
+            <!-- Exo 1 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-sm">1</span>
+                        <h4 class="font-extrabold text-slate-900 text-base">Exercice 1 : Prévision du sens d'évolution spontanée</h4>
+                    </div>
+                    <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">Bac Sc. Exp. & Math</span>
+                </div>
+
+                <div class="text-sm text-slate-700 leading-relaxed space-y-2">
+                    <p>
+                        Dans un ballon maintenu à 100°C, on mélange initialement :
+                    </p>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 font-semibold text-slate-900 text-center">
+                        n<sub>i</sub>(Acide) = 0,2 mol, &nbsp; n<sub>i</sub>(Alcool) = 0,2 mol, &nbsp; n<sub>i</sub>(Ester) = 0,4 mol, &nbsp; n<sub>i</sub>(Eau) = 0,4 mol.
+                    </div>
+                    <p>
+                        La constante d'équilibre d'estérification à 100°C est <strong>K = 4,0</strong>.
+                    </p>
+                    <p class="font-bold text-slate-900 pt-1">
+                        1. Calculer la valeur initiale de la fonction des concentrations π<sub>i</sub>.<br>
+                        2. Déterminer en le justifiant le sens d'évolution spontanée du système.
+                    </p>
+                </div>
+
+                <div class="pt-2">
+                    <button onclick="toggleSolution('sol-1')" class="px-4 py-2 bg-indigo-50 border border-indigo-200 text-indigo-700 font-bold text-xs rounded-xl hover:bg-indigo-100 transition-colors flex items-center gap-2">
+                        <span>💡 Voir la Solution Détaillée</span>
+                    </button>
+                    <div id="sol-1" class="hidden mt-3 p-4 bg-emerald-50/80 border border-emerald-200 rounded-xl text-xs text-emerald-950 space-y-2 leading-relaxed">
+                        <h5 class="font-bold text-emerald-900">Solution Détaillée :</h5>
+                        <p class="flex items-center gap-2 flex-wrap">
+                            <strong>1. Calcul de π<sub>i</sub> :</strong>
+                            <span>π<sub>i</sub> = (n<sub>i</sub>(Ester) · n<sub>i</sub>(Eau)) / (n<sub>i</sub>(Acide) · n<sub>i</sub>(Alcool)) = (0,4 × 0,4) / (0,2 × 0,2) = 0,16 / 0,04 = <strong>4,0</strong></span>
+                        </p>
+                        <p>
+                            <strong>2. Conclusion :</strong><br>
+                            On constate que <strong>π<sub>i</sub> = 4,0 = K</strong>. Le système chimique est <strong>déjà à l'état d'équilibre dynamique</strong> à l'instant initial. Il ne subit aucune évolution spontanée macroscopique.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exo 2 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-sm">2</span>
+                        <h4 class="font-extrabold text-slate-900 text-base">Exercice 2 : Composition à l'équilibre d'un mélange équimolaire</h4>
+                    </div>
+                    <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">Bac Technique & Sc. Exp</span>
+                </div>
+
+                <div class="text-sm text-slate-700 leading-relaxed space-y-2">
+                    <p>
+                        On fait réagir à T = 100°C une mole d'acide éthanoïque avec une mole d'éthanol (K = 4,0).
+                    </p>
+                    <p class="font-bold text-slate-900 pt-1">
+                        1. Dresser le tableau d'avancement de la réaction.<br>
+                        2. Déterminer la valeur de l'avancement final x<sub>f</sub> et la composition du mélange à l'équilibre.<br>
+                        3. En déduire le taux d'avancement final τ<sub>f</sub>.
+                    </p>
+                </div>
+
+                <div class="pt-2">
+                    <button onclick="toggleSolution('sol-2')" class="px-4 py-2 bg-indigo-50 border border-indigo-200 text-indigo-700 font-bold text-xs rounded-xl hover:bg-indigo-100 transition-colors flex items-center gap-2">
+                        <span>💡 Voir la Solution Détaillée</span>
+                    </button>
+                    <div id="sol-2" class="hidden mt-3 p-4 bg-emerald-50/80 border border-emerald-200 rounded-xl text-xs text-emerald-950 space-y-2 leading-relaxed">
+                        <h5 class="font-bold text-emerald-900">Solution Détaillée :</h5>
+                        <p>
+                            <strong>1. Tableau d'avancement :</strong><br>
+                            À l'état initial : n(Acide) = 1, n(Alcool) = 1, n(Ester) = 0, n(Eau) = 0.<br>
+                            À l'état d'équilibre : n<sub>éq</sub>(Acide) = 1 - x<sub>f</sub>, n<sub>éq</sub>(Alcool) = 1 - x<sub>f</sub>, n<sub>éq</sub>(Ester) = x<sub>f</sub>, n<sub>éq</sub>(Eau) = x<sub>f</sub>.
+                        </p>
+                        <p>
+                            <strong>2. Application de la loi d'action de masse π<sub>éq</sub> = K = 4 :</strong><br>
+                            x<sub>f</sub><sup>2</sup> / (1 - x<sub>f</sub>)<sup>2</sup> = 4 ⇒ x<sub>f</sub> / (1 - x<sub>f</sub>) = √4 = 2 ⇒ x<sub>f</sub> = 2 - 2x<sub>f</sub> ⇒ 3x<sub>f</sub> = 2 ⇒ <strong>x<sub>f</sub> = 2/3 ≈ 0,67 mol</strong>.<br>
+                            Composition à l'équilibre : n(Ester) = n(Eau) = 0,67 mol, et n(Acide) = n(Alcool) = 0,33 mol.
+                        </p>
+                        <p>
+                            <strong>3. Taux d'avancement final τ<sub>f</sub> :</strong><br>
+                            τ<sub>f</sub> = x<sub>f</sub> / x<sub>max</sub> = (2/3) / 1 = 2/3 ≈ <strong>0,67 (soit 67%)</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exo 3 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-sm">3</span>
+                        <h4 class="font-extrabold text-slate-900 text-base">Exercice 3 : Réaction d'Hydrolyse pure</h4>
+                    </div>
+                    <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">Bac Math & Sc. Exp</span>
+                </div>
+
+                <div class="text-sm text-slate-700 leading-relaxed space-y-2">
+                    <p>
+                        On prépare un mélange contenant initialement 1 mol d'éthanoate d'éthyl (ester) et 1 mol d'eau sans acide ni alcool.
+                    </p>
+                    <p class="font-bold text-slate-900 pt-1">
+                        1. Montrer pourquoi le système évolue dans le sens d'hydrolyse (sens 2).<br>
+                        2. Déterminer la valeur de l'avancement final x<sub>f</sub> et le pourcentage d'ester hydrolysé à l'équilibre (K = 4,0).
+                    </p>
+                </div>
+
+                <div class="pt-2">
+                    <button onclick="toggleSolution('sol-3')" class="px-4 py-2 bg-indigo-50 border border-indigo-200 text-indigo-700 font-bold text-xs rounded-xl hover:bg-indigo-100 transition-colors flex items-center gap-2">
+                        <span>💡 Voir la Solution Détaillée</span>
+                    </button>
+                    <div id="sol-3" class="hidden mt-3 p-4 bg-emerald-50/80 border border-emerald-200 rounded-xl text-xs text-emerald-950 space-y-2 leading-relaxed">
+                        <h5 class="font-bold text-emerald-900">Solution Détaillée :</h5>
+                        <p>
+                            <strong>1. Sens d'évolution :</strong><br>
+                            À l'état initial, n<sub>i</sub>(Acide) = 0 et n<sub>i</sub>(Alcool) = 0. Le dénominateur de π<sub>i</sub> est nul, donc π<sub>i</sub> → +∞.<br>
+                            Comme <strong>π<sub>i</sub> &gt; K = 4</strong>, le système évolue spontanément dans le <strong>SENS INVERSE (2)</strong> (réaction d'hydrolyse) pour diminuer π jusqu'à la valeur K.
+                        </p>
+                        <p>
+                            <strong>2. Calcul de l'avancement final x<sub>f</sub> :</strong><br>
+                            À l'équilibre : n<sub>éq</sub>(Acide) = n<sub>éq</sub>(Alcool) = x<sub>f</sub>, et n<sub>éq</sub>(Ester) = n<sub>éq</sub>(Eau) = 1 - x<sub>f</sub>.<br>
+                            π<sub>éq</sub> = (1 - x<sub>f</sub>)<sup>2</sup> / x<sub>f</sub><sup>2</sup> = K = 4 ⇒ (1 - x<sub>f</sub>) / x<sub>f</sub> = 2 ⇒ 1 - x<sub>f</sub> = 2x<sub>f</sub> ⇒ 3x<sub>f</sub> = 1 ⇒ <strong>x<sub>f</sub> = 1/3 ≈ 0,33 mol</strong>.<br>
+                            Pourcentage d'ester hydrolysé : x<sub>f</sub> / 1 = 1/3 ≈ <strong>33,3%</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- TAB 4: FLASHCARDS INTERACTIVES -->
+        <div id="tab-flashcards" class="hidden space-y-6">
+
+            <!-- Flashcard Header Bar -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <div>
+                    <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">Révisions Interactives</span>
+                    <h3 class="text-lg font-extrabold text-slate-900">Flashcards Recto / Verso (10 Cartes)</h3>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="shuffleCards()" class="px-3.5 py-1.5 text-xs font-semibold bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 transition-colors flex items-center gap-1.5">
+                        🔀 Mélanger
+                    </button>
+                    <span id="card-counter" class="text-sm font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
+                        Carte 1 / 10
+                    </span>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                <div id="progress-bar" class="bg-indigo-600 h-full w-1/10 transition-all duration-300"></div>
+            </div>
+
+            <!-- 3D Card Scene -->
+            <div class="card-scene w-full max-w-2xl mx-auto h-80 cursor-pointer" onclick="flipCard()">
+                <div id="flashcard-container" class="card-inner shadow-xl rounded-3xl">
+
+                    <!-- FRONT (RECTO) -->
+                    <div class="card-face card-front p-6 md:p-8">
+                        <div class="flex items-center justify-between border-b border-indigo-100 pb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">Question (Recto)</span>
+                            <span class="text-xs text-slate-400">Clic / Espace pour tourner 🔄</span>
+                        </div>
+                        <div class="flex-grow flex items-center justify-center text-center px-2 py-4">
+                            <div id="card-question" class="text-lg md:text-xl font-bold text-slate-800 leading-relaxed">
+                                Chargement...
+                            </div>
+                        </div>
+                        <div class="text-center text-xs font-semibold text-slate-400 border-t border-slate-100 pt-2">
+                            💡 Cliquez sur la carte ou le bouton sous la carte pour voir le verso
+                        </div>
+                    </div>
+
+                    <!-- BACK (VERSO) -->
+                    <div class="card-face card-back p-6 md:p-8">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/80 px-3 py-1 rounded-full border border-emerald-800">Réponse (Verso)</span>
+                            <span class="text-xs text-slate-400">Réponse du cours</span>
+                        </div>
+                        <div class="flex-grow flex items-center justify-center text-center px-2 py-4">
+                            <div id="card-answer" class="text-base md:text-lg font-medium text-slate-100 leading-relaxed w-full">
+                                Chargement...
+                            </div>
+                        </div>
+                        <div class="text-center text-xs font-semibold text-slate-400 border-t border-slate-800 pt-2">
+                            ← Utilisez les flèches pour passer à la carte suivante →
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Flashcard Controls -->
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <button onclick="prevCard()" class="px-5 py-2.5 bg-white border border-slate-200 text-slate-700 font-semibold rounded-xl hover:bg-slate-50 shadow-xs transition-all flex items-center gap-2 text-sm">
+                    ⬅️ Précédente
+                </button>
+                <button id="btn-flip-action" onclick="flipCard()" class="px-6 py-2.5 bg-indigo-600 text-white font-bold rounded-xl hover:bg-indigo-700 shadow-md transition-all flex items-center gap-2 text-sm">
+                    🔄 Voir le Verso (Réponse)
+                </button>
+                <button onclick="nextCard()" class="px-5 py-2.5 bg-white border border-slate-200 text-slate-700 font-semibold rounded-xl hover:bg-slate-50 shadow-xs transition-all flex items-center gap-2 text-sm">
+                    Suivante ➡️
+                </button>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 text-center text-xs text-slate-500">
+            Fiche de cours interactive conforme au programme tunisien de Chimie (Terminales) • Exemple : Estérification - Hydrolyse
+         <p>&copy simphysique.tn - chrif.md@gmail.com</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // 10 Flashcards Data formatted with clean typography & HTML
+        const flashcardsData = [
+            {
+                q: "Quelle est l'équation-bilan générale de la réaction réversible d'estérification-hydrolyse ?",
+                a: "<div class='space-y-2'><div class='font-bold text-indigo-300 text-base'>Acide carboxylique + Alcool ⇇ (1) / (2) ⇉ Ester + Eau</div><div class='text-slate-300 text-sm'>R-COOH + R'-OH ⇌ R-COO-R' + H<sub>2</sub>O</div></div>"
+            },
+            {
+                q: "Comment s'exprime la fonction des concentrations π(t) pour le mélange liquide d'estérification-hydrolyse ?",
+                a: "<div class='space-y-2'><div class='text-base font-bold text-emerald-300'>π(t) = ([Ester] · [Eau]) / ([Acide] · [Alcool]) = (n<sub>ester</sub> · n<sub>eau</sub>) / (n<sub>acide</sub> · n<sub>alcool</sub>)</div><div class='text-xs text-slate-300'>L'eau est un produit formé, sa concentration intervient explicitement et le volume V se simplifie !</div></div>"
+            },
+            {
+                q: "Que énonce la Loi d'Action de Masse (LAM) à l'état d'équilibre dynamique ?",
+                a: "<div class='space-y-2'><div>À l'état d'équilibre dynamique et à température T donnée, la fonction des concentrations π prend une valeur constante <strong>K(T)</strong> appelée constante d'équilibre :</div><div class='text-lg font-bold text-emerald-400 mt-1'>π<sub>éq</sub> = K(T)</div></div>"
+            },
+            {
+                q: "De quel(s) paramètre(s) dépend la constante d'équilibre K d'un système chimique donné ?",
+                a: "La constante d'équilibre K dépend <strong>uniquement de la température T</strong>. Elle est totalement indépendante des concentrations initiales et du volume du mélange."
+            },
+            {
+                q: "Quel est le sens d'évolution spontanée d'un système d'estérification-hydrolyse si π<sub>i</sub> &lt; K ?",
+                a: "Le système évolue spontanément dans le <strong>SENS DIRECT (1)</strong> (estérification). L'acide et l'alcool réagissent pour former l'ester et l'eau jusqu'à ce que π = K."
+            },
+            {
+                q: "Quel est le sens d'évolution spontanée d'un système d'estérification-hydrolyse si π<sub>i</sub> &gt; K ?",
+                a: "Le système évolue spontanément dans le <strong>SENS INVERSE (2)</strong> (hydrolyse). L'ester et l'eau se consomment pour régénérer l'acide et l'alcool jusqu'à ce que π = K."
+            },
+            {
+                q: "Que se passe-t-il si un mélange d'estérification-hydrolyse est préparé avec π<sub>i</sub> = K ?",
+                a: "Le système est <strong>déjà à l'état d'équilibre dynamique</strong>. Aucune évolution macroscopique n'est observée ( composition et quantités de matière constantes)."
+            },
+            {
+                q: "Quelle est la valeur de la constante d'équilibre K pour l'estérification d'un alcool primaire à 100°C ?",
+                a: "<div class='space-y-1'><div class='text-xl font-extrabold text-emerald-400'>K = 4,0</div><div class='text-xs text-slate-300'>Pour un mélange équimolaire initial (1 mol d'acide + 1 mol d'alcool), à l'équilibre n(ester)=n(eau)=2/3 mol et n(acide)=n(alcool)=1/3 mol. π<sub>éq</sub> = (2/3)<sup>2</sup> / (1/3)<sup>2</sup> = 4.</div></div>"
+            },
+            {
+                q: "Comment est défini le taux d'avancement final τ<sub>f</sub> et quelle est sa valeur pour un mélange équimolaire acide / alcool primaire ?",
+                a: "<div class='space-y-1'><div class='text-base font-bold text-indigo-300'>τ<sub>f</sub> = x<sub>f</sub> / x<sub>max</sub></div><div class='text-sm text-slate-200'>Pour un mélange équimolaire initial, x<sub>f</sub> = 2/3 mol ⇒ <strong>τ<sub>f</sub> ≈ 0,67 (67%)</strong>. La réaction est limitée.</div></div>"
+            },
+            {
+                q: "Pourquoi une modification du volume du réacteur n'a-t-elle aucun effet sur π(t) pour l'estérification-hydrolyse ?",
+                a: "Parce que le nombre de moles de réactifs est égal au nombre de moles de produits (<strong>Δn = 0</strong>). Dans la fraction π(t), les termes de volume V au numérateur et au dénominateur se simplifient exactement."
+            }
+        ];
+
+        let currentIndex = 0;
+        let cards = [...flashcardsData];
+
+        // Global Chart Instances & Animation Handles
+        let chartPiInstance = null;
+        let chartNInstance = null;
+        let animFrameId = null;
+        let animTimeStep = 0;
+        let maxTimeSteps = 50;
+        let animSpeedMultiplier = 1;
+
+        // Simulation parameters cache
+        let simData = {
+            nAcide: 1.0,
+            nAlcool: 1.0,
+            nEster: 0.0,
+            nEau: 0.0,
+            K: 4.0,
+            piI: 0,
+            xf: 0,
+            tau: 0,
+            sens: 1
+        };
+
+        function renderCard() {
+            const container = document.getElementById('flashcard-container');
+            const btnFlip = document.getElementById('btn-flip-action');
+            if(!container) return;
+
+            container.classList.remove('flipped');
+            if (btnFlip) btnFlip.innerHTML = '🔄 Voir le Verso (Réponse)';
+
+            const currentCard = cards[currentIndex];
+            document.getElementById('card-question').innerHTML = currentCard.q;
+            document.getElementById('card-answer').innerHTML = currentCard.a;
+            document.getElementById('card-counter').innerText = `Carte ${currentIndex + 1} / ${cards.length}`;
+            document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / cards.length) * 100}%`;
+        }
+
+        function flipCard() {
+            const container = document.getElementById('flashcard-container');
+            const btnFlip = document.getElementById('btn-flip-action');
+            if(container) {
+                container.classList.toggle('flipped');
+                const isFlipped = container.classList.contains('flipped');
+                if (btnFlip) {
+                    btnFlip.innerHTML = isFlipped ? '↩️ Masquer la Réponse' : '🔄 Voir le Verso (Réponse)';
+                }
+            }
+        }
+
+        function nextCard() {
+            currentIndex = (currentIndex + 1) % cards.length;
+            renderCard();
+        }
+
+        function prevCard() {
+            currentIndex = (currentIndex - 1 + cards.length) % cards.length;
+            renderCard();
+        }
+
+        function shuffleCards() {
+            for (let i = cards.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [cards[i], cards[j]] = [cards[j], cards[i]];
+            }
+            currentIndex = 0;
+            renderCard();
+        }
+
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.classList.toggle('hidden');
+            }
+        }
+
+        function switchTab(tab) {
+            const tabs = ['cours', 'simu', 'exos', 'flashcards'];
+            tabs.forEach(t => {
+                const el = document.getElementById(`tab-${t}`);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (t === tab) {
+                    el.classList.remove('hidden');
+                    btn.className = "px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 bg-white text-indigo-600 shadow-sm whitespace-nowrap";
+                } else {
+                    el.classList.add('hidden');
+                    btn.className = "px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900 whitespace-nowrap";
+                }
+            });
+
+            if (tab === 'flashcards') {
+                renderCard();
+            } else if (tab === 'simu') {
+                if (!chartPiInstance) {
+                    initCharts();
+                }
+                runSimulation();
+            }
+        }
+
+        // --- SIMULATION ENGINE ---
+        function calculateEquilibrium(nAcide, nAlcool, nEster, nEau, K) {
+            const num = nEster * nEau;
+            const den = nAcide * nAlcool;
+            let piI = den > 1e-9 ? num / den : 9999;
+            
+            let xf = 0;
+            let sens = 1;
+
+            if (Math.abs(piI - K) < 1e-4) {
+                sens = 0;
+                xf = 0;
+            } else if (piI < K) {
+                sens = 1;
+                const a = 1 - K;
+                const b = (nEster + nEau) + K * (nAcide + nAlcool);
+                const c = (nEster * nEau) - K * (nAcide * nAlcool);
+
+                let xMax = Math.min(nAcide, nAlcool);
+                if (Math.abs(a) < 1e-6) {
+                    xf = -c / b;
+                } else {
+                    const delta = b * b - 4 * a * c;
+                    const r1 = (-b + Math.sqrt(delta)) / (2 * a);
+                    const r2 = (-b - Math.sqrt(delta)) / (2 * a);
+                    if (r1 > 0 && r1 <= xMax + 1e-5) xf = r1;
+                    else if (r2 > 0 && r2 <= xMax + 1e-5) xf = r2;
+                }
+            } else {
+                sens = 2;
+                const a = 1 - K;
+                const b = -(nEster + nEau) - K * (nAcide + nAlcool);
+                const c = (nEster * nEau) - K * (nAcide * nAlcool);
+
+                let xMax = Math.min(nEster, nEau);
+                if (Math.abs(a) < 1e-6) {
+                    xf = -c / b;
+                } else {
+                    const delta = b * b - 4 * a * c;
+                    const r1 = (-b + Math.sqrt(delta)) / (2 * a);
+                    const r2 = (-b - Math.sqrt(delta)) / (2 * a);
+                    if (r1 > 0 && r1 <= xMax + 1e-5) xf = r1;
+                    else if (r2 > 0 && r2 <= xMax + 1e-5) xf = r2;
+                }
+            }
+
+            let xMaxRef = 1;
+            if (sens === 1) {
+                xMaxRef = Math.min(nAcide, nAlcool);
+            } else if (sens === 2) {
+                xMaxRef = Math.min(nEster, nEau);
+            }
+            let tau = xMaxRef > 0 ? (xf / xMaxRef) * 100 : 0;
+
+            return { piI, xf, tau, sens };
+        }
+
+        function runSimulation() {
+            const nAcide = parseFloat(document.getElementById('input-n-acide').value) || 0;
+            const nAlcool = parseFloat(document.getElementById('input-n-alcool').value) || 0;
+            const nEster = parseFloat(document.getElementById('input-n-ester').value) || 0;
+            const nEau = parseFloat(document.getElementById('input-n-eau').value) || 0;
+            const K = parseFloat(document.getElementById('input-k').value) || 4;
+
+            const res = calculateEquilibrium(nAcide, nAlcool, nEster, nEau, K);
+
+            simData = { nAcide, nAlcool, nEster, nEau, K, ...res };
+
+            document.getElementById('metric-pi-i').innerText = simData.piI > 1000 ? "∞" : simData.piI.toFixed(2);
+            document.getElementById('metric-k').innerText = simData.K.toFixed(2);
+            document.getElementById('metric-xf').innerText = (simData.sens === 2 ? "-" : "+") + simData.xf.toFixed(2) + " mol";
+            document.getElementById('metric-tau').innerText = simData.tau.toFixed(1) + "%";
+
+            const badge = document.getElementById('badge-sens');
+            const diag = document.getElementById('diag-explanation');
+
+            if (simData.sens === 1) {
+                badge.className = "text-xs font-extrabold px-3 py-1 rounded-full bg-blue-100 text-blue-700";
+                badge.innerText = "Sens (1) Estérification";
+                diag.className = "bg-blue-50/70 border border-blue-200 rounded-xl p-4 text-xs text-blue-950 leading-relaxed";
+                diag.innerHTML = `Puisque <strong>π<sub>i</sub> (${simData.piI.toFixed(2)}) &lt; K (${simData.K.toFixed(2)})</strong>, le système évolue spontanément dans le <strong>SENS DIRECT (1)</strong> (estérification). L'acide et l'alcool se consomment pour former de l'ester et de l'eau.`;
+            } else if (simData.sens === 2) {
+                badge.className = "text-xs font-extrabold px-3 py-1 rounded-full bg-purple-100 text-purple-700";
+                badge.innerText = "Sens (2) Hydrolyse";
+                diag.className = "bg-purple-50/70 border border-purple-200 rounded-xl p-4 text-xs text-purple-950 leading-relaxed";
+                diag.innerHTML = `Puisque <strong>π<sub>i</sub> (${simData.piI > 1000 ? "∞" : simData.piI.toFixed(2)}) &gt; K (${simData.K.toFixed(2)})</strong>, le système évolue spontanément dans le <strong>SENS INVERSE (2)</strong> (hydrolyse). L'ester et l'eau se consomment pour régénérer l'acide et l'alcool.`;
+            } else {
+                badge.className = "text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700";
+                badge.innerText = "Équilibre Dynamique";
+                diag.className = "bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 text-xs text-emerald-950 leading-relaxed";
+                diag.innerHTML = `Puisque <strong>π<sub>i</sub> = K = ${simData.K.toFixed(2)}</strong>, le système est <strong>déjà à l'état d'équilibre</strong>. Aucune variation macroscopique des quantités de matière.`;
+            }
+
+            resetAnimation();
+        }
+
+        function presetEquimolar() {
+            document.getElementById('input-n-acide').value = "1.0";
+            document.getElementById('input-n-alcool').value = "1.0";
+            document.getElementById('input-n-ester').value = "0.0";
+            document.getElementById('input-n-eau').value = "0.0";
+            document.getElementById('input-k').value = "4.0";
+            runSimulation();
+        }
+
+        function presetExcesAlcool() {
+            document.getElementById('input-n-acide').value = "1.0";
+            document.getElementById('input-n-alcool').value = "2.0";
+            document.getElementById('input-n-ester').value = "0.0";
+            document.getElementById('input-n-eau').value = "0.0";
+            document.getElementById('input-k').value = "4.0";
+            runSimulation();
+        }
+
+        function presetHydrolyse() {
+            document.getElementById('input-n-acide').value = "0.0";
+            document.getElementById('input-n-alcool').value = "0.0";
+            document.getElementById('input-n-ester').value = "1.0";
+            document.getElementById('input-n-eau').value = "1.0";
+            document.getElementById('input-k').value = "4.0";
+            runSimulation();
+        }
+
+        // --- CHART.JS ANIMATION ENGINE ---
+        function initCharts() {
+            const ctxPi = document.getElementById('chart-pi').getContext('2d');
+            const ctxN = document.getElementById('chart-n').getContext('2d');
+
+            chartPiInstance = new Chart(ctxPi, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [
+                        {
+                            label: 'π(t) Quotient',
+                            data: [],
+                            borderColor: '#4f46e5',
+                            backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.3,
+                            pointRadius: 0
+                        },
+                        {
+                            label: 'K (Constante)',
+                            data: [],
+                            borderColor: '#ef4444',
+                            borderWidth: 2,
+                            borderDash: [6, 4],
+                            fill: false,
+                            pointRadius: 0
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: false,
+                    scales: {
+                        x: { title: { display: true, text: 'Temps (u.a.)', font: { weight: 'bold', size: 10 } } },
+                        y: { title: { display: true, text: 'Valeur de π(t)', font: { weight: 'bold', size: 10 } }, beginAtZero: true }
+                    },
+                    plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11, weight: 'bold' } } } }
+                }
+            });
+
+            chartNInstance = new Chart(ctxN, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [
+                        { label: 'n(Acide)', data: [], borderColor: '#dc2626', borderWidth: 2, tension: 0.3, pointRadius: 0 },
+                        { label: 'n(Alcool)', data: [], borderColor: '#ea580c', borderWidth: 2, tension: 0.3, pointRadius: 0 },
+                        { label: 'n(Ester)', data: [], borderColor: '#16a34a', borderWidth: 2.5, tension: 0.3, pointRadius: 0 },
+                        { label: 'n(Eau)', data: [], borderColor: '#0284c7', borderWidth: 2.5, tension: 0.3, pointRadius: 0 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: false,
+                    scales: {
+                        x: { title: { display: true, text: 'Temps (u.a.)', font: { weight: 'bold', size: 10 } } },
+                        y: { title: { display: true, text: 'Quantités (mol)', font: { weight: 'bold', size: 10 } }, beginAtZero: true }
+                    },
+                    plugins: { legend: { position: 'top', labels: { boxWidth: 10, font: { size: 10, weight: 'bold' } } } }
+                }
+            });
+        }
+
+        function generateFullCurveData() {
+            const labels = [];
+            const piValues = [];
+            const kValues = [];
+            const nAcideArr = [];
+            const nAlcoolArr = [];
+            const nEsterArr = [];
+            const nEauArr = [];
+
+            const totalSteps = maxTimeSteps;
+            const { nAcide, nAlcool, nEster, nEau, K, xf, sens } = simData;
+
+            for (let i = 0; i <= totalSteps; i++) {
+                const progress = i / totalSteps;
+                const alpha = 1 - Math.exp(-4.5 * progress);
+                
+                let dx = xf * alpha;
+                let curAcide, curAlcool, curEster, curEau;
+
+                if (sens === 1) {
+                    curAcide = Math.max(0, nAcide - dx);
+                    curAlcool = Math.max(0, nAlcool - dx);
+                    curEster = nEster + dx;
+                    curEau = nEau + dx;
+                } else if (sens === 2) {
+                    curAcide = nAcide + dx;
+                    curAlcool = nAlcool + dx;
+                    curEster = Math.max(0, nEster - dx);
+                    curEau = Math.max(0, nEau - dx);
+                } else {
+                    curAcide = nAcide;
+                    curAlcool = nAlcool;
+                    curEster = nEster;
+                    curEau = nEau;
+                }
+
+                const den = curAcide * curAlcool;
+                let piT = den > 1e-9 ? (curEster * curEau) / den : 999;
+                if (piT > 50) piT = 50;
+
+                labels.push(i.toString());
+                piValues.push(piT);
+                kValues.push(K);
+                nAcideArr.push(curAcide);
+                nAlcoolArr.push(curAlcool);
+                nEsterArr.push(curEster);
+                nEauArr.push(curEau);
+            }
+
+            return { labels, piValues, kValues, nAcideArr, nAlcoolArr, nEsterArr, nEauArr };
+        }
+
+        function updateChartsStep(step) {
+            if (!chartPiInstance || !chartNInstance) return;
+            const data = generateFullCurveData();
+
+            const subLabels = data.labels.slice(0, step + 1);
+            const subPi = data.piValues.slice(0, step + 1);
+            const subK = data.kValues.slice(0, step + 1);
+
+            const subAcide = data.nAcideArr.slice(0, step + 1);
+            const subAlcool = data.nAlcoolArr.slice(0, step + 1);
+            const subEster = data.nEsterArr.slice(0, step + 1);
+            const subEau = data.nEauArr.slice(0, step + 1);
+
+            chartPiInstance.data.labels = subLabels;
+            chartPiInstance.data.datasets[0].data = subPi;
+            chartPiInstance.data.datasets[1].data = subK;
+            chartPiInstance.update();
+
+            chartNInstance.data.labels = subLabels;
+            chartNInstance.data.datasets[0].data = subAcide;
+            chartNInstance.data.datasets[1].data = subAlcool;
+            chartNInstance.data.datasets[2].data = subEster;
+            chartNInstance.data.datasets[3].data = subEau;
+            chartNInstance.update();
+        }
+
+        function startAnimation() {
+            if (animFrameId) cancelAnimationFrame(animFrameId);
+
+            let lastTime = performance.now();
+            const animate = (time) => {
+                const delta = time - lastTime;
+                if (delta > (60 / animSpeedMultiplier)) {
+                    lastTime = time;
+                    animTimeStep++;
+                    if (animTimeStep > maxTimeSteps) {
+                        animTimeStep = maxTimeSteps;
+                        updateChartsStep(animTimeStep);
+                        return;
+                    }
+                    updateChartsStep(animTimeStep);
+                }
+                animFrameId = requestAnimationFrame(animate);
+            };
+            animFrameId = requestAnimationFrame(animate);
+        }
+
+        function pauseAnimation() {
+            if (animFrameId) {
+                cancelAnimationFrame(animFrameId);
+                animFrameId = null;
+            }
+        }
+
+        function resetAnimation() {
+            pauseAnimation();
+            animTimeStep = 0;
+            updateChartsStep(0);
+        }
+
+        function changeSpeed() {
+            const val = parseFloat(document.getElementById('select-speed').value) || 1;
+            animSpeedMultiplier = val;
+        }
+
+        // Keyboard Controls
+        document.addEventListener('keydown', (e) => {
+            const flashcardsTab = document.getElementById('tab-flashcards');
+            if (!flashcardsTab.classList.contains('hidden')) {
+                if (e.key === 'ArrowRight') nextCard();
+                if (e.key === 'ArrowLeft') prevCard();
+                if (e.key === ' ' || e.key === 'Enter') {
+                    e.preventDefault();
+                    flipCard();
+                }
+            }
+        });
+
+        // Initialize on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCard();
+            if (window.renderMathInElement) {
+                try {
+                    window.renderMathInElement(document.body, {
+                        delimiters: [
+                            {left: '$$', right: '$$', display: true},
+                            {left: '$', right: '$', display: false}
+                        ],
+                        throwOnError: false
+                    });
+                } catch(e) {}
+            }
+        });
+    </script>
+
+<!-- NAV-FLOTTANTE:début -->
+<style>
+  .nvf-btn{position:fixed;z-index:2147483000;display:inline-flex;align-items:center;justify-content:center;
+    border:0;cursor:pointer;text-decoration:none;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:#1e293b;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.28);
+    transition:transform .2s ease,opacity .25s ease,background-color .2s ease,visibility .25s}
+  .nvf-btn:hover{background:#0f172a;transform:translateY(-2px)}
+  .nvf-btn:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+  .nvf-btn svg{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .nvf-home{left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));
+    gap:8px;height:46px;padding:0 18px 0 14px;border-radius:999px;font-size:14px;font-weight:600;line-height:1}
+  .nvf-top{right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));
+    width:48px;height:48px;border-radius:50%;opacity:0;visibility:hidden;transform:translateY(12px)}
+  .nvf-top.nvf-show{opacity:1;visibility:visible;transform:translateY(0)}
+  .nvf-top.nvf-show:hover{transform:translateY(-2px)}
+  @media (max-width:480px){.nvf-home span{display:none}.nvf-home{width:46px;padding:0}}
+  @media print{.nvf-btn{display:none!important}}
+  @media (prefers-reduced-motion:reduce){.nvf-btn{transition:none}}
+</style>
+<a class="nvf-btn nvf-home" href="page_cours.html" aria-label="Retour à l’accueil" title="Retour à l’accueil">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
+  <span>Les cours</span>
+</a>
+<button type="button" class="nvf-btn nvf-top" id="nvfTop" aria-label="Remonter en haut de la page" title="Haut de page">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+<script>
+(function(){
+  var b=document.getElementById('nvfTop');if(!b)return;
+  var seuil=300,tick=false;
+  function maj(){
+    var y=window.pageYOffset||document.documentElement.scrollTop||0;
+    b.classList.toggle('nvf-show',y>seuil);tick=false;
+  }
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(maj);}},{passive:true});
+  b.addEventListener('click',function(){
+    var reduit=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:0,behavior:reduit?'auto':'smooth'});
+  });
+  maj();
+})();
+</script>
+<!-- NAV-FLOTTANTE:fin -->
+</body>
+</html>

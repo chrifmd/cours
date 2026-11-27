@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pH des Solutions Aqueuses - Cours (v2) & Courbes pH = f(-log C)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        .card-inner { transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-inner.flipped { transform: rotateY(180deg); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header Section -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Programme Tunisien</span>
+                    <span class="bg-slate-100 text-slate-700 text-xs font-semibold px-2.5 py-1 rounded-full">Terminale Chimie</span>
+                </div>
+                <h1 class="text-2xl font-extrabold text-slate-900 mt-1">pH des Solutions Aqueuses & Force des Acides/Bases</h1>
+                <p class="text-sm text-slate-500">Fiche de cours complète, Simulateur & Droites pH = f(-log C), Exercices & Flashcards</p>
+            </div>
+            <!-- Navigation Tabs -->
+            <div class="flex bg-slate-100 p-1 rounded-xl gap-1 overflow-x-auto">
+                <button id="tab-btn-cours" onclick="switchTab('cours')" class="px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 bg-white text-blue-600 shadow-sm whitespace-nowrap">
+                    📖 Fiche de Cours
+                </button>
+                <button id="tab-btn-simu" onclick="switchTab('simu')" class="px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900 whitespace-nowrap">
+                    🧪 Simulateur & Courbes pH = f(-log C)
+                </button>
+                <button id="tab-btn-exos" onclick="switchTab('exos')" class="px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900 whitespace-nowrap">
+                    ✏️ Exercices Bac (4)
+                </button>
+                <button id="tab-btn-flashcards" onclick="switchTab('flashcards')" class="px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900 whitespace-nowrap">
+                    🎴 Flashcards (10)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8">
+
+<!-- TAB 1: FICHE DE COURS -->
+        <div id="tab-cours" class="space-y-6">
+
+            <!-- Focus Banner -->
+            <div class="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-2xl p-5 text-blue-900">
+                <div class="flex items-start gap-3">
+                    <div class="bg-blue-600 text-white p-2 rounded-lg text-lg flex-shrink-0 mt-0.5">📌</div>
+                    <div>
+                        <h3 class="font-bold text-blue-950 text-base">Notions Fondamentales du Programme Tunisien (Terminale)</h3>
+                        <p class="text-sm text-blue-800/90 mt-1">
+                            Synthèse complète sur la définition du pH, l'autoprotolyse de l'eau, les domaines de linéarité des courbes <strong>pH = f(log C)</strong>, la comparaison quantitative des forces des acides et des bases <strong>à même concentration C</strong> ainsi qu'<strong>à même pH</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 1: Définition du pH & Autoprotolyse de l'eau -->
+            <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+                    <span class="w-8 h-8 rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center text-sm">1</span>
+                    <h2 class="text-lg font-bold text-slate-900">Définition du pH & Autoprotolyse de l'Eau</h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4 text-slate-700 leading-relaxed text-sm">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <h3 class="font-bold text-slate-900 text-base">Définition & Domaine d'application</h3>
+                        <p>Le <strong>pH</strong> mesure la molarité des ions hydronium H₃O⁺ dans les solutions aqueuses diluées ([H₃O⁺] ≤ 0,1 mol/L) :</p>
+                        <div class="bg-white p-3 rounded-lg border border-slate-300 text-center font-extrabold text-blue-700 text-base">
+                            pH = -log [H₃O⁺] &nbsp;&nbsp;⇔&nbsp;&nbsp; [H₃O⁺] = 10⁻ᵖᴴ (mol/L)
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                        <h3 class="font-bold text-slate-900 text-base">Autoprotolyse de l'Eau & Produit Ionique Kₑ</h3>
+                        <p>L'eau pure subit la réaction d'autoprotolyse : 2 H₂O ⇌ H₃O⁺ + OH⁻.</p>
+                        <p>Sa constante d'équilibre est le <strong>produit ionique Kₑ</strong> (à 25°C, Kₑ = 10⁻¹⁴, pKₑ = 14) :</p>
+                        <div class="bg-white p-3 rounded-lg border border-slate-300 text-center font-extrabold text-indigo-700 text-base">
+                            Kₑ = [H₃O⁺] · [OH⁻] = 10⁻¹⁴ &nbsp;&nbsp;(pKₑ = 14)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3 text-center text-xs font-bold pt-2">
+                    <div class="bg-red-50 text-red-700 border border-red-200 p-3 rounded-xl">
+                        Solution Acide<br><span class="text-base text-red-900 font-extrabold">pH < 7</span><br>[H₃O⁺] > [OH⁻]
+                    </div>
+                    <div class="bg-emerald-50 text-emerald-700 border border-emerald-200 p-3 rounded-xl">
+                        Solution Neutre<br><span class="text-base text-emerald-900 font-extrabold">pH = 7</span><br>[H₃O⁺] = [OH⁻] = 10⁻⁷ mol/L
+                    </div>
+                    <div class="bg-indigo-50 text-indigo-700 border border-indigo-200 p-3 rounded-xl">
+                        Solution Basique<br><span class="text-base text-indigo-900 font-extrabold">pH > 7</span><br>[H₃O⁺] < [OH⁻]
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Expressions du pH & Courbes pH = f(log C) -->
+            <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+                    <span class="w-8 h-8 rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center text-sm">2</span>
+                    <h2 class="text-lg font-bold text-slate-900">Expressions du pH & Courbes Linéaires pH = f(log C)</h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <!-- Acide Fort -->
+                    <div class="border border-red-200 bg-red-50/50 p-4 rounded-xl space-y-2">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-extrabold text-red-950 text-sm">🔴 Acide Fort (Ex: HCl, HNO₃)</h3>
+                            <span class="text-xs bg-red-100 text-red-800 font-bold px-2 py-0.5 rounded-full">Pente = -1</span>
+                        </div>
+                        <p class="text-xs text-slate-700">Dissociation totale (τf = 1). [H₃O⁺] = C.</p>
+                        <div class="bg-white p-3 rounded-lg border border-red-200 text-center font-extrabold text-red-700 text-base">
+                            pH = -log C
+                        </div>
+                        <p class="text-xs text-slate-600"><strong>Droite pH = f(log C) :</strong> Droite de pente <strong>-1</strong>. Valable pour C ≥ 10⁻⁶ mol/L.</p>
+                    </div>
+
+                    <!-- Base Forte -->
+                    <div class="border border-indigo-200 bg-indigo-50/50 p-4 rounded-xl space-y-2">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-extrabold text-indigo-950 text-sm">🔵 Base Forte (Ex: NaOH, KOH)</h3>
+                            <span class="text-xs bg-indigo-100 text-indigo-800 font-bold px-2 py-0.5 rounded-full">Pente = +1</span>
+                        </div>
+                        <p class="text-xs text-slate-700">Ionisation totale (τf = 1). [OH⁻] = C.</p>
+                        <div class="bg-white p-3 rounded-lg border border-indigo-200 text-center font-extrabold text-indigo-700 text-base">
+                            pH = 14 + log C &nbsp;&nbsp;(à 25°C)
+                        </div>
+                        <p class="text-xs text-slate-600"><strong>Droite pH = f(log C) :</strong> Droite de pente <strong>+1</strong>. Valable pour C ≥ 10⁻⁶ mol/L.</p>
+                    </div>
+
+                    <!-- Acide Faible -->
+                    <div class="border border-amber-200 bg-amber-50/50 p-4 rounded-xl space-y-2">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-extrabold text-amber-950 text-sm">🟡 Acide Faible (Ex: CH₃COOH)</h3>
+                            <span class="text-xs bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-full">Pente = -0,5</span>
+                        </div>
+                        <p class="text-xs text-slate-700">Si l'acide est faiblement ionisé (τf < 0,05) :</p>
+                        <div class="bg-white p-3 rounded-lg border border-amber-200 text-center font-extrabold text-amber-800 text-base">
+                            pH = ½ (pKₐ - log C)
+                        </div>
+                        <p class="text-xs text-slate-600"><strong>Droite pH = f(log C) :</strong> Droite de pente <strong>-0,5</strong>. Condition : pH ≤ pKₐ - 1.</p>
+                    </div>
+
+                    <!-- Base Faible -->
+                    <div class="border border-emerald-200 bg-emerald-50/50 p-4 rounded-xl space-y-2">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-extrabold text-emerald-950 text-sm">🟢 Base Faible (Ex: NH₃)</h3>
+                            <span class="text-xs bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full">Pente = +0,5</span>
+                        </div>
+                        <p class="text-xs text-slate-700">Si la base est faiblement ionisée (τf < 0,05) :</p>
+                        <div class="bg-white p-3 rounded-lg border border-emerald-200 text-center font-extrabold text-emerald-800 text-base">
+                            pH = ½ (14 + pKₐ + log C)
+                        </div>
+                        <p class="text-xs text-slate-600"><strong>Droite pH = f(log C) :</strong> Droite de pente <strong>+0,5</strong>. Condition : pH ≥ pKₐ + 1.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Comparaison des Forces à MÊME CONCENTRATION C et à MÊME pH -->
+            <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+                    <span class="w-8 h-8 rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center text-sm">3</span>
+                    <h2 class="text-lg font-bold text-slate-900">Comparaison des Forces des Acides et des Bases</h2>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-6">
+
+                    <!-- Block A: Comparaison à MÊME CONCENTRATION C -->
+                    <div class="bg-slate-50 border border-slate-200 p-5 rounded-2xl space-y-3">
+                        <div class="flex items-center gap-2 border-b border-slate-200 pb-2">
+                            <span class="text-base">📊</span>
+                            <h3 class="font-extrabold text-slate-900 text-sm">1. Comparaison à ÉGALE CONCENTRATION C</h3>
+                        </div>
+
+                        <div class="space-y-2 text-xs text-slate-700 leading-relaxed">
+                            <div class="bg-white p-3 rounded-xl border border-slate-200">
+                                <h4 class="font-bold text-blue-900 mb-1">Entre 2 Acides (à même C) :</h4>
+                                <p>• L'acide le plus fort présente le <strong>pH le plus faible</strong>.</p>
+                                <p>• L'acide le plus fort a la concentration [H₃O⁺] la plus élevée et le <strong>taux d'avancement τf le plus grand</strong>.</p>
+                            </div>
+
+                            <div class="bg-white p-3 rounded-xl border border-slate-200">
+                                <h4 class="font-bold text-indigo-900 mb-1">Entre 2 Bases (à même C) :</h4>
+                                <p>• La base la plus forte présente le <strong>pH le plus élevé</strong>.</p>
+                                <p>• La base la plus forte a la concentration [OH⁻] la plus élevée et le <strong>taux d'avancement τf le plus grand</strong>.</p>
+                            </div>
+
+                            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-amber-950 font-semibold">
+                                💡 <em>Règle du pKₐ :</em> Plus le pKₐ du couple est petit, plus l'acide AH est fort et plus sa base conjuguée A⁻ est faible !
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Block B: Comparaison à MÊME pH -->
+                    <div class="bg-indigo-50/60 border border-indigo-200 p-5 rounded-2xl space-y-3">
+                        <div class="flex items-center gap-2 border-b border-indigo-200 pb-2">
+                            <span class="text-base">🎯</span>
+                            <h3 class="font-extrabold text-indigo-950 text-sm">2. Comparaison à MÊME pH (Même [H₃O⁺] ou [OH⁻])</h3>
+                        </div>
+
+                        <div class="space-y-2 text-xs text-indigo-950 leading-relaxed">
+                            <div class="bg-white p-3 rounded-xl border border-indigo-200 shadow-xs">
+                                <h4 class="font-bold text-indigo-900 mb-1">Entre 2 Acides de MÊME pH :</h4>
+                                <p>• Comme le pH est le même, la concentration [H₃O⁺] est identique.</p>
+                                <p>• L'acide le plus fort s'ionise davantage : il nécessite donc une <strong>concentration initiale C la plus FAIBLE</strong> (C_fort < C_faible).</p>
+                                <p>• Le taux d'avancement τf = [H₃O⁺]/C est donc <strong>plus grand pour l'acide le plus fort</strong>.</p>
+                            </div>
+
+                            <div class="bg-white p-3 rounded-xl border border-indigo-200 shadow-xs">
+                                <h4 class="font-bold text-indigo-900 mb-1">Entre 2 Bases de MÊME pH :</h4>
+                                <p>• Comme le pH est le même, la concentration [OH⁻] est identique.</p>
+                                <p>• La base la plus forte s'ionise davantage : elle nécessite une <strong>concentration C la plus FAIBLE</strong> (C_forte < C_faible).</p>
+                                <p>• Le taux d'avancement τf = [OH⁻]/C est <strong>plus grand pour la base la plus forte</strong>.</p>
+                            </div>
+
+                            <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200 text-emerald-950 font-bold text-center">
+                                ✨ <em>Récapitulatif à même pH :</em> Espèce la plus forte ⇔ Concentration C la plus FAIBLE & τf le plus GRAND.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Effet d'une dilution -->
+                <div class="bg-white border border-slate-200 p-4 rounded-xl space-y-2 text-xs text-slate-700">
+                    <h4 class="font-bold text-sm text-slate-900"> Effet d'une dilution d'un facteur 10 sur le pH (ΔpH)</h4>
+                    <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-3 text-center pt-1 font-semibold">
+                        <div class="bg-red-50 border border-red-200 p-2.5 rounded-lg text-red-900">
+                            <strong>Acide Fort :</strong><br><span class="text-sm font-extrabold text-red-700">ΔpH = +1,0</span>
+                        </div>
+                        <div class="bg-amber-50 border border-amber-200 p-2.5 rounded-lg text-amber-900">
+                            <strong>Acide Faible :</strong><br><span class="text-sm font-extrabold text-amber-700">ΔpH = +0,5</span>
+                        </div>
+                        <div class="bg-indigo-50 border border-indigo-200 p-2.5 rounded-lg text-indigo-900">
+                            <strong>Base Forte :</strong><br><span class="text-sm font-extrabold text-indigo-700">ΔpH = -1,0</span>
+                        </div>
+                        <div class="bg-emerald-50 border border-emerald-200 p-2.5 rounded-lg text-emerald-900">
+                            <strong>Base Faible :</strong><br><span class="text-sm font-extrabold text-emerald-700">ΔpH = -0,5</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        
+
+        <!-- TAB 2: SIMULATEUR DE pH & COURBES pH = f(-log C) -->
+        <div id="tab-simu" class="hidden space-y-6">
+
+            <div class="grid lg:grid-cols-3 gap-6">
+
+                <!-- Controls Form -->
+                <div class="lg:col-span-1 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                    <div class="border-b border-slate-100 pb-3">
+                        <h3 class="font-extrabold text-slate-900 text-base flex items-center gap-2">
+                            <span>⚙️</span> Calculateur de pH
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Entrez les paramètres du soluté aqueux.</p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Nature de la solution :</label>
+                            <select id="sim-type" onchange="updateSim()" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                <option value="af">🔴 Acide Fort (ex: HCl)</option>
+                                <option value="bf">🔵 Base Forte (ex: NaOH)</option>
+                                <option value="aw" selected>🟡 Acide Faible (ex: CH₃COOH)</option>
+                                <option value="bw">🟢 Base Faible (ex: NH₃)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Concentration C (mol/L) :</label>
+                            <input id="sim-c" type="number" step="0.001" min="0.0001" max="1" value="0.1" oninput="updateSim()" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+
+                        <div id="group-pka">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">pKₐ du couple :</label>
+                            <input id="sim-pka" type="number" step="0.1" min="0" max="14" value="4.75" oninput="updateSim()" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Presets -->
+                    <div class="pt-2 flex flex-wrap gap-2">
+                        <button onclick="preset('af', 0.01, 0)" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-2.5 py-1.5 rounded-lg transition-colors">
+                            HCl 10⁻² M (pC = 2)
+                        </button>
+                        <button onclick="preset('aw', 0.1, 4.75)" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-2.5 py-1.5 rounded-lg transition-colors">
+                            CH₃COOH 0.1 M (pC = 1)
+                        </button>
+                        <button onclick="preset('bw', 0.01, 9.25)" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-2.5 py-1.5 rounded-lg transition-colors">
+                            NH₃ 10⁻² M (pC = 2)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Results & Diagnostics -->
+                <div class="lg:col-span-2 space-y-4">
+                    <div class="grid sm:grid-cols-4 gap-3">
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm text-center">
+                            <span class="text-xs font-bold text-slate-400 uppercase">pC = -log C</span>
+                            <div id="res-pc" class="text-xl font-extrabold text-indigo-600 mt-1">1.00</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm text-center">
+                            <span class="text-xs font-bold text-slate-400 uppercase">pH Calculé</span>
+                            <div id="res-ph" class="text-xl font-extrabold text-blue-600 mt-1">2.88</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm text-center">
+                            <span class="text-xs font-bold text-slate-400 uppercase">[H₃O⁺] (mol/L)</span>
+                            <div id="res-h3o" class="text-lg font-extrabold text-slate-800 mt-1">1.32 × 10⁻³</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm text-center">
+                            <span class="text-xs font-bold text-slate-400 uppercase">Taux τf</span>
+                            <div id="res-tau" class="text-lg font-extrabold text-emerald-600 mt-1">1.32%</div>
+                        </div>
+                    </div>
+
+                    <!-- Diagnostic Alert -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                            <h4 class="font-extrabold text-slate-900 text-sm">Équation de la Droite pH = f(-log C)</h4>
+                            <span id="res-pente" class="text-xs font-extrabold px-3 py-1 rounded-full bg-blue-100 text-blue-700">Pente a = +0,5</span>
+                        </div>
+                        <div id="res-diag" class="bg-blue-50/70 border border-blue-200 rounded-xl p-4 text-xs text-blue-950 leading-relaxed">
+                            Équation : pH = 0,5 (-log C) + ½ pKₐ. L'acide est très peu ionisé (τf = 1,32% < 5%), la relation linéaire est parfaitement valide.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Chart pH vs -log C -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                    <div>
+                        <h4 class="font-extrabold text-slate-900 text-sm">📈 Courbes Linéaires : pH = f(-log C)</h4>
+                        <p class="text-xs text-slate-500">Représentation graphique en fonction de pC = -log C (Programme Tunisien)</p>
+                    </div>
+                    <span class="text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full border border-blue-100">
+                        Abscisse = -log C (pC)
+                    </span>
+                </div>
+                <div class="relative w-full h-80">
+                    <canvas id="chart-ph"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+<!-- TAB 3: EXERCICES BAC CORRIGÉS -->
+        <div id="tab-exos" class="hidden space-y-6">
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+                <div>
+                    <span class="text-xs font-bold text-blue-600 uppercase tracking-wider">Entraînement Bac Tunisien</span>
+                    <h3 class="text-xl font-extrabold text-slate-900">Exercices d'Application Corrigés (4)</h3>
+                    <p class="text-sm text-slate-500">Formules de pH, droites pH = f(log C), comparaison à même C et à même pH.</p>
+                </div>
+                <span class="text-3xl">✏️</span>
+            </div>
+
+            <!-- Exo 1 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-sm">1</span>
+                        <h4 class="font-extrabold text-slate-900 text-base">Exercice 1 : Comparaison de la force de deux acides à MÊME pH</h4>
+                    </div>
+                    <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">Bac Sc. Exp & Math</span>
+                </div>
+
+                <div class="text-sm text-slate-700 leading-relaxed space-y-2">
+                    <p>On dispose de deux solutions d'acides A₁H (acide chlorhydrique HCl) et A₂H (acide éthanoïque CH₃COOH, pKₐ = 4,75) présentant <strong>le même pH = 3,0</strong> à 25°C.</p>
+                    <p class="font-bold text-slate-900 pt-1">
+                        1. Calculer la concentration C₁ de la solution A₁H et la concentration C₂ de la solution A₂H.<br>
+                        2. Calculer le taux d'avancement final τf pour chaque solution.<br>
+                        3. Conclure sur la règle de comparaison de la force des acides à même pH.
+                    </p>
+                </div>
+
+                <div class="pt-2">
+                    <button onclick="toggleSolution('sol-1')" class="px-4 py-2 bg-blue-50 border border-blue-200 text-blue-700 font-bold text-xs rounded-xl hover:bg-blue-100 transition-colors flex items-center gap-2">
+                        <span>💡 Voir la Solution Détaillée</span>
+                    </button>
+                    <div id="sol-1" class="hidden mt-3 p-4 bg-emerald-50/80 border border-emerald-200 rounded-xl text-xs text-emerald-950 space-y-2 leading-relaxed">
+                        <h5 class="font-bold text-emerald-900">Solution Détaillée :</h5>
+                        <p><strong>1. Calcul des concentrations C₁ et C₂ :</strong><br>
+                        • A₁H est un acide fort (HCl) : pH = -log C₁ ⇒ C₁ = 10⁻ᵖᴴ = 10⁻³,⁰ = <strong>1,0 × 10⁻³ mol/L</strong>.<br>
+                        • A₂H est un acide faible (CH₃COOH) : pH = ½ (pKₐ - log C₂) ⇒ 3,0 = ½ (4,75 - log C₂) ⇒ 6,0 = 4,75 - log C₂ ⇒ log C₂ = -1,25 ⇒ C₂ = 10⁻¹,²⁵ = <strong>5,62 × 10⁻² mol/L</strong>.
+                        </p>
+                        <p><strong>2. Taux d'avancement final τf = [H₃O⁺] / C :</strong><br>
+                        • Pour A₁H (fort) : τf₁ = 10⁻³,⁰ / (10⁻³,⁰) = 1,0 (100%).<br>
+                        • Pour A₂H (faible) : τf₂ = 10⁻³,⁰ / (5,62 × 10⁻²) = 1,78 × 10⁻² (soit 1,78% < 5%).
+                        </p>
+                        <p><strong>3. Conclusion :</strong><br>
+                        À <strong>même pH</strong>, l'acide le plus fort (HCl) est celui qui a la <strong>concentration C la plus faible</strong> (C₁ < C₂) et le <strong>taux d'avancement τf le plus élevé</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exo 2 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-sm">2</span>
+                        <h4 class="font-extrabold text-slate-900 text-base">Exercice 2 : Exploitation d'une courbe linéaire pH = f(log C)</h4>
+                    </div>
+                    <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">Bac Technique & Sc. Exp</span>
+                </div>
+
+                <div class="text-sm text-slate-700 leading-relaxed space-y-2">
+                    <p>L'étude expérimentale du pH de plusieurs solutions aqueuses d'un acide AH en fonction de log C donne une droite d'équation :</p>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 font-bold text-indigo-700 text-center text-base">
+                        pH = -0,50 log C + 2,38
+                    </div>
+                    <p class="font-bold text-slate-900 pt-1">
+                        1. Justifier la nature (fort ou faible) de l'acide AH d'après la valeur de la pente.<br>
+                        2. Déterminer la valeur du pKₐ du couple AH/A⁻.
+                    </p>
+                </div>
+
+                <div class="pt-2">
+                    <button onclick="toggleSolution('sol-2')" class="px-4 py-2 bg-blue-50 border border-blue-200 text-blue-700 font-bold text-xs rounded-xl hover:bg-blue-100 transition-colors flex items-center gap-2">
+                        <span>💡 Voir la Solution Détaillée</span>
+                    </button>
+                    <div id="sol-2" class="hidden mt-3 p-4 bg-emerald-50/80 border border-emerald-200 rounded-xl text-xs text-emerald-950 space-y-2 leading-relaxed">
+                        <h5 class="font-bold text-emerald-900">Solution Détaillée :</h5>
+                        <p><strong>1. Nature de l'acide AH :</strong><br>
+                        La pente de la droite pH = f(log C) est égale à <strong>-0,50</strong> (au lieu de -1 pour un acide fort). L'acide AH est donc un <strong>acide faible</strong> faiblement dissocié dans l'eau.
+                        </p>
+                        <p><strong>2. Calcul du pKₐ :</strong><br>
+                        Pour un acide faible peu dissocié : pH = -0,5 log C + ½ pKₐ.<br>
+                        Par identification avec l'équation expérimentale pH = -0,5 log C + 2,38 :<br>
+                        ½ pKₐ = 2,38 ⇒ <strong>pKₐ = 2 × 2,38 = 4,76</strong> (il s'agit du couple CH₃COOH / CH₃COO⁻).
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exo 3 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-sm">3</span>
+                        <h4 class="font-extrabold text-slate-900 text-base">Exercice 3 : Comparaison de deux bases à MÊME pH</h4>
+                    </div>
+                    <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">Bac Math & Sc. Exp</span>
+                </div>
+
+                <div class="text-sm text-slate-700 leading-relaxed space-y-2">
+                    <p>On dispose de deux solutions de bases B₁ (NaOH, base forte) et B₂ (NH₃, base faible de pKₐ = 9,2) de <strong>même pH = 11,0</strong> à 25°C.</p>
+                    <p class="font-bold text-slate-900 pt-1">
+                        1. Déterminer les concentrations C₁ et C₂ de ces deux solutions.<br>
+                        2. Comparer les concentrations C₁ et C₂ et valider la règle pour les bases à même pH.
+                    </p>
+                </div>
+
+                <div class="pt-2">
+                    <button onclick="toggleSolution('sol-3')" class="px-4 py-2 bg-blue-50 border border-blue-200 text-blue-700 font-bold text-xs rounded-xl hover:bg-blue-100 transition-colors flex items-center gap-2">
+                        <span>💡 Voir la Solution Détaillée</span>
+                    </button>
+                    <div id="sol-3" class="hidden mt-3 p-4 bg-emerald-50/80 border border-emerald-200 rounded-xl text-xs text-emerald-950 space-y-2 leading-relaxed">
+                        <h5 class="font-bold text-emerald-900">Solution Détaillée :</h5>
+                        <p><strong>1. Calcul de C₁ et C₂ :</strong><br>
+                        • Pour B₁ (NaOH, forte) : pH = 14 + log C₁ ⇒ 11,0 = 14 + log C₁ ⇒ log C₁ = -3,0 ⇒ C₁ = <strong>10⁻³,⁰ = 1,0 × 10⁻³ mol/L</strong>.<br>
+                        • Pour B₂ (NH₃, faible) : pH = ½ (14 + pKₐ + log C₂) ⇒ 11,0 = ½ (14 + 9,2 + log C₂) ⇒ 22,0 = 23,2 + log C₂ ⇒ log C₂ = -1,20 ⇒ C₂ = 10⁻¹,²⁰ = <strong>6,31 × 10⁻² mol/L</strong>.
+                        </p>
+                        <p><strong>2. Conclusion :</strong><br>
+                        On constate que C₁ (10⁻³ M) < C₂ (6,31 × 10⁻² M). À même pH, la base la plus forte (NaOH) nécessite une <strong>concentration initiale nettement plus faible</strong> que la base faible (NH₃).
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exo 4 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-sm">4</span>
+                        <h4 class="font-extrabold text-slate-900 text-base">Exercice 4 : Effet d'une dilution 10 fois sur le pH</h4>
+                    </div>
+                    <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">Bac Technique & Sc. Exp</span>
+                </div>
+
+                <div class="text-sm text-slate-700 leading-relaxed space-y-2">
+                    <p>On dilue 10 fois une solution d'acide faible de concentration C₁ = 0,1 mol/L et de pH₁ = 2,88.</p>
+                    <p class="font-bold text-slate-900 pt-1">
+                        1. Calculer la variation du pH (ΔpH) lors de cette dilution.<br>
+                        2. Quelle aurait été la variation ΔpH s'il s'agissait d'un acide fort ? Expliquer la différence.
+                    </p>
+                </div>
+
+                <div class="pt-2">
+                    <button onclick="toggleSolution('sol-4')" class="px-4 py-2 bg-blue-50 border border-blue-200 text-blue-700 font-bold text-xs rounded-xl hover:bg-blue-100 transition-colors flex items-center gap-2">
+                        <span>💡 Voir la Solution Détaillée</span>
+                    </button>
+                    <div id="sol-4" class="hidden mt-3 p-4 bg-emerald-50/80 border border-emerald-200 rounded-xl text-xs text-emerald-950 space-y-2 leading-relaxed">
+                        <h5 class="font-bold text-emerald-900">Solution Détaillée :</h5>
+                        <p><strong>1. Variation ΔpH pour l'acide faible :</strong><br>
+                        Pour un acide faible peu ionisé : pH = ½ (pKₐ - log C).<br>
+                        Lors d'une dilution 10 fois (C₂ = C₁/10) : ΔpH = pH₂ - pH₁ = -½ log(C₂/C₁) = -½ log(0,1) = <strong>+0,50 unité</strong>.<br>
+                        Le nouveau pH₂ = 2,88 + 0,50 = 3,38.
+                        </p>
+                        <p><strong>2. Comparaison avec l'acide fort :</strong><br>
+                        Pour un acide fort : pH = -log C ⇒ ΔpH = -log(C₂/C₁) = -log(0,1) = <strong>+1,0 unité</strong>.<br>
+                        <em>Explication :</em> La dilution d'un acide faible déplace l'équilibre dans le sens direct d'ionisation (loi de dilution d'Ostwald), ce qui produit des ions H₃O⁺ supplémentaires et modère l'augmentation du pH à +0,5 au lieu de +1,0.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        
+
+<!-- TAB 4: FLASHCARDS INTERACTIVES -->
+        <div id="tab-flashcards" class="hidden space-y-6">
+
+            <!-- Flashcard Header Bar -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <div>
+                    <span class="text-xs font-bold text-blue-600 uppercase tracking-wider">Révisions Interactives</span>
+                    <h3 class="text-lg font-extrabold text-slate-900">Flashcards Recto/Verso (pH, Courbes & Forces)</h3>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="shuffleCards()" class="px-3.5 py-1.5 text-xs font-semibold bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 transition-colors flex items-center gap-1.5">
+                        🔀 Mélanger
+                    </button>
+                    <span id="card-counter" class="text-sm font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-100">
+                        Carte 1 / 10
+                    </span>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                <div id="progress-bar" class="bg-blue-600 h-full w-1/10 transition-all duration-300"></div>
+            </div>
+
+            <!-- 3D Card Display Area -->
+            <div class="perspective-1000 w-full max-w-2xl mx-auto h-80 cursor-pointer" onclick="flipCard()">
+                <div id="flashcard-container" class="card-inner relative w-full h-full transform-style-3d shadow-lg rounded-3xl">
+
+                    <!-- FRONT (RECTO) -->
+                    <div class="absolute inset-0 w-full h-full bg-white border-2 border-blue-100 rounded-3xl p-6 md:p-8 flex flex-col justify-between backface-hidden shadow-sm hover:border-blue-300 transition-colors">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-3 py-1 rounded-full">Question (Recto)</span>
+                            <span class="text-xs text-slate-400">Cliquez ou appuyez sur Espace 🔄</span>
+                        </div>
+                        <div class="flex-grow flex items-center justify-center text-center px-4">
+                            <div id="card-question" class="text-lg md:text-xl font-bold text-slate-800 leading-relaxed">
+                                Loading...
+                            </div>
+                        </div>
+                        <div class="text-center text-xs font-semibold text-slate-400">
+                            💡 Touche [Espace] ou Clic pour voir le verso
+                        </div>
+                    </div>
+
+                    <!-- BACK (VERSO) -->
+                    <div class="absolute inset-0 w-full h-full bg-slate-900 text-white rounded-3xl p-6 md:p-8 flex flex-col justify-between backface-hidden rotate-y-180 shadow-md">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/80 px-3 py-1 rounded-full border border-emerald-800">Réponse (Verso)</span>
+                            <span class="text-xs text-slate-400">Réponse de cours</span>
+                        </div>
+                        <div class="flex-grow flex items-center justify-center text-center px-4 overflow-y-auto">
+                            <div id="card-answer" class="text-base md:text-lg font-medium text-slate-100 leading-relaxed w-full">
+                                Loading...
+                            </div>
+                        </div>
+                        <div class="text-center text-xs font-semibold text-slate-400 pt-2 border-t border-slate-800">
+                            ← Flèche Gauche / Droite → pour naviguer
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Flashcard Navigation Controls -->
+            <div class="flex items-center justify-center gap-3 pt-2">
+                <button onclick="prevCard()" class="px-5 py-2.5 bg-white border border-slate-200 text-slate-700 font-semibold rounded-xl hover:bg-slate-50 shadow-xs transition-all flex items-center gap-2 text-sm">
+                    ⬅️ Précédent
+                </button>
+                <button onclick="flipCard()" class="px-5 py-2.5 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-700 shadow-md transition-all flex items-center gap-2 text-sm">
+                    🔄 Retourner la carte
+                </button>
+                <button onclick="nextCard()" class="px-5 py-2.5 bg-white border border-slate-200 text-slate-700 font-semibold rounded-xl hover:bg-slate-50 shadow-xs transition-all flex items-center gap-2 text-sm">
+                    Suivant ➡️
+                </button>
+            </div>
+
+        </div>
+
+    
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 text-center text-xs text-slate-500">
+            Fiche de cours interactive conforme au programme tunisien de Chimie (Terminales) • pH des solutions aqueuses & Droites pH = f(-log C)
+      <p> &copy simphysique.tn - chrif.md@gmail.com</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Load Flashcards Data from v2
+        const flashcardsData = [
+            {
+                q: "Quelle est la définition du pH d'une solution aqueuse et son domaine de validité ?",
+                a: "Le pH mesure la molarité des ions hydronium : <strong>pH = -log [H₃O⁺]</strong> (soit [H₃O⁺] = 10⁻ᵖᴴ mol/L).<br><span class='text-xs text-slate-300 mt-2 block'>Cette relation est valable pour les solutions diluées ([H₃O⁺] ≤ 0,1 mol/L).</span>"
+            },
+            {
+                q: "Quelle est la valeur du produit ionique de l'eau Kₑ à 25°C et la relation entre [H₃O⁺] et [OH⁻] ?",
+                a: "À 25°C, <strong>Kₑ = [H₃O⁺] · [OH⁻] = 10⁻¹⁴</strong> (pKₑ = 14).<br><span class='text-xs text-slate-300 mt-1 block'>Dans l'eau pure ou neutre : [H₃O⁺] = [OH⁻] = 10⁻⁷ mol/L et pH = 7,0.</span>"
+            },
+            {
+                q: "Quelle est l'expression du pH d'une solution d'acide fort (ex: HCl) et l'équation de la droite pH = f(-log C) ?",
+                a: "Pour un acide fort (τf = 1) :<br><div class='my-2 font-bold text-amber-300 text-xl'>pH = -log C</div>La droite <strong>pH = f(-log C)</strong> est une droite de <strong>Pente +1,0</strong> passant par l'origine."
+            },
+            {
+                q: "Quelle est l'expression du pH d'une solution de base forte (ex: NaOH) et l'équation de la droite pH = f(-log C) ?",
+                a: "Pour une base forte (τf = 1) :<br><div class='my-2 font-bold text-emerald-300 text-xl'>pH = 14 - (-log C)</div>La droite <strong>pH = f(-log C)</strong> est une droite de <strong>Pente -1,0</strong> (ordonnée à l'origine = 14)."
+            },
+            {
+                q: "Quelle est l'expression du pH d'un acide faible peu dissocié et la pente de sa droite pH = f(-log C) ?",
+                a: "Pour un acide faible peu ionisé (τf < 0,05) :<br><div class='my-2 font-bold text-blue-300 text-xl'>pH = 0,5 (-log C) + ½ pKₐ</div>La droite <strong>pH = f(-log C)</strong> a une <strong>Pente = +0,5</strong> et une ordonnée à l'origine = ½ pKₐ."
+            },
+            {
+                q: "Quelle est l'expression du pH d'une base faible peu ionisée et la pente de sa droite pH = f(-log C) ?",
+                a: "Pour une base faible peu ionisée (τf < 0,05) :<br><div class='my-2 font-bold text-purple-300 text-xl'>pH = -0,5 (-log C) + ½(14 + pKₐ)</div>La droite <strong>pH = f(-log C)</strong> a une <strong>Pente = -0,5</strong> et une ordonnée à l'origine = ½(14 + pKₐ)."
+            },
+            {
+                q: "À égale concentration C, comment compare-t-on la force de deux acides à partir de leur pH ?",
+                a: "À même molarité C, l'acide le plus fort est celui qui présente le <strong>pH LE PLUS FAIBLE</strong> (plus grande concentration en H₃O⁺ et taux d'avancement τf plus élevé)."
+            },
+            {
+                q: "À MÊME pH, comment compare-t-on la force de deux acides ou de deux bases ?",
+                a: "À MÊME pH, l'acide ou la base le plus fort est celui qui nécessite la <strong>concentration C la plus FAIBLE</strong> (C_fort < C_faible) et dont le <strong>taux d'avancement τf est le plus GRAND</strong>."
+            },
+            {
+                q: "Quel est l'effet d'une dilution 10 fois (augmentation de 1 unité de -log C) sur le pH d'un acide fort vs acide faible ?",
+                a: "• Acide fort : la dilution 10 fois augmente le pH de <strong>1,0 unité</strong> (ΔpH = +1,0).<br>• Acide faible : la dilution 10 fois augmente le pH de <strong>0,5 unité</strong> seulement (ΔpH = +0,5)."
+            },
+            {
+                q: "Comment varie la prédominance des espèces d'un couple AH/A⁻ en fonction du pH par rapport au pKₐ ?",
+                a: "• Si <strong>pH < pKₐ</strong> : l'acide AH prédomine ([AH] > [A⁻]).<br>• Si <strong>pH = pKₐ</strong> : équimolarité ([AH] = [A⁻]).<br>• Si <strong>pH > pKₐ</strong> : la base A⁻ prédomine ([A⁻] > [AH])."
+            }
+        ];
+
+        let currentIndex = 0;
+        let cards = [...flashcardsData];
+        let chartInstance = null;
+
+        function renderCard() {
+            const container = document.getElementById('flashcard-container');
+            if(!container) return;
+            container.classList.remove('flipped');
+            
+            setTimeout(() => {
+                const currentCard = cards[currentIndex];
+                document.getElementById('card-question').innerHTML = currentCard.q;
+                document.getElementById('card-answer').innerHTML = currentCard.a;
+                document.getElementById('card-counter').innerText = `Carte ${currentIndex + 1} / ${cards.length}`;
+                document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / cards.length) * 100}%`;
+            }, 100);
+        }
+
+        function flipCard() {
+            const container = document.getElementById('flashcard-container');
+            if(container) {
+                container.classList.toggle('flipped');
+            }
+        }
+
+        function nextCard() {
+            currentIndex = (currentIndex + 1) % cards.length;
+            renderCard();
+        }
+
+        function prevCard() {
+            currentIndex = (currentIndex - 1 + cards.length) % cards.length;
+            renderCard();
+        }
+
+        function shuffleCards() {
+            for (let i = cards.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [cards[i], cards[j]] = [cards[j], cards[i]];
+            }
+            currentIndex = 0;
+            renderCard();
+        }
+
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.classList.toggle('hidden');
+            }
+        }
+
+        function switchTab(tab) {
+            const tabs = ['cours', 'simu', 'exos', 'flashcards'];
+            tabs.forEach(t => {
+                const el = document.getElementById(`tab-${t}`);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (t === tab) {
+                    el.classList.remove('hidden');
+                    btn.className = "px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 bg-white text-blue-600 shadow-sm whitespace-nowrap";
+                } else {
+                    el.classList.add('hidden');
+                    btn.className = "px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900 whitespace-nowrap";
+                }
+            });
+
+            if (tab === 'flashcards') {
+                renderCard();
+            } else if (tab === 'simu') {
+                if (!chartInstance) {
+                    initChart();
+                }
+                updateSim();
+            }
+        }
+
+        // --- SIMULATOR ENGINE (pH = f(-log C)) ---
+        function updateSim() {
+            const type = document.getElementById('sim-type').value;
+            const C = parseFloat(document.getElementById('sim-c').value) || 0.1;
+            const pKa = parseFloat(document.getElementById('sim-pka').value) || 4.75;
+
+            const pC = -Math.log10(C);
+
+            const groupPka = document.getElementById('group-pka');
+            if (type === 'af' || type === 'bf') {
+                groupPka.classList.add('opacity-40', 'pointer-events-none');
+            } else {
+                groupPka.classList.remove('opacity-40', 'pointer-events-none');
+            }
+
+            let ph = 7;
+            let h3o = 1e-7;
+            let tau = 100;
+            let diagText = "";
+            let penteText = "Pente a = +1,0";
+
+            if (type === 'af') {
+                ph = pC; // pH = -log C
+                h3o = Math.pow(10, -ph);
+                tau = 100;
+                penteText = "Pente a = +1,0";
+                diagText = `<strong>Acide Fort :</strong> Droite <strong>pH = (-log C)</strong> (Pente = +1,0). Dissociation totale (τf = 100%). pH = ${ph.toFixed(2)}.`;
+            } else if (type === 'bf') {
+                ph = 14 - pC; // pH = 14 + log C = 14 - (-log C)
+                h3o = Math.pow(10, -ph);
+                tau = 100;
+                penteText = "Pente a = -1,0";
+                diagText = `<strong>Base Forte :</strong> Droite <strong>pH = -(-log C) + 14</strong> (Pente = -1,0). Ionisation totale (τf = 100%). pH = ${ph.toFixed(2)}.`;
+            } else if (type === 'aw') {
+                ph = 0.5 * pC + 0.5 * pKa; // pH = 0.5 (-log C) + 0.5 pKa
+                h3o = Math.pow(10, -ph);
+                tau = (h3o / C) * 100;
+                penteText = "Pente a = +0,5";
+                const isValid = ph <= pKa - 1;
+                diagText = `<strong>Acide Faible :</strong> Droite <strong>pH = 0,5 (-log C) + ${ (0.5*pKa).toFixed(2) }</strong> (Pente = +0,5). ` +
+                           (isValid ? `<span class="text-emerald-700 font-bold">L'approximation (pH ≤ pKₐ - 1) est valide (τf = ${tau.toFixed(2)}% < 5%).</span>` :
+                                     `<span class="text-amber-700 font-bold">Attention : l'acide est modérément dissocié (τf = ${tau.toFixed(2)}% > 5%).</span>`);
+            } else if (type === 'bw') {
+                ph = 0.5 * (14 + pKa) - 0.5 * pC; // pH = -0.5 (-log C) + 0.5 (14 + pKa)
+                h3o = Math.pow(10, -ph);
+                const oh = 1e-14 / h3o;
+                tau = (oh / C) * 100;
+                penteText = "Pente a = -0,5";
+                const isValid = ph >= pKa + 1;
+                diagText = `<strong>Base Faible :</strong> Droite <strong>pH = -0,5 (-log C) + ${ (0.5*(14+pKa)).toFixed(2) }</strong> (Pente = -0,5). ` +
+                           (isValid ? `<span class="text-emerald-700 font-bold">L'approximation (pH ≥ pKₐ + 1) est valide (τf = ${tau.toFixed(2)}% < 5%).</span>` :
+                                     `<span class="text-amber-700 font-bold">Attention : la base est modérément ionisée (τf = ${tau.toFixed(2)}% > 5%).</span>`);
+            }
+
+            document.getElementById('res-pc').innerText = pC.toFixed(2);
+            document.getElementById('res-ph').innerText = ph.toFixed(2);
+            document.getElementById('res-h3o').innerText = h3o < 1e-4 ? h3o.toExponential(2) : h3o.toFixed(4);
+            document.getElementById('res-tau').innerText = tau.toFixed(2) + "%";
+            document.getElementById('res-pente').innerText = penteText;
+            document.getElementById('res-diag').innerHTML = diagText;
+
+            updateChart(pKa);
+        }
+
+        function preset(type, c, pka) {
+            document.getElementById('sim-type').value = type;
+            document.getElementById('sim-c').value = c;
+            if(pka > 0) document.getElementById('sim-pka').value = pka;
+            updateSim();
+        }
+
+        // --- CHART ENGINE : pH = f(-log C) ---
+        function initChart() {
+            const ctx = document.getElementById('chart-ph').getContext('2d');
+            chartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [
+                        { label: '🔴 Acide Fort (Pente = +1,0)', data: [], borderColor: '#ef4444', borderWidth: 2.5, tension: 0 },
+                        { label: '🟡 Acide Faible (Pente = +0,5)', data: [], borderColor: '#f59e0b', borderWidth: 2.5, tension: 0 },
+                        { label: '🔵 Base Forte (Pente = -1,0)', data: [], borderColor: '#6366f1', borderWidth: 2.5, tension: 0 },
+                        { label: '🟢 Base Faible (Pente = -0,5)', data: [], borderColor: '#10b981', borderWidth: 2.5, tension: 0 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { 
+                            title: { display: true, text: 'Abscisse : pC = -log C', font: { weight: 'bold', size: 11 } },
+                            ticks: { font: { weight: 'bold' } }
+                        },
+                        y: { 
+                            title: { display: true, text: 'Ordonnée : pH de la solution', font: { weight: 'bold', size: 11 } }, 
+                            min: 0, 
+                            max: 14 
+                        }
+                    },
+                    plugins: { 
+                        legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11, weight: 'bold' } } },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: pH = ${context.parsed.y.toFixed(2)}`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateChart(pKa) {
+            if(!chartInstance) return;
+
+            // X values: pC = -log C from 1.0 to 4.0
+            const pCValues = [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0];
+            const labels = pCValues.map(pC => `pC = ${pC.toFixed(1)}`);
+
+            // Acide Fort: pH = pC
+            const dataAF = pCValues.map(pC => pC);
+
+            // Acide Faible: pH = 0.5 * pC + 0.5 * pKa
+            const dataAW = pCValues.map(pC => 0.5 * pC + 0.5 * pKa);
+
+            // Base Forte: pH = 14 - pC
+            const dataBF = pCValues.map(pC => 14 - pC);
+
+            // Base Faible: pH = 0.5 * (14 + 9.25) - 0.5 * pC
+            const dataBW = pCValues.map(pC => 0.5 * (14 + 9.25) - 0.5 * pC);
+
+            chartInstance.data.labels = labels;
+            chartInstance.data.datasets[0].data = dataAF;
+            chartInstance.data.datasets[1].data = dataAW;
+            chartInstance.data.datasets[1].label = `🟡 Acide Faible (pKₐ=${pKa}, Pente = +0,5)`;
+            chartInstance.data.datasets[2].data = dataBF;
+            chartInstance.data.datasets[3].data = dataBW;
+
+            chartInstance.update();
+        }
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', (e) => {
+            const flashcardsTab = document.getElementById('tab-flashcards');
+            if (flashcardsTab && !flashcardsTab.classList.contains('hidden')) {
+                if (e.key === 'ArrowRight') nextCard();
+                if (e.key === 'ArrowLeft') prevCard();
+                if (e.key === ' ' || e.key === 'Enter') {
+                    e.preventDefault();
+                    flipCard();
+                }
+            }
+        });
+
+        // Init on DOM Content Loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCard();
+        });
+    </script>
+
+<!-- NAV-FLOTTANTE:début -->
+<style>
+  .nvf-btn{position:fixed;z-index:2147483000;display:inline-flex;align-items:center;justify-content:center;
+    border:0;cursor:pointer;text-decoration:none;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:#1e293b;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.28);
+    transition:transform .2s ease,opacity .25s ease,background-color .2s ease,visibility .25s}
+  .nvf-btn:hover{background:#0f172a;transform:translateY(-2px)}
+  .nvf-btn:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+  .nvf-btn svg{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .nvf-home{left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));
+    gap:8px;height:46px;padding:0 18px 0 14px;border-radius:999px;font-size:14px;font-weight:600;line-height:1}
+  .nvf-top{right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));
+    width:48px;height:48px;border-radius:50%;opacity:0;visibility:hidden;transform:translateY(12px)}
+  .nvf-top.nvf-show{opacity:1;visibility:visible;transform:translateY(0)}
+  .nvf-top.nvf-show:hover{transform:translateY(-2px)}
+  @media (max-width:480px){.nvf-home span{display:none}.nvf-home{width:46px;padding:0}}
+  @media print{.nvf-btn{display:none!important}}
+  @media (prefers-reduced-motion:reduce){.nvf-btn{transition:none}}
+</style>
+<a class="nvf-btn nvf-home" href="page_cours.html" aria-label="Retour à l’accueil" title="Retour à l’accueil">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
+  <span>Les cours</span>
+</a>
+<button type="button" class="nvf-btn nvf-top" id="nvfTop" aria-label="Remonter en haut de la page" title="Haut de page">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+<script>
+(function(){
+  var b=document.getElementById('nvfTop');if(!b)return;
+  var seuil=300,tick=false;
+  function maj(){
+    var y=window.pageYOffset||document.documentElement.scrollTop||0;
+    b.classList.toggle('nvf-show',y>seuil);tick=false;
+  }
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(maj);}},{passive:true});
+  b.addEventListener('click',function(){
+    var reduit=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:0,behavior:reduit?'auto':'smooth'});
+  });
+  maj();
+})();
+</script>
+<!-- NAV-FLOTTANTE:fin -->
+</body>
+</html>

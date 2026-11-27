@@ -1,0 +1,2667 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Cinétique Chimique — Fiche de Cours Interactive · Bac Tunisien</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --control-border: #c8c4b8;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --tag-warm-bg: #f5e6c4;
+      --surface-highlight: #fbf5e0;
+      --surface-teal-tint: #ebf2f4;
+      --surface-pine-tint: #eaf3ee;
+      --surface-brick-tint: #fbeeed;
+      --primary-hover: #2d3035;
+
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --control-rule: 1px solid var(--control-border);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 2. Shared foundation tokens */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Type scale (narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.75rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.25rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.03125rem, 1rem + 0.18vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    html { scroll-behavior: smooth; }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    /* Briefing structural components */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-block;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      line-height: 1.2;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+
+    /* Header & Masthead */
+    .masthead {
+      padding-top: var(--space-md);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.06;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      line-height: 1.45;
+      margin: var(--space-md) 0 var(--space-lg);
+      max-width: 68ch;
+    }
+
+    .track-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .tag-warm {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--tag-warm-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      letter-spacing: 0.04em;
+    }
+    .tag-neutral {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    /* Quick navigation strip */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-top: var(--card-border);
+      border-bottom: var(--section-rule);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background-color: var(--surface-container);
+      color: var(--secondary);
+    }
+    .toc-num {
+      font-family: var(--font-label);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Key takeaways strip */
+    .summary-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.25;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card-desc {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* Section typography & layout */
+    .course-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-lead {
+      font-weight: 500;
+      color: var(--secondary);
+      max-width: 68ch;
+      margin: 0;
+    }
+    .prose {
+      max-width: 68ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    /* Asymmetric two-column content layout */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Aside / Callout boxes */
+    .aside-box {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      margin: 0 0 var(--space-sm);
+    }
+    .callout-highlight {
+      background-color: var(--surface-highlight);
+      border-left: 3px solid var(--primary-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+
+    /* Chemical & math formatting */
+    .chem {
+      font-family: var(--font-body);
+      font-weight: 600;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+    .eq-box {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .eq-formula {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.125rem);
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 var(--space-xs);
+      line-height: 1.15;
+      font-size: 0.92em;
+    }
+    .frac-num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 var(--space-xs) 2px;
+    }
+    .frac-den {
+      padding: 2px var(--space-xs) 0;
+    }
+    .unit-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    /* Formula definitions grid */
+    .formula-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .formula-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background-color: var(--surface-teal-tint);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .formula-math {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      font-size: 0.98rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: middle;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+    tbody tr:hover td {
+      background-color: var(--background);
+    }
+    .td-mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+    }
+    .td-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: var(--control-rule);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+    .btn-active {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-active:hover:not(:disabled) {
+      background-color: var(--secondary);
+    }
+    .btn-positive {
+      background-color: var(--surface-pine-tint);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .btn-warning {
+      background-color: var(--tag-warm-bg);
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+
+    /* Interactive Controls & Sliders */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .control-val {
+      color: var(--secondary);
+      font-weight: 600;
+      text-transform: none;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      margin: 0;
+    }
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--control-rule);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toggle-chip[aria-pressed="true"] {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Interactive Chart Panel */
+    .lab-panel {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .chart-box {
+      width: 100%;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+    .chart-readouts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .readout-tile {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .readout-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .readout-num {
+      font-family: var(--font-label);
+      font-size: 1.15rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--secondary);
+      margin-top: 2px;
+    }
+    .readout-num.accent {
+      color: var(--tertiary);
+    }
+
+    /* SVG styles */
+    .svg-gridline { stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: 3 3; }
+    .svg-axis { stroke: var(--outline); stroke-width: 1.5; }
+    .svg-axis-text { font-family: var(--font-label); font-size: 11px; fill: var(--on-surface-variant); }
+    .svg-curve-ref { stroke: var(--data-context); stroke-width: 2; stroke-dasharray: 5 4; fill: none; }
+    .svg-curve-main { stroke: var(--data-1); stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .svg-curve-alt { stroke: var(--data-2); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+    .svg-curve-pine { stroke: var(--data-3); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+    .svg-tangent { stroke: var(--data-2); stroke-width: 2; fill: none; }
+    .svg-secant { stroke: var(--data-4); stroke-width: 2; stroke-dasharray: 6 3; fill: none; }
+    .svg-guide { stroke: var(--data-3); stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+    .svg-label { font-family: var(--font-label); font-size: 11.5px; font-weight: 600; fill: var(--secondary); }
+    .svg-label-warm { font-family: var(--font-label); font-size: 11.5px; font-weight: 600; fill: var(--tertiary); }
+    .svg-label-pine { font-family: var(--font-label); font-size: 11.5px; font-weight: 600; fill: var(--data-3); }
+    .svg-label-brick { font-family: var(--font-label); font-size: 11.5px; font-weight: 600; fill: var(--data-4); }
+
+    /* Classic Bac reactions selector */
+    .classic-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .classic-stage {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Flashcards Section */
+    .flash-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .flash-progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 220px;
+      flex: 1 1 260px;
+    }
+    .flash-progress-track {
+      height: 8px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .flash-progress-fill {
+      height: 100%;
+      background-color: var(--positive);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .flash-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+    .flashcard-scene {
+      width: 100%;
+      max-width: 720px;
+      perspective: 1200px;
+    }
+    .flashcard {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+      transform-style: preserve-3d;
+      transition: transform var(--dur-long) var(--ease-out);
+      cursor: pointer;
+    }
+    .flashcard.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .flashcard-face.back {
+      transform: rotateY(180deg);
+      background-color: var(--surface-highlight);
+      border-top-color: var(--primary-container);
+    }
+    .flash-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .flash-q {
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.65rem);
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: auto 0;
+    }
+    .flash-a {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+      margin: auto 0;
+    }
+    .flash-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .flash-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      width: 100%;
+      max-width: 720px;
+    }
+
+    /* Flashcard Grid View */
+    .flash-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .mini-flash-scene {
+      perspective: 1000px;
+      min-height: 230px;
+    }
+    .mini-flash {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 230px;
+      transform-style: preserve-3d;
+      transition: transform var(--dur-long) var(--ease-out);
+      cursor: pointer;
+    }
+    .mini-flash.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .mini-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 2.5px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .mini-face.back {
+      transform: rotateY(180deg);
+      background-color: var(--surface-highlight);
+      border-top-color: var(--primary-container);
+    }
+    .mini-q {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.08rem;
+      line-height: 1.35;
+      margin: auto 0;
+    }
+    .mini-a {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin: auto 0;
+    }
+
+    /* Status badge on flashcard */
+    .status-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .status-mastered {
+      background-color: var(--surface-pine-tint);
+      color: var(--positive);
+    }
+    .status-review {
+      background-color: var(--tag-warm-bg);
+      color: var(--tertiary);
+    }
+    .status-unseen {
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    /* Application step reveal */
+    .step-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .step-answer {
+      background-color: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      margin-top: var(--space-xs);
+    }
+
+    .footer-note {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Container queries for adaptive cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 420px) {
+      .chart-readouts { grid-template-columns: 1fr; }
+    }
+
+    /* Responsive mobile layout */
+    @media (max-width: 780px) {
+      .split-grid,
+      .lab-grid,
+      .classic-stage {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .flashcard-face {
+        padding: var(--space-lg);
+      }
+      .flashcard {
+        min-height: 330px;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Chimie · Bac Tunisien</span>
+          <span class="dossier-meta">4ème Année Secondaire · Chapitre 01</span>
+        </div>
+        <span class="dossier-meta">Durée indicative : 4,5 à 5 h</span>
+      </div>
+
+      <h1 class="hero-title">Cinétique chimique : suivi temporel, vitesses et catalyse</h1>
+      <p class="standfirst">
+        Comment observer, mesurer et contrôler la vitesse d’une transformation lente — de l’avancement x(t) au temps de demi-réaction t<sub>1/2</sub>, jusqu’aux réactions classiques du Baccalauréat.
+      </p>
+
+      <div class="track-badges">
+        <span class="tag-warm">Mathématiques</span>
+        <span class="tag-warm">Sciences Expérimentales</span>
+        <span class="tag-warm">Technique</span>
+        <span class="tag-warm">Sciences de l’Informatique</span>
+        <span class="tag-neutral">Programme officiel tunisien</span>
+      </div>
+
+      <nav class="toc-strip" aria-label="Navigation du cours">
+        <a class="toc-link" href="#sec-avancement"><span class="toc-num">01</span> Avancement x(t)</a>
+        <a class="toc-link" href="#sec-vitesses"><span class="toc-num">02</span> Vitesses &amp; t<sub>1/2</sub></a>
+        <a class="toc-link" href="#sec-labo"><span class="toc-num">03</span> Courbe Interactive</a>
+        <a class="toc-link" href="#sec-suivi"><span class="toc-num">04</span> Suivi Expérimental</a>
+        <a class="toc-link" href="#sec-facteurs"><span class="toc-num">05</span> Facteurs &amp; Catalyse</a>
+        <a class="toc-link" href="#sec-classiques"><span class="toc-num">06</span> Classiques du Bac</a>
+        <a class="toc-link" href="#sec-flashcards"><span class="toc-num">07</span> Flashcards</a>
+        <a class="toc-link" href="#sec-synthese"><span class="toc-num">08</span> Synthèse &amp; Exercice</a>
+      </nav>
+
+      <div class="summary-cards">
+        <div class="figure-card">
+          <div class="figure-card-label">Grandeur centrale</div>
+          <div class="figure-card-value">x(t) en mol / mmol</div>
+          <p class="figure-card-desc">Mesure la progression d’une réaction lente entre l’état initial (t = 0) et l’état final.</p>
+        </div>
+        <div class="figure-card">
+          <div class="figure-card-label">Vitesse volumique</div>
+          <div class="figure-card-value">v<sub>vol</sub>(t) = (1/V) · dx/dt</div>
+          <p class="figure-card-desc">Maximale à t = 0, elle décroît continuellement puis s’annule en fin de réaction.</p>
+        </div>
+        <div class="figure-card">
+          <div class="figure-card-label">Échelle temporelle</div>
+          <div class="figure-card-value">x(t<sub>1/2</sub>) = x<sub>f</sub> / 2</div>
+          <p class="figure-card-desc">Le temps de demi-réaction diminue lorsque la concentration ou T augmente, ou avec un catalyseur.</p>
+        </div>
+        <div class="figure-card">
+          <div class="figure-card-label">Invariance finale</div>
+          <div class="figure-card-value">Catalyseur : x<sub>f</sub> constant</div>
+          <p class="figure-card-desc">Un catalyseur accélère la cinétique sans figurer au bilan et sans modifier l’avancement final.</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 01: AVANCEMENT & TABLEAU -->
+    <section id="sec-avancement" class="course-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">01 · Fondements</span>
+          <span class="dossier-meta">Classification cinétique &amp; tableau d’évolution</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Toutes les réactions ne vivent pas au même rythme : l’avancement x(t) suit la matière</h2>
+
+      <div class="card-grid-3">
+        <article class="figure-card">
+          <div class="figure-card-label">Catégorie 01</div>
+          <h3 class="subhead">Réactions rapides (quasi-instantanées)</h3>
+          <p class="prose">S’achèvent dès le contact des réactifs (durée inférieure à la seconde). Impossible de les suivre à l’œil nu ou par titrage classique.</p>
+          <p class="tag-neutral">Ex. : précipitation (Ag<sup>+</sup> + Cl<sup>−</sup>), acide-base, titrages</p>
+        </article>
+        <article class="figure-card">
+          <div class="figure-card-label">Catégorie 02</div>
+          <h3 class="subhead">Réactions lentes (objet de la cinétique)</h3>
+          <p class="prose">Se déroulent sur quelques secondes, minutes ou heures. On peut mesurer l’évolution des quantités de matière au cours du temps.</p>
+          <p class="tag-neutral">Ex. : oxydoréduction (S<sub>2</sub>O<sub>8</sub><sup>2−</sup> / I<sup>−</sup>), décomposition de H<sub>2</sub>O<sub>2</sub></p>
+        </article>
+        <article class="figure-card">
+          <div class="figure-card-label">Catégorie 03</div>
+          <h3 class="subhead">Réactions très lentes</h3>
+          <p class="prose">Évoluent sur des jours, mois ou années à température ambiante. Un système apparemment immobile peut être cinétiquement bloqué.</p>
+          <p class="tag-neutral">Ex. : estérification à froid, formation de la rouille</p>
+        </article>
+      </div>
+
+      <div class="split-grid">
+        <div class="formula-card">
+          <div class="formula-card-head">
+            <span class="index-num">Définition · x(t)</span>
+            <span class="unit-tag">Unité : mol ou mmol</span>
+          </div>
+          <p class="prose">
+            Pour une réaction d’équation bilan <span class="chem">a A + b B → c C + d D</span>, l’<strong>avancement x(t)</strong> caractérise l’état d’évolution du système à l’instant <em>t</em>. Les quantités de matière valent :
+          </p>
+          <div class="formula-math">
+            n<sub>A</sub>(t) = n<sub>A,0</sub> − a·x(t) &nbsp;|&nbsp; n<sub>B</sub>(t) = n<sub>B,0</sub> − b·x(t) &nbsp;|&nbsp; n<sub>C</sub>(t) = n<sub>C,0</sub> + c·x(t) &nbsp;|&nbsp; n<sub>D</sub>(t) = n<sub>D,0</sub> + d·x(t)
+          </div>
+          <p class="prose">
+            <strong>Réactif limitant &amp; taux d’avancement final :</strong> l’avancement maximal théorique <strong>x<sub>max</sub></strong> correspond à la disparition totale du réactif limitant (plus petite valeur de n<sub>i,0</sub> / ν<sub>i</sub>). Le taux d’avancement final vaut <strong>τ<sub>f</sub> = x<sub>f</sub> / x<sub>max</sub></strong> : la réaction est <strong>totale</strong> si τ<sub>f</sub> = 1 (x<sub>f</sub> = x<sub>max</sub>) et <strong>limitée</strong> si τ<sub>f</sub> &lt; 1.
+          </p>
+        </div>
+
+        <aside class="aside-box">
+          <h3 class="aside-title">Réaction modèle du programme</h3>
+          <p class="prose">
+            Oxydation lente des ions iodure par les ions peroxodisulfate :
+          </p>
+          <p class="chem" style="margin: var(--space-sm) 0;">
+            S<sub>2</sub>O<sub>8</sub><sup>2−</sup> (aq) + 2 I<sup>−</sup> (aq) → 2 SO<sub>4</sub><sup>2−</sup> (aq) + I<sub>2</sub> (aq)
+          </p>
+          <p class="prose" style="font-size: 0.94rem;">
+            À t = 0, on mélange V<sub>1</sub> = 50 mL de K<sub>2</sub>S<sub>2</sub>O<sub>8</sub> (C<sub>1</sub> = 0,10 mol·L<sup>−1</sup>) et V<sub>2</sub> = 50 mL de KI (C<sub>2</sub> = 0,40 mol·L<sup>−1</sup>), soit V<sub>total</sub> = 100 mL.
+          </p>
+          <p class="td-mono" style="margin: var(--space-sm) 0 0; font-size: 0.9rem; color: var(--secondary);">
+            n<sub>1,0</sub> = 5,0 mmol · n<sub>2,0</sub> = 20,0 mmol · x<sub>max</sub> = 5,0 mmol
+          </p>
+        </aside>
+      </div>
+
+      <!-- Interactive Evolution Table -->
+      <div class="figure-card">
+        <div class="control-group" style="margin-bottom: var(--space-md);">
+          <label class="control-label" for="slider-table-x">
+            <span>Tableau d’évolution dynamique — S<sub>2</sub>O<sub>8</sub><sup>2−</sup> + 2 I<sup>−</sup> → 2 SO<sub>4</sub><sup>2−</sup> + I<sub>2</sub></span>
+            <span class="control-val" id="val-table-x">x(t) = 2,50 mmol (t<sub>1/2</sub>)</span>
+          </label>
+          <input type="range" id="slider-table-x" min="0" max="5" step="0.1" value="2.5" oninput="updateEvolutionTable(this.value)">
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>État du système</th>
+                <th>Avancement (mmol)</th>
+                <th style="text-align: right;">n(S<sub>2</sub>O<sub>8</sub><sup>2−</sup>)</th>
+                <th style="text-align: right;">n(I<sup>−</sup>)</th>
+                <th style="text-align: right;">n(SO<sub>4</sub><sup>2−</sup>)</th>
+                <th style="text-align: right;">n(I<sub>2</sub>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>État initial (t = 0)</td>
+                <td class="td-mono">0</td>
+                <td class="td-num">5,00</td>
+                <td class="td-num">20,00</td>
+                <td class="td-num">0,00</td>
+                <td class="td-num">0,00</td>
+              </tr>
+              <tr style="background-color: var(--surface-highlight);">
+                <td><strong>État simulé (t)</strong></td>
+                <td class="td-mono" id="tbl-x">2,50</td>
+                <td class="td-num" id="tbl-s2o8">2,50</td>
+                <td class="td-num" id="tbl-i">15,00</td>
+                <td class="td-num" id="tbl-so4">5,00</td>
+                <td class="td-num" id="tbl-i2">2,50</td>
+              </tr>
+              <tr>
+                <td>État final (t<sub>f</sub>, totale)</td>
+                <td class="td-mono">x<sub>max</sub> = 5,00</td>
+                <td class="td-num">0,00 (limitant)</td>
+                <td class="td-num">10,00 (excès)</td>
+                <td class="td-num">10,00</td>
+                <td class="td-num">5,00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: VITESSES & t1/2 -->
+    <section id="sec-vitesses" class="course-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">02 · Grandeurs Cinétiques</span>
+          <span class="dossier-meta">Vitesses de réaction, de disparition/apparition &amp; t<sub>1/2</sub></span>
+        </div>
+      </div>
+
+      <h2 class="section-title">De la pente de la sécante à la dérivée instantanée : mesurer la rapidité d’évolution</h2>
+
+      <div class="card-grid-2">
+        <article class="formula-card">
+          <div class="formula-card-head">
+            <span class="index-num">01 · Vitesse moyenne</span>
+            <span class="unit-tag">mol·s<sup>−1</sup> ou mmol·min<sup>−1</sup></span>
+          </div>
+          <div class="formula-math">
+            v<sub>moy</sub>(t<sub>1</sub>, t<sub>2</sub>) =
+            <span class="frac"><span class="frac-num">x(t<sub>2</sub>) − x(t<sub>1</sub>)</span><span class="frac-den">t<sub>2</sub> − t<sub>1</sub></span></span>
+            =
+            <span class="frac"><span class="frac-num">Δx</span><span class="frac-den">Δt</span></span>
+          </div>
+          <p class="prose">
+            <strong>Interprétation géométrique :</strong> c’est le coefficient directeur de la <em>droite sécante</em> reliant les points M<sub>1</sub>(t<sub>1</sub> ; x<sub>1</sub>) et M<sub>2</sub>(t<sub>2</sub> ; x<sub>2</sub>) sur la courbe x = f(t).
+          </p>
+        </article>
+
+        <article class="formula-card">
+          <div class="formula-card-head">
+            <span class="index-num">02 · Vitesse instantanée</span>
+            <span class="unit-tag">mol·s<sup>−1</sup> ou mmol·min<sup>−1</sup></span>
+          </div>
+          <div class="formula-math">
+            v(t) = lim<sub>Δt→0</sub> <span class="frac"><span class="frac-num">Δx</span><span class="frac-den">Δt</span></span> =
+            <span class="frac"><span class="frac-num">dx</span><span class="frac-den">dt</span></span>
+          </div>
+          <p class="prose">
+            <strong>Détermination graphique :</strong> égale au coefficient directeur de la <em>tangente</em> à la courbe x = f(t) à l’instant t. Maximale à t = 0, elle diminue au cours du temps (consommation des réactifs) et s’annule à la fin.
+          </p>
+        </article>
+
+        <article class="formula-card">
+          <div class="formula-card-head">
+            <span class="index-num">03 · Vitesse volumique</span>
+            <span class="unit-tag">mol·L<sup>−1</sup>·s<sup>−1</sup> ou mmol·L<sup>−1</sup>·min<sup>−1</sup></span>
+          </div>
+          <div class="formula-math">
+            v<sub>vol</sub>(t) =
+            <span class="frac"><span class="frac-num">1</span><span class="frac-den">V</span></span>
+            ·
+            <span class="frac"><span class="frac-num">dx</span><span class="frac-den">dt</span></span>
+            =
+            <span class="frac"><span class="frac-num">v(t)</span><span class="frac-den">V</span></span>
+          </div>
+          <p class="prose">
+            Définie à <strong>volume constant V</strong> du mélange réactionnel. Elle normalise la vitesse par rapport au volume du réacteur, permettant de comparer deux expériences de volumes différents.
+          </p>
+        </article>
+
+        <article class="formula-card">
+          <div class="formula-card-head">
+            <span class="index-num">04 · Disparition &amp; Apparition</span>
+            <span class="unit-tag">Liens stœchiométriques</span>
+          </div>
+          <div class="formula-math">
+            v(t) =
+            <span class="frac"><span class="frac-num">v<sub>disp</sub>(A)</span><span class="frac-den">a</span></span>
+            = −<span class="frac"><span class="frac-num">1</span><span class="frac-den">a</span></span><span class="frac"><span class="frac-num">dn<sub>A</sub></span><span class="frac-den">dt</span></span>
+            =
+            <span class="frac"><span class="frac-num">v<sub>app</sub>(C)</span><span class="frac-den">c</span></span>
+            = <span class="frac"><span class="frac-num">1</span><span class="frac-den">c</span></span><span class="frac"><span class="frac-num">dn<sub>C</sub></span><span class="frac-den">dt</span></span>
+          </div>
+          <p class="prose">
+            En concentration (à V constant) : v<sub>vol</sub>(t) = −(1/a)·d[A]/dt = +(1/c)·d[C]/dt. Attention au signe « − » pour les réactifs car n<sub>A</sub>(t) décroît.
+          </p>
+        </article>
+      </div>
+
+      <div class="callout-highlight">
+        <div class="figure-card-label" style="color: var(--tertiary);">05 · Temps de demi-réaction t<sub>1/2</sub></div>
+        <p class="prose" style="margin-bottom: var(--space-xs);">
+          Le <strong>temps de demi-réaction t<sub>1/2</sub></strong> est la durée nécessaire pour que l’avancement atteigne la moitié de sa valeur finale :
+          <strong>x(t<sub>1/2</sub>) = x<sub>f</sub> / 2</strong> (soit x<sub>max</sub> / 2 si la réaction est totale).
+        </p>
+        <p class="prose" style="font-size: 0.94rem; color: var(--on-surface-variant);">
+          Méthode graphique : repérer x<sub>f</sub> / 2 en ordonnée, projeter horizontalement sur la courbe x = f(t), puis lire l’abscisse correspondante sur l’axe des temps. Pour une loi exponentielle x(t) = x<sub>max</sub>(1 − e<sup>−kt</sup>), on montre analytiquement que <strong>t<sub>1/2</sub> = ln(2) / k</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 03: LABORATOIRE GRAPHIQUE INTERACTIF -->
+    <section id="sec-labo" class="course-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">03 · Explorateur Interactif</span>
+          <span class="dossier-meta">Tangente mobile, sécante, t<sub>1/2</sub> &amp; facteurs cinétiques</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Observer x = f(t) en direct : comment la tangente s’aplatit et comment agissent les facteurs</h2>
+      <p class="section-lead">
+        Faites glisser l’instant <em>t</em> pour déplacer la tangente sur la courbe modèle (V = 100 mL), ou sélectionnez un scénario du Bac pour comparer l’effet de la température, d’un catalyseur ou des concentrations initiales par rapport à l’expérience témoin.
+      </p>
+
+      <div class="lab-panel card-wrapper">
+        <div class="toggle-row" aria-label="Scénarios rapides du Bac">
+          <button type="button" class="btn btn-active" id="preset-temoin" onclick="applyKineticPreset('temoin')">Témoin (20 °C)</button>
+          <button type="button" class="btn" id="preset-temp" onclick="applyKineticPreset('temp')">Chauffage (40 °C)</button>
+          <button type="button" class="btn" id="preset-cat" onclick="applyKineticPreset('cat')">Avec Catalyseur</button>
+          <button type="button" class="btn" id="preset-exces" onclick="applyKineticPreset('exces')">Excès [I<sup>−</sup>]<sub>0</sub> × 2</button>
+          <button type="button" class="btn" id="preset-limitant" onclick="applyKineticPreset('limitant')">Limitant [S<sub>2</sub>O<sub>8</sub><sup>2−</sup>]<sub>0</sub> × 1,5</button>
+        </div>
+
+        <div class="lab-grid">
+          <div class="chart-box">
+            <svg id="kinetic-svg" class="chart-svg" viewBox="0 0 640 360" role="img" aria-label="Courbe interactive d'avancement x en fonction du temps t"></svg>
+            <div class="toggle-row">
+              <button type="button" class="toggle-chip" id="tog-tangent" aria-pressed="true" onclick="toggleChartLayer('tangent')">Tangente v(t)</button>
+              <button type="button" class="toggle-chip" id="tog-half" aria-pressed="true" onclick="toggleChartLayer('half')">Repère t<sub>1/2</sub></button>
+              <button type="button" class="toggle-chip" id="tog-secant" aria-pressed="false" onclick="toggleChartLayer('secant')">Sécante v<sub>moy</sub> (5 → 30 min)</button>
+              <button type="button" class="toggle-chip" id="tog-ref" aria-pressed="true" onclick="toggleChartLayer('ref')">Courbe témoin</button>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="control-group">
+              <label class="control-label" for="slider-time">
+                <span>Instant t (tangente)</span>
+                <span class="control-val" id="val-time">0,0 min</span>
+              </label>
+              <input type="range" id="slider-time" min="0" max="75" step="0.5" value="0" oninput="setKineticTime(this.value)">
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="slider-temp">
+                <span>Température T</span>
+                <span class="control-val" id="val-temp">20 °C</span>
+              </label>
+              <input type="range" id="slider-temp" min="10" max="60" step="5" value="20" oninput="setKineticTemp(this.value)">
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="slider-c1">
+                <span>[S<sub>2</sub>O<sub>8</sub><sup>2−</sup>]<sub>0</sub> (limitant)</span>
+                <span class="control-val" id="val-c1">0,10 mol·L<sup>−1</sup></span>
+              </label>
+              <input type="range" id="slider-c1" min="0.06" max="0.15" step="0.01" value="0.10" oninput="setKineticC1(this.value)">
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="slider-c2">
+                <span>[I<sup>−</sup>]<sub>0</sub> (en excès)</span>
+                <span class="control-val" id="val-c2">0,40 mol·L<sup>−1</sup></span>
+              </label>
+              <input type="range" id="slider-c2" min="0.20" max="0.80" step="0.05" value="0.40" oninput="setKineticC2(this.value)">
+            </div>
+
+            <div class="toggle-row">
+              <button type="button" class="toggle-chip" id="tog-catalyst" aria-pressed="false" onclick="toggleCatalyst()">Catalyseur : Absent</button>
+            </div>
+
+            <div class="chart-readouts">
+              <div class="readout-tile">
+                <div class="readout-label">Avancement x(t)</div>
+                <div class="readout-num" id="ro-x">0,00 mmol</div>
+              </div>
+              <div class="readout-tile">
+                <div class="readout-label">Vitesse v(t) = dx/dt</div>
+                <div class="readout-num accent" id="ro-v">0,250 mmol/min</div>
+              </div>
+              <div class="readout-tile">
+                <div class="readout-label">v<sub>vol</sub>(t) (V = 0,10 L)</div>
+                <div class="readout-num" id="ro-vvol">2,50 mmol/(L·min)</div>
+              </div>
+              <div class="readout-tile">
+                <div class="readout-label">Temps t<sub>1/2</sub></div>
+                <div class="readout-num" id="ro-thalf">13,9 min</div>
+              </div>
+            </div>
+            <p class="prose" id="kinetic-insight" style="font-size: 0.9rem; color: var(--on-surface-variant);">
+              À t = 0, la pente de la tangente est maximale : v(0) = 0,250 mmol/min.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: SUIVI EXPERIMENTAL -->
+    <section id="sec-suivi" class="course-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">04 · Méthodes Expérimentales</span>
+          <span class="dossier-meta">Suivi chimique discontinu vs suivi physique continu</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Comment tracer x = f(t) au laboratoire ? Deux stratégies complémentaires</h2>
+
+      <div class="split-grid">
+        <div class="figure-card" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="formula-card-head">
+            <span class="index-num">Méthode Physique · Suivi Continu</span>
+            <span class="tag-neutral">Sans perturber le milieu</span>
+          </div>
+          <h3 class="subhead" style="margin: 0;">Conductimétrie et pH-métrie</h3>
+          <p class="prose">
+            <strong>1. Conductimétrie :</strong> utilisable lorsque la réaction produit ou consomme des ions. On plonge une cellule conductimétrique alimentée par un <strong>générateur basse fréquence (GBF)</strong> délivrant une tension alternative sinusoïdale afin d’éviter la polarisation des électrodes. La conductance G(t) vérifie :
+          </p>
+          <div class="formula-math">
+            G(t) = <span class="frac"><span class="frac-num">I<sub>eff</sub></span><span class="frac-den">U<sub>eff</sub></span></div>.</span> Dans le cas où la transformation chimique met en jeu des ions, la
+mesure de la conductance G de la solution électrolytique permet de déterminer l'avancement de
+la réaction. En effet, lorsque la concentration des ions en solution ou leur nature change, la
+conductance électrique de la solution change. 
+ <strong>  2. La pH-métrie :</strong> Dans le cas où l'une des entités chimiques prenant part à la transformation
+(réactif ou produit) est l'ion hydronium H₃O⁺, on peut déterminer sa concentration en mesurant
+le pH à l'aide d'un pH-mètre ([H₃O⁺] = 10⁻ᵖᴴ ).
+          
+        
+        </div>
+
+        <!-- Schematic SVG of Conductimetric Cell -->
+        <div class="figure-card">
+          <div class="figure-card-label">Schéma du montage conductimétrique</div>
+          <svg viewBox="0 0 360 230" class="chart-svg" role="img" aria-label="Schéma du montage de suivi cinétique par conductimétrie avec GBF, ampèremètre, voltmètre et cellule">
+            <!-- Circuit loop -->
+            <rect x="65" y="28" width="230" height="108" fill="none" stroke="var(--outline)" stroke-width="1.5"/>
+            <!-- GBF circle -->
+            <circle cx="180" cy="28" r="22" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="180" y="26" text-anchor="middle" class="svg-label">GBF</text>
+            <text x="180" y="39" text-anchor="middle" class="svg-axis-text">~ u(t)</text>
+            <!-- Ammeter -->
+            <circle cx="295" cy="82" r="16" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5"/>
+            <text x="295" y="86" text-anchor="middle" class="svg-label">mA</text>
+            <!-- Beaker -->
+            <path d="M 115 110 L 115 202 L 245 202 L 245 110" fill="var(--surface-teal-tint)" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="115" y1="138" x2="245" y2="138" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <!-- Electrodes -->
+            <line x1="150" y1="136" x2="150" y2="182" stroke="var(--outline)" stroke-width="4"/>
+            <line x1="210" y1="136" x2="210" y2="182" stroke="var(--outline)" stroke-width="4"/>
+            <!-- Leads to electrodes -->
+            <line x1="65" y1="136" x2="150" y2="136" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="210" y1="136" x2="295" y2="136" stroke="var(--outline)" stroke-width="1.5"/>
+            <!-- Voltmeter in parallel -->
+            <path d="M 150 136 L 150 96 L 210 96 L 210 136" fill="none" stroke="var(--tertiary)" stroke-width="1.5"/>
+            <circle cx="180" cy="96" r="14" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="1.5"/>
+            <text x="180" y="100" text-anchor="middle" class="svg-label-warm">V</text>
+            <!-- Labels -->
+            <text x="180" y="218" text-anchor="middle" class="svg-axis-text">Cellule (S, L) dans le mélange σ(t)</text>
+            <text x="54" y="85" text-anchor="end" class="svg-axis-text">I_eff</text>
+            <text x="225" y="92" class="svg-label-warm">U_eff</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="aside-box">
+        <h3 class="aside-title">Méthode Chimique · Suivi discontinu par titrage et trempe thermique</h3>
+        <div class="card-grid-3" style="margin-top: var(--space-sm);">
+          <div>
+            <p class="td-mono" style="color: var(--secondary); margin: 0 0 var(--space-xs);">Étape 1 · Prélèvements</p>
+            <p class="prose" style="font-size: 0.94rem;">On prépare des prélèvements identiques de volume V<sub>p</sub> (ou on prélève à divers instants t<sub>i</sub>).</p>
+          </div>
+          <div>
+            <p class="td-mono" style="color: var(--secondary); margin: 0 0 var(--space-xs);">Étape 2 · Trempe thermique</p>
+            <p class="prose" style="font-size: 0.94rem;">On verse immédiatement dans de <strong>l’eau glacée</strong> : le refroidissement brutal + la dilution bloquent cinétiquement la réaction à l’instant t<sub>i</sub>.</p>
+          </div>
+          <div>
+            <p class="td-mono" style="color: var(--secondary); margin: 0 0 var(--space-xs);">Étape 3 · Titrage rapide &amp; total</p>
+            <p class="prose" style="font-size: 0.94rem;">On dose un réactif restant ou un produit formé par une réaction de titrage rapide et totale (ex. I<sub>2</sub> par S<sub>2</sub>O<sub>3</sub><sup>2−</sup>, ou H<sub>2</sub>O<sub>2</sub> par MnO<sub>4</sub><sup>−</sup>).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: FACTEURS CINETIQUES & CATALYSE -->
+    <section id="sec-facteurs" class="course-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">05 · Facteurs Cinétiques</span>
+          <span class="dossier-meta">Concentration, température et types de catalyse</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Contrôler le temps chimique : trois leviers et trois modes de catalyse</h2>
+      <p class="prose">
+        Un <strong>facteur cinétique</strong> est une grandeur physique ou chimique capable de modifier la vitesse d’une réaction chimique.
+      </p>
+
+      <div class="card-grid-3">
+        <article class="figure-card">
+          <div class="figure-card-label">Facteur 01 · Concentration</div>
+          <h3 class="subhead">Concentration initiale des réactifs</h3>
+          <p class="prose" style="font-size: 0.95rem;">
+            Une hausse de concentration accroît le nombre d’entités par unité de volume et donc la <strong>fréquence des chocs efficaces</strong> : la réaction accélère et t<sub>1/2</sub> diminue.
+          </p>
+          <p class="tag-neutral">Ex. : jus de citron (H<sub>3</sub>O<sup>+</sup>) → coagulation rapide du lait</p>
+        </article>
+
+        <article class="figure-card">
+          <div class="figure-card-label">Facteur 02 · Température</div>
+          <h3 class="subhead">Agitation thermique</h3>
+          <p class="prose" style="font-size: 0.95rem;">
+            L’élévation de température augmente l’agitation thermique et la proportion de <strong>chocs efficaces</strong>. Inversement, le froid ralentit la transformation.
+          </p>
+          <p class="tag-neutral">Ex. : réfrigérateur (4 °C) · trempe thermique (0 °C)</p>
+        </article>
+
+        <article class="figure-card">
+          <div class="figure-card-label">Facteur 03 · Catalyseur</div>
+          <h3 class="subhead">Raccourci énergétique</h3>
+          <p class="prose" style="font-size: 0.95rem;">
+            Substance qui <strong>augmente la vitesse</strong> d’une réaction sans être consommée globalement (retrouvée intacte à la fin) et sans figurer dans l’équation bilan.
+          </p>
+          <p class="tag-warm">Ne modifie jamais l’avancement final x<sub>f</sub></p>
+        </article>
+      </div>
+
+      <div class="split-grid">
+        <div>
+          <h3 class="subhead">Les 3 types de catalyse au programme (+ autocatalyse)</h3>
+          <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+            <div class="figure-card">
+              <div class="figure-card-label">1. Catalyse homogène</div>
+              <p class="prose" style="font-size: 0.95rem;">
+                Le catalyseur et les réactifs appartiennent à la <strong>même phase</strong> (généralement liquide aqueuse).
+                <em>Ex. : ions Fe<sup>2+</sup> ou Fe<sup>3+</sup> pour H<sub>2</sub>O<sub>2</sub> ; ions H<sub>3</sub>O<sup>+</sup> pour l’estérification.</em>
+              </p>
+            </div>
+            <div class="figure-card">
+              <div class="figure-card-label">2. Catalyse hétérogène</div>
+              <p class="prose" style="font-size: 0.95rem;">
+                Le catalyseur est dans une <strong>phase différente</strong> des réactifs (souvent un solide en présence d’un liquide ou d’un gaz).
+                <em>Ex. : fil de platine Pt ou poudre de MnO<sub>2</sub> solide pour H<sub>2</sub>O<sub>2</sub>.</em>
+              </p>
+            </div>
+            <div class="figure-card">
+              <div class="figure-card-label">3. Catalyse enzymatique</div>
+              <p class="prose" style="font-size: 0.95rem;">
+                Le catalyseur est une <strong>enzyme</strong> (protéine biologique ultra-spécifique active à température douce).
+                <em>Ex. : catalase (sang, pomme de terre) sur H<sub>2</sub>O<sub>2</sub> ; levure pour la fermentation du pain.</em>
+              </p>
+            </div>
+            <div class="figure-card" style="background-color: var(--surface-highlight);">
+              <div class="figure-card-label" style="color: var(--tertiary);">Cas particulier · Autocatalyse</div>
+              <p class="prose" style="font-size: 0.95rem;">
+                L’un des <strong>produits formés</strong> joue lui-même le rôle de catalyseur : la vitesse croît d’abord puis décroît (courbe en S).
+                <em>Ex. : ions Mn<sup>2+</sup> lors de la réaction entre MnO<sub>4</sub><sup>−</sup> et l’acide oxalique H<sub>2</sub>C<sub>2</sub>O<sub>4</sub>.</em>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="subhead">Comparaison : Réactif vs Catalyseur</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Critère</th>
+                  <th>Réactif</th>
+                  <th>Catalyseur</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Bilan de matière</td>
+                  <td>Consommé et transformé en produits</td>
+                  <td>Consommé dans une étape puis régénéré (retrouvé intact)</td>
+                </tr>
+                <tr>
+                  <td>Équation bilan globale</td>
+                  <td>Figure dans l’équation</td>
+                  <td>Absent de l’équation bilan (écrit au-dessus de la flèche)</td>
+                </tr>
+                <tr>
+                  <td>État final (x<sub>max</sub>, x<sub>f</sub>)</td>
+                  <td>Le limitant impose x<sub>max</sub></td>
+                  <td>Ne modifie ni x<sub>max</sub> ni τ<sub>f</sub></td>
+                </tr>
+                <tr>
+                  <td>Temps t<sub>1/2</sub></td>
+                  <td>Diminue si [R]<sub>0</sub> augmente</td>
+                  <td>Diminue nettement en sa présence</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: CLASSIQUES DU BAC TUNISIEN -->
+    <section id="sec-classiques" class="course-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">06 · Réactions Classiques du Bac</span>
+          <span class="dossier-meta">Décomposition de H<sub>2</sub>O<sub>2</sub> · Estérification/Hydrolyse · Titrage &amp; cinétique par KMnO<sub>4</sub></span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Trois systèmes incontournables des épreuves nationales du Baccalauréat</h2>
+
+      <div class="classic-tabs" role="tablist" aria-label="Sélecteur de réactions classiques du Bac">
+        <button type="button" class="btn btn-active" id="tab-h2o2" role="tab" aria-selected="true" onclick="selectClassic('h2o2')">1. Décomposition de H<sub>2</sub>O<sub>2</sub></button>
+        <button type="button" class="btn" id="tab-ester" role="tab" aria-selected="false" onclick="selectClassic('ester')">2. Estérification / Hydrolyse</button>
+        <button type="button" class="btn" id="tab-kmno4" role="tab" aria-selected="false" onclick="selectClassic('kmno4')">3. Titrage &amp; Cinétique par KMnO<sub>4</sub></button>
+      </div>
+
+      <div id="classic-stage" class="classic-stage">
+        <!-- Populated dynamically on load & click -->
+      </div>
+    </section>
+
+    <!-- SECTION 07: FLASHCARDS INTERACTIVES -->
+    <section id="sec-flashcards" class="course-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">07 · Révision Active</span>
+          <span class="dossier-meta">12 Flashcards recto / verso retournables au clic</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Flashcards de révision express : définitions, formules et pièges du Bac</h2>
+      <p class="prose">
+        Cliquez sur une carte (ou appuyez sur <strong>Espace</strong> / <strong>Entrée</strong>) pour révéler la réponse. Suivez votre maîtrise en mode Pile ou parcourez toutes les cartes en mode Grille.
+      </p>
+
+      <div class="flash-toolbar">
+        <div class="toggle-row" aria-label="Filtrer les flashcards par thème">
+          <button type="button" class="btn btn-active" id="fc-cat-all" onclick="setFlashCategory('all')">Toutes (12)</button>
+          <button type="button" class="btn" id="fc-cat-grandeurs" onclick="setFlashCategory('grandeurs')">Avancement &amp; Vitesses</button>
+          <button type="button" class="btn" id="fc-cat-suivi" onclick="setFlashCategory('suivi')">Suivi &amp; Facteurs</button>
+          <button type="button" class="btn" id="fc-cat-bac" onclick="setFlashCategory('bac')">Classiques Bac</button>
+        </div>
+
+        <div class="flash-progress-wrap">
+          <div class="control-label">
+            <span>Progression maîtrisée</span>
+            <span class="control-val" id="fc-progress-text">0 / 12 maîtrisées</span>
+          </div>
+          <div class="flash-progress-track">
+            <div class="flash-progress-fill" id="fc-progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <button type="button" class="btn btn-active" id="fc-view-deck" onclick="setFlashView('deck')">Mode Pile</button>
+          <button type="button" class="btn" id="fc-view-grid" onclick="setFlashView('grid')">Mode Grille</button>
+          <button type="button" class="btn" id="fc-reset-btn" onclick="handleResetProgress(this)">Réinitialiser</button>
+        </div>
+      </div>
+
+      <!-- Deck Mode -->
+      <div id="flash-deck-container" class="flash-stage">
+        <div class="flashcard-scene">
+          <div class="flashcard" id="active-flashcard" tabindex="0" role="button" aria-label="Retourner la flashcard" onclick="flipActiveCard()" onkeydown="handleCardKey(event)">
+            <div class="flashcard-face front">
+              <div class="flash-meta-row">
+                <span class="tag-warm" id="fc-front-cat">Avancement &amp; Vitesses</span>
+                <span class="status-badge status-unseen" id="fc-front-status">Non évaluée</span>
+              </div>
+              <div class="flash-q" id="fc-front-q">Chargement…</div>
+              <div class="flash-hint">
+                <span id="fc-counter">Carte 1 / 12</span> · Cliquer pour retourner
+              </div>
+            </div>
+            <div class="flashcard-face back">
+              <div class="flash-meta-row">
+                <span class="dossier-pill">Réponse</span>
+                <span class="dossier-meta" id="fc-back-cat">Avancement &amp; Vitesses</span>
+              </div>
+              <div class="flash-a" id="fc-back-a">Chargement…</div>
+              <div class="flash-hint">
+                Cliquer à nouveau pour revenir au recto
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-controls">
+          <button type="button" class="btn" onclick="prevFlashCard()">← Précédente</button>
+          <button type="button" class="btn btn-primary" onclick="flipActiveCard()">Retourner</button>
+          <button type="button" class="btn" onclick="nextFlashCard()">Suivante →</button>
+          <button type="button" class="btn" onclick="shuffleFlashDeck()">Mélanger</button>
+          <button type="button" class="btn btn-warning" onclick="markFlashCard('review')">À revoir</button>
+          <button type="button" class="btn btn-positive" onclick="markFlashCard('mastered')">Maîtrisée</button>
+        </div>
+      </div>
+
+      <!-- Grid Mode -->
+      <div id="flash-grid-container" class="flash-grid hidden"></div>
+    </section>
+
+    <!-- SECTION 08: SYNTHESE & APPLICATION REDIGEE -->
+    <section id="sec-synthese" class="course-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">08 · L’Essentiel &amp; Application Bac</span>
+          <span class="dossier-meta">Formulaire récapitulatif &amp; exercice type rédigé pas à pas</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Formulaire d’examen et résolution type d’un sujet de Baccalauréat</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Grandeur</th>
+              <th>Expression mathématique</th>
+              <th>Signification graphique / Remarque</th>
+              <th>Unités usuelles</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Avancement</strong></td>
+              <td class="td-mono">n<sub>i</sub>(t) = n<sub>i,0</sub> ± ν<sub>i</sub>·x(t)</td>
+              <td>« − » pour les réactifs, « + » pour les produits</td>
+              <td class="td-mono">mol ou mmol</td>
+            </tr>
+            <tr>
+              <td><strong>Vitesse moyenne</strong></td>
+              <td class="td-mono">v<sub>moy</sub> = [x(t<sub>2</sub>) − x(t<sub>1</sub>)] / (t<sub>2</sub> − t<sub>1</sub>)</td>
+              <td>Pente de la sécante (M<sub>1</sub>M<sub>2</sub>)</td>
+              <td class="td-mono">mol·s<sup>−1</sup> ou mmol·min<sup>−1</sup></td>
+            </tr>
+            <tr>
+              <td><strong>Vitesse instantanée</strong></td>
+              <td class="td-mono">v(t) = dx/dt</td>
+              <td>Pente de la tangente à x = f(t) à l’instant t</td>
+              <td class="td-mono">mol·s<sup>−1</sup> ou mmol·min<sup>−1</sup></td>
+            </tr>
+            <tr>
+              <td><strong>Vitesse volumique</strong></td>
+              <td class="td-mono">v<sub>vol</sub>(t) = (1/V)·(dx/dt) = v(t)/V</td>
+              <td>À volume V constant du mélange réactionnel</td>
+              <td class="td-mono">mol·L<sup>−1</sup>·s<sup>−1</sup> ou mmol·L<sup>−1</sup>·min<sup>−1</sup></td>
+            </tr>
+            <tr>
+              <td><strong>Disparition / Apparition</strong></td>
+              <td class="td-mono">v(t) = v<sub>disp</sub>(A)/a = v<sub>app</sub>(C)/c</td>
+              <td>Pour a A + b B → c C + d D</td>
+              <td class="td-mono">mol·s<sup>−1</sup></td>
+            </tr>
+            <tr>
+              <td><strong>Temps de demi-réaction</strong></td>
+              <td class="td-mono">x(t<sub>1/2</sub>) = x<sub>f</sub> / 2</td>
+              <td>x<sub>f</sub> = x<sub>max</sub> si totale · ln(2)/k si exponentielle</td>
+              <td class="td-mono">s ou min</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Application rédigée avec étapes révélables -->
+      <div class="step-card">
+        <div class="flash-meta-row">
+          <span class="index-num">Application type Bac · Exploitation de graphe</span>
+          <button type="button" class="btn" id="btn-toggle-all-steps" onclick="toggleAllSteps()">Afficher toute la solution</button>
+        </div>
+        <p class="prose">
+          <strong>Énoncé :</strong> Dans un mélange réactionnel de volume constant <strong>V = 100 mL</strong>, la tangente à la courbe d’avancement x = f(t) à t = 0 passe par l’origine (0 ; 0) et par le point (20 min ; 5,0 mmol). L’avancement maximal vaut x<sub>max</sub> = 5,0 mmol.
+        </p>
+        <ol style="margin: 0; padding-left: 1.4rem; display: flex; flex-direction: column; gap: var(--space-md);">
+          <li>
+            <strong>Calculer la vitesse instantanée v(0) à t = 0.</strong>
+            <div><button type="button" class="btn" style="margin-top: var(--space-xs);" onclick="toggleStep(1, this)">Voir la réponse</button></div>
+            <div id="step-ans-1" class="step-answer hidden">
+              v(0) = (dx/dt)<sub>t=0</sub> = (5,0 − 0) / (20 − 0) = <strong>0,25 mmol·min<sup>−1</sup></strong> = 2,5 × 10<sup>−4</sup> mol·min<sup>−1</sup>.
+            </div>
+          </li>
+          <li>
+            <strong>En déduire la vitesse volumique initiale v<sub>vol</sub>(0).</strong>
+            <div><button type="button" class="btn" style="margin-top: var(--space-xs);" onclick="toggleStep(2, this)">Voir la réponse</button></div>
+            <div id="step-ans-2" class="step-answer hidden">
+              Avec V = 100 mL = 0,10 L : v<sub>vol</sub>(0) = v(0) / V = 0,25 / 0,10 = <strong>2,5 mmol·L<sup>−1</sup>·min<sup>−1</sup></strong> = 2,5 × 10<sup>−3</sup> mol·L<sup>−1</sup>·min<sup>−1</sup>.
+            </div>
+          </li>
+          <li>
+            <strong>Déterminer t<sub>1/2</sub> sachant que x(t) = x<sub>max</sub>·(1 − e<sup>−k·t</sup>) avec k = 0,050 min<sup>−1</sup>.</strong>
+            <div><button type="button" class="btn" style="margin-top: var(--space-xs);" onclick="toggleStep(3, this)">Voir la réponse</button></div>
+            <div id="step-ans-3" class="step-answer hidden">
+              À t = t<sub>1/2</sub>, x(t<sub>1/2</sub>) = x<sub>max</sub>/2 ⟹ 1 − e<sup>−k·t<sub>1/2</sub></sup> = 0,5 ⟹ e<sup>−k·t<sub>1/2</sub></sup> = 0,5 ⟹ t<sub>1/2</sub> = ln(2)/k = 0,693 / 0,050 ≈ <strong>13,9 min</strong>.
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>Programme de Chimie · 4ème année secondaire (Bac Math, Sciences Exp., Technique, Info) — République Tunisienne.</span>
+      <span>Sources de référence : Cours Cinétique Chimique (devoirphysiquechimie.tn) &amp; synthèse Bac Sciences (TunisiaEdu).</span>
+      <p> &copy simphysique.tn - chrif.md@gmail.com</p>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. STATE & DATA DEFINITIONS
+    // =========================================================================
+    const KINETIC_STATE = {
+      time: 0,
+      temp: 20,
+      c1: 0.10,
+      c2: 0.40,
+      catalyst: false,
+      showTangent: true,
+      showHalf: true,
+      showSecant: false,
+      showRef: true,
+      activePreset: 'temoin'
+    };
+
+    const FLASHCARDS = [
+      {
+        id: `fc-1`,
+        cat: `grandeurs`,
+        catLabel: `Avancement & Vitesses`,
+        q: `Comment s’exprime la quantité de matière n<sub>i</sub>(t) d’un réactif A et d’un produit C pour a A + b B → c C + d D ?`,
+        a: `Pour un réactif A : <strong>n<sub>A</sub>(t) = n<sub>A,0</sub> − a·x(t)</strong>.<br>Pour un produit C : <strong>n<sub>C</sub>(t) = n<sub>C,0</sub> + c·x(t)</strong>.<br>L’avancement x(t) s’exprime en mol (ou mmol).`
+      },
+      {
+        id: `fc-2`,
+        cat: `grandeurs`,
+        catLabel: `Avancement & Vitesses`,
+        q: `Quelle est la différence entre réactif limitant, x<sub>max</sub>, x<sub>f</sub> et le taux d’avancement final τ<sub>f</sub> ?`,
+        a: `Le <strong>réactif limitant</strong> est celui qui donne la plus petite valeur de n<sub>i,0</sub> / ν<sub>i</sub>, fixant <strong>x<sub>max</sub></strong>.<br><strong>τ<sub>f</sub> = x<sub>f</sub> / x<sub>max</sub></strong> : si τ<sub>f</sub> = 1, la réaction est <em>totale</em> ; si τ<sub>f</sub> &lt; 1, elle est <em>limitée</em>.`
+      },
+      {
+        id: `fc-3`,
+        cat: `grandeurs`,
+        catLabel: `Avancement & Vitesses`,
+        q: `Quelle est la définition et l’interprétation géométrique de la vitesse moyenne v<sub>moy</sub>(t<sub>1</sub>, t<sub>2</sub>) ?`,
+        a: `<strong>v<sub>moy</sub> = [x(t<sub>2</sub>) − x(t<sub>1</sub>)] / (t<sub>2</sub> − t<sub>1</sub>) = Δx / Δt</strong>.<br>Géométriquement, c’est le coefficient directeur de la <strong>droite sécante</strong> passant par M<sub>1</sub>(t<sub>1</sub>, x<sub>1</sub>) et M<sub>2</sub>(t<sub>2</sub>, x<sub>2</sub>).`
+      },
+      {
+        id: `fc-4`,
+        cat: `grandeurs`,
+        catLabel: `Avancement & Vitesses`,
+        q: `Comment détermine-t-on la vitesse instantanée v(t) sur la courbe x = f(t) et comment évolue-t-elle au cours du temps ?`,
+        a: `<strong>v(t) = dx / dt</strong>, égale au coefficient directeur de la <strong>tangente</strong> à la courbe x = f(t) à l’instant t.<br>Elle est <strong>maximale à t = 0</strong>, décroît continuellement (consommation des réactifs) et s’annule à la fin.`
+      },
+      {
+        id: `fc-5`,
+        cat: `grandeurs`,
+        catLabel: `Avancement & Vitesses`,
+        q: `Quelle est la formule de la vitesse volumique v<sub>vol</sub>(t) et pourquoi l’utilise-t-on ?`,
+        a: `À volume V constant : <strong>v<sub>vol</sub>(t) = (1 / V) · (dx / dt) = v(t) / V</strong> (en mol·L<sup>−1</sup>·s<sup>−1</sup> ou mmol·L<sup>−1</sup>·min<sup>−1</sup>).<br>Elle permet de comparer la rapidité de réactions réalisées dans des volumes différents.`
+      },
+      {
+        id: `fc-6`,
+        cat: `grandeurs`,
+        catLabel: `Avancement & Vitesses`,
+        q: `Comment relier v(t) aux vitesses de disparition d’un réactif A et d’apparition d’un produit C ?`,
+        a: `<strong>v(t) = v<sub>disp</sub>(A) / a = −(1/a)·(dn<sub>A</sub>/dt) = v<sub>app</sub>(C) / c = +(1/c)·(dn<sub>C</sub>/dt)</strong>.<br>À V constant : v<sub>vol</sub>(t) = −(1/a)·d[A]/dt = +(1/c)·d[C]/dt.`
+      },
+      {
+        id: `fc-7`,
+        cat: `suivi`,
+        catLabel: `Suivi & Facteurs`,
+        q: `Définir le temps de demi-réaction t<sub>1/2</sub> et sa méthode de lecture graphique.`,
+        a: `C’est la durée au bout de laquelle l’avancement atteint la moitié de sa valeur finale : <strong>x(t<sub>1/2</sub>) = x<sub>f</sub> / 2</strong>.<br>Sur x = f(t), on repère x<sub>f</sub>/2 en ordonnée, on projette sur la courbe puis sur l’axe des temps.`
+      },
+      {
+        id: `fc-8`,
+        cat: `suivi`,
+        catLabel: `Suivi & Facteurs`,
+        q: `Lors d’un suivi chimique discontinu par titrage, quel est le double rôle de la trempe thermique dans l’eau glacée ?`,
+        a: `Elle associe un <strong>refroidissement brutal</strong> (chute de T) et une <strong>dilution</strong> (chute des concentrations) pour bloquer instantanément l’évolution de la réaction à l’instant t du prélèvement avant de doser.`
+      },
+      {
+        id: `fc-9`,
+        cat: `suivi`,
+        catLabel: `Suivi & Facteurs`,
+        q: `Pourquoi alimente-t-on une cellule conductimétrique par un GBF délivrant une tension alternative sinusoïdale ?`,
+        a: `Pour <strong>éviter la polarisation des électrodes</strong> (et l’électrolyse du mélange). On mesure G(t) = I<sub>eff</sub>/U<sub>eff</sub> = k<sub>cell</sub>·σ(t), reliée affinement à x(t) sans perturber le milieu.`
+      },
+      {
+        id: `fc-10`,
+        cat: `suivi`,
+        catLabel: `Suivi & Facteurs`,
+        q: `Comment évoluent v(0), t<sub>1/2</sub> et x<sub>f</sub> lorsqu’on augmente la température ou qu’on ajoute un catalyseur ?`,
+        a: `La vitesse initiale <strong>v(0) augmente</strong> et <strong>t<sub>1/2</sub> diminue</strong>.<br>En revanche, l’avancement final <strong>x<sub>f</sub> reste inchangé</strong> (si les quantités initiales des réactifs n’ont pas changé).`
+      },
+      {
+        id: `fc-11`,
+        cat: `bac`,
+        catLabel: `Classiques Bac`,
+        q: `Quels sont les trois types de catalyse illustrés par la décomposition de l’eau oxygénée H<sub>2</sub>O<sub>2</sub> ?`,
+        a: `Équation : <strong>2 H<sub>2</sub>O<sub>2</sub> → 2 H<sub>2</sub>O + O<sub>2</sub> (g)</strong>.<br>• <strong>Homogène</strong> : ions Fe<sup>2+</sup> ou Fe<sup>3+</sup> en solution.<br>• <strong>Hétérogène</strong> : fil de platine Pt ou MnO<sub>2</sub> solide.<br>• <strong>Enzymatique</strong> : catalase (sang, navet).`
+      },
+      {
+        id: `fc-12`,
+        cat: `bac`,
+        catLabel: `Classiques Bac`,
+        q: `Pourquoi la réaction entre MnO<sub>4</sub><sup>−</sup> et l’acide oxalique H<sub>2</sub>C<sub>2</sub>O<sub>4</sub> présente-t-elle une courbe sigmoïde (en S) ?`,
+        a: `C’est une <strong>autocatalyse</strong> : les ions <strong>Mn<sup>2+</sup> produits</strong> catalysent eux-mêmes la réaction. Lente au départ, la vitesse augmente fortement dès l’apparition de Mn<sup>2+</sup> puis diminue par manque de réactifs.`
+      }
+    ];
+
+    const CLASSICS_DATA = {
+      h2o2: {
+        badge: `Classique Bac 01 · Dismutation lente`,
+        title: `Décomposition de l’eau oxygénée (H<sub>2</sub>O<sub>2</sub>)`,
+        equation: `2 H<sub>2</sub>O<sub>2</sub> (aq) → 2 H<sub>2</sub>O (l) + O<sub>2</sub> (g)`,
+        bullets: [
+          `<strong>Nature :</strong> réaction totale mais très lente à température ambiante en l’absence de catalyseur.`,
+          `<strong>3 catalyses possibles :</strong> homogène (ions Fe<sup>3+</sup> ou Fe<sup>2+</sup>), hétérogène (fil de Pt ou MnO<sub>2</sub> solide), enzymatique (catalase).`,
+          `<strong>Suivi expérimental :</strong> soit en continu par mesure du volume V(O<sub>2</sub>) dégagé (ou de la pression P), soit en discontinu par trempe puis titrage de H<sub>2</sub>O<sub>2</sub> restante par KMnO<sub>4</sub> en milieu acide.`
+        ],
+        curveNote: `Comparaison : sans catalyseur (très lente) vs catalyse homogène (Fe³⁺) vs catalyse enzymatique (catalase). L’état final x<sub>max</sub> reste identique.`,
+        curveType: `h2o2`
+      },
+      ester: {
+        badge: `Classique Bac 02 · Réaction limitée`,
+        title: `Estérification et Hydrolyse`,
+        equation: `R–COOH + R'–OH ⇌ R–COO–R' + H<sub>2</sub>O`,
+        bullets: [
+          `<strong>Caractéristiques :</strong> réaction lente, <strong>limitée</strong> (τ<sub>f</sub> &lt; 1, par ex. τ<sub>f</sub> = 0,67 pour un mélange équimolaire acide éthanoïque + éthanol) et athermique.`,
+          `<strong>Rôle des facteurs :</strong> le chauffage à reflux et l’ajout d’ions H<sub>3</sub>O<sup>+</sup> (catalyseur homogène, H<sub>2</sub>SO<sub>4</sub>) réduisent fortement t<sub>1/2</sub> mais <strong>ne modifient pas</strong> la limite x<sub>f</sub> ni le rendement.`,
+          `<strong>Suivi cinétique :</strong> par prélèvements, trempe dans l’eau glacée et dosage acido-basique de l’acide carboxylique restant par une solution de soude (NaOH) en présence de phénolphtaléine.`
+        ],
+        curveNote: `À mélange initial identique, l’élévation de T et le catalyseur H₃O⁺ accélèrent l’atteinte du même palier x<sub>f</sub> &lt; x<sub>max</sub> (τ<sub>f</sub> &lt; 1).`,
+        curveType: `ester`
+      },
+      kmno4: {
+        badge: `Classique Bac 03 · Oxydoréduction`,
+        title: `Titrage par KMnO<sub>4</sub> &amp; Autocatalyse (H<sub>2</sub>C<sub>2</sub>O<sub>4</sub>)`,
+        equation: `2 MnO<sub>4</sub><sup>−</sup> + 5 H<sub>2</sub>C<sub>2</sub>O<sub>4</sub> + 6 H<sub>3</sub>O<sup>+</sup> → 2 Mn<sup>2+</sup> + 10 CO<sub>2</sub> + 14 H<sub>2</sub>O`,
+        bullets: [
+          `<strong>KMnO<sub>4</sub> comme réactif titrant :</strong> en milieu acide, son action sur H<sub>2</sub>O<sub>2</sub> ou Fe<sup>2+</sup> est rapide et totale ; la persistance de la teinte violette repère l’équivalence sans indicateur.`,
+          `<strong>KMnO<sub>4</sub> en cinétique (avec H<sub>2</sub>C<sub>2</sub>O<sub>4</sub>) :</strong> réaction lente et <strong>autocatalysée par les ions Mn<sup>2+</sup></strong> produits.`,
+          `<strong>Allure graphique :</strong> courbe sigmoïde (en S) avec un point d’inflexion — la vitesse est faible à t = 0, passe par un maximum, puis tend vers zéro.`
+        ],
+        curveNote: `La courbe avec Mn²⁺ produit (autocatalyse) s’oppose à l’allure exponentielle classique : pente d’abord faible, puis maximale au point d’inflexion.`,
+        curveType: `kmno4`
+      }
+    };
+
+    const APP_PROGRESS = {
+      deckIds: FLASHCARDS.map(c => c.id),
+      currentIdx: 0,
+      isFlipped: false,
+      category: `all`,
+      viewMode: `deck`,
+      masteredIds: [],
+      reviewIds: []
+    };
+
+    // =========================================================================
+    // 2. EVOLUTION TABLE INTERACTION
+    // =========================================================================
+    function formatFr(num, decimals) {
+      return Number(num).toFixed(decimals).replace('.', ',');
+    }
+
+    function updateEvolutionTable(val) {
+      const x = parseFloat(val);
+      const valLabel = document.getElementById('val-table-x');
+      const elX = document.getElementById('tbl-x');
+      const elS2 = document.getElementById('tbl-s2o8');
+      const elI = document.getElementById('tbl-i');
+      const elSO4 = document.getElementById('tbl-so4');
+      const elI2 = document.getElementById('tbl-i2');
+
+      if (valLabel) {
+        const tag = Math.abs(x - 2.5) < 0.05 ? ` (t₁/₂)` : Math.abs(x - 5.0) < 0.05 ? ` (état final)` : Math.abs(x) < 0.05 ? ` (état initial)` : ``;
+        valLabel.textContent = `x(t) = ${formatFr(x, 2)} mmol${tag}`;
+      }
+      if (elX) elX.textContent = formatFr(x, 2);
+      if (elS2) elS2.textContent = formatFr(Math.max(0, 5.0 - x), 2);
+      if (elI) elI.textContent = formatFr(Math.max(0, 20.0 - 2 * x), 2);
+      if (elSO4) elSO4.textContent = formatFr(2 * x, 2);
+      if (elI2) elI2.textContent = formatFr(x, 2);
+    }
+
+    // =========================================================================
+    // 3. INTERACTIVE KINETIC CURVE LAB
+    // =========================================================================
+    function computeKineticParams() {
+      // Base: T = 20°C, C1 = 0.10, C2 = 0.40, no catalyst -> xmax = 5.0 mmol, k = 0.050 min^-1
+      // Limiting reactant: V1 = 50 mL, V2 = 50 mL, Vtotal = 100 mL = 0.10 L
+      const n1 = KINETIC_STATE.c1 * 50; // mmol
+      const n2 = KINETIC_STATE.c2 * 50; // mmol
+      const xmax = Math.min(n1, n2 / 2);
+
+      // Rate constant scaling (pedagogical model matching Arrhenius + concentration + catalyst)
+      const tempFactor = Math.pow(2, (KINETIC_STATE.temp - 20) / 20);
+      const c2Factor = KINETIC_STATE.c2 / 0.40;
+      const c1Factor = 0.65 + 0.35 * (KINETIC_STATE.c1 / 0.10);
+      const catFactor = KINETIC_STATE.catalyst ? 2.6 : 1.0;
+
+      const k = 0.050 * tempFactor * Math.pow(c2Factor, 0.7) * c1Factor * catFactor;
+      const tHalf = Math.log(2) / k;
+      return { xmax, k, tHalf, V: 0.10 };
+    }
+
+    function applyKineticPreset(preset) {
+      KINETIC_STATE.activePreset = preset;
+      if (preset === `temoin`) {
+        KINETIC_STATE.temp = 20;
+        KINETIC_STATE.c1 = 0.10;
+        KINETIC_STATE.c2 = 0.40;
+        KINETIC_STATE.catalyst = false;
+      } else if (preset === `temp`) {
+        KINETIC_STATE.temp = 40;
+        KINETIC_STATE.c1 = 0.10;
+        KINETIC_STATE.c2 = 0.40;
+        KINETIC_STATE.catalyst = false;
+      } else if (preset === `cat`) {
+        KINETIC_STATE.temp = 20;
+        KINETIC_STATE.c1 = 0.10;
+        KINETIC_STATE.c2 = 0.40;
+        KINETIC_STATE.catalyst = true;
+      } else if (preset === `exces`) {
+        KINETIC_STATE.temp = 20;
+        KINETIC_STATE.c1 = 0.10;
+        KINETIC_STATE.c2 = 0.80;
+        KINETIC_STATE.catalyst = false;
+      } else if (preset === `limitant`) {
+        KINETIC_STATE.temp = 20;
+        KINETIC_STATE.c1 = 0.15;
+        KINETIC_STATE.c2 = 0.40;
+        KINETIC_STATE.catalyst = false;
+      }
+      syncKineticControlsUI();
+      renderKineticChart();
+    }
+
+    function syncKineticControlsUI() {
+      const sTime = document.getElementById('slider-time');
+      const sTemp = document.getElementById('slider-temp');
+      const sC1 = document.getElementById('slider-c1');
+      const sC2 = document.getElementById('slider-c2');
+      const vTime = document.getElementById('val-time');
+      const vTemp = document.getElementById('val-temp');
+      const vC1 = document.getElementById('val-c1');
+      const vC2 = document.getElementById('val-c2');
+      const catBtn = document.getElementById('tog-catalyst');
+
+      if (sTime) sTime.value = KINETIC_STATE.time;
+      if (sTemp) sTemp.value = KINETIC_STATE.temp;
+      if (sC1) sC1.value = KINETIC_STATE.c1;
+      if (sC2) sC2.value = KINETIC_STATE.c2;
+
+      if (vTime) vTime.textContent = `${formatFr(KINETIC_STATE.time, 1)} min`;
+      if (vTemp) vTemp.textContent = `${KINETIC_STATE.temp} °C`;
+      if (vC1) vC1.textContent = `${formatFr(KINETIC_STATE.c1, 2)} mol·L⁻¹`;
+      if (vC2) vC2.textContent = `${formatFr(KINETIC_STATE.c2, 2)} mol·L⁻¹`;
+
+      if (catBtn) {
+        catBtn.setAttribute('aria-pressed', String(KINETIC_STATE.catalyst));
+        catBtn.textContent = KINETIC_STATE.catalyst ? `Catalyseur : Présent` : `Catalyseur : Absent`;
+      }
+
+      const presetIds = ['temoin', 'temp', 'cat', 'exces', 'limitant'];
+      presetIds.forEach(p => {
+        const b = document.getElementById(`preset-${p}`);
+        if (b) {
+          if (p === KINETIC_STATE.activePreset) b.classList.add('btn-active');
+          else b.classList.remove('btn-active');
+        }
+      });
+    }
+
+    function setKineticTime(val) {
+      KINETIC_STATE.time = parseFloat(val);
+      const vTime = document.getElementById('val-time');
+      if (vTime) vTime.textContent = `${formatFr(KINETIC_STATE.time, 1)} min`;
+      renderKineticChart();
+    }
+
+    function setKineticTemp(val) {
+      KINETIC_STATE.temp = parseInt(val, 10);
+      KINETIC_STATE.activePreset = '';
+      syncKineticControlsUI();
+      renderKineticChart();
+    }
+
+    function setKineticC1(val) {
+      KINETIC_STATE.c1 = parseFloat(val);
+      KINETIC_STATE.activePreset = '';
+      syncKineticControlsUI();
+      renderKineticChart();
+    }
+
+    function setKineticC2(val) {
+      KINETIC_STATE.c2 = parseFloat(val);
+      KINETIC_STATE.activePreset = '';
+      syncKineticControlsUI();
+      renderKineticChart();
+    }
+
+    function toggleCatalyst() {
+      KINETIC_STATE.catalyst = !KINETIC_STATE.catalyst;
+      KINETIC_STATE.activePreset = '';
+      syncKineticControlsUI();
+      renderKineticChart();
+    }
+
+    function toggleChartLayer(layer) {
+      if (layer === 'tangent') KINETIC_STATE.showTangent = !KINETIC_STATE.showTangent;
+      if (layer === 'half') KINETIC_STATE.showHalf = !KINETIC_STATE.showHalf;
+      if (layer === 'secant') KINETIC_STATE.showSecant = !KINETIC_STATE.showSecant;
+      if (layer === 'ref') KINETIC_STATE.showRef = !KINETIC_STATE.showRef;
+
+      const map = {
+        tangent: ['tog-tangent', KINETIC_STATE.showTangent],
+        half: ['tog-half', KINETIC_STATE.showHalf],
+        secant: ['tog-secant', KINETIC_STATE.showSecant],
+        ref: ['tog-ref', KINETIC_STATE.showRef]
+      };
+      Object.keys(map).forEach(key => {
+        const el = document.getElementById(map[key][0]);
+        if (el) el.setAttribute('aria-pressed', String(map[key][1]));
+      });
+      renderKineticChart();
+    }
+
+    function renderKineticChart() {
+      const svg = document.getElementById('kinetic-svg');
+      if (!svg) return;
+
+      const { xmax, k, tHalf, V } = computeKineticParams();
+      const tMaxPlot = 80;
+      const xMaxPlot = 8.0; // allows C1 up to 0.15 -> xmax = 7.5 mmol
+
+      const padL = 54, padR = 26, padT = 24, padB = 42;
+      const W = 640, H = 360;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const mapX = (t) => padL + (t / tMaxPlot) * plotW;
+      const mapY = (x) => padT + plotH - (x / xMaxPlot) * plotH;
+
+      const parts = [];
+
+      // Horizontal gridlines (every 1 mmol) & Y ticks
+      for (let xv = 0; xv <= xMaxPlot; xv += 1) {
+        const y = mapY(xv);
+        if (xv > 0) {
+          parts.push(`<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" class="svg-gridline"/>`);
+        }
+        if (xv % 2 === 0 || xv === 5) {
+          parts.push(`<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" class="svg-axis-text">${xv}</text>`);
+        }
+      }
+
+      // Vertical gridlines (every 10 min) & X ticks
+      for (let tv = 0; tv <= tMaxPlot; tv += 10) {
+        const x = mapX(tv);
+        if (tv > 0) {
+          parts.push(`<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${H - padB}" class="svg-gridline"/>`);
+        }
+        parts.push(`<text x="${x.toFixed(1)}" y="${H - padB + 18}" text-anchor="middle" class="svg-axis-text">${tv}</text>`);
+      }
+
+      // Axes
+      parts.push(`<line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" class="svg-axis"/>`);
+      parts.push(`<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" class="svg-axis"/>`);
+      parts.push(`<text x="${W - padR}" y="${H - 8}" text-anchor="end" class="svg-axis-text">t (min)</text>`);
+      parts.push(`<text x="${padL + 6}" y="${padT + 4}" class="svg-axis-text">x (mmol)</text>`);
+
+      // Asymptote for active xmax
+      const yAsym = mapY(xmax);
+      parts.push(`<line x1="${padL}" y1="${yAsym.toFixed(1)}" x2="${W - padR}" y2="${yAsym.toFixed(1)}" stroke="var(--data-context)" stroke-width="1.2" stroke-dasharray="3 3"/>`);
+      parts.push(`<text x="${W - padR - 4}" y="${(yAsym - 5).toFixed(1)}" text-anchor="end" class="svg-axis-text">x_max = ${formatFr(xmax, 1)} mmol</text>`);
+
+      // Reference curve (temoin: xmax=5.0, k=0.050)
+      if (KINETIC_STATE.showRef) {
+        const refPts = [];
+        for (let t = 0; t <= tMaxPlot; t += 1) {
+          const xv = 5.0 * (1 - Math.exp(-0.050 * t));
+          refPts.push(`${mapX(t).toFixed(1)},${mapY(xv).toFixed(1)}`);
+        }
+        parts.push(`<polyline points="${refPts.join(' ')}" class="svg-curve-ref"/>`);
+        parts.push(`<text x="${mapX(62).toFixed(1)}" y="${(mapY(4.78) + 14).toFixed(1)}" class="svg-axis-text">Témoin (20 °C)</text>`);
+      }
+
+      // Main active curve
+      const mainPts = [];
+      for (let t = 0; t <= tMaxPlot; t += 0.5) {
+        const xv = xmax * (1 - Math.exp(-k * t));
+        mainPts.push(`${mapX(t).toFixed(1)},${mapY(xv).toFixed(1)}`);
+      }
+      parts.push(`<polyline points="${mainPts.join(' ')}" class="svg-curve-main"/>`);
+
+      // Half-reaction guide (t1/2)
+      if (KINETIC_STATE.showHalf && tHalf <= tMaxPlot) {
+        const xHalfVal = xmax / 2;
+        const pxHalf = mapX(tHalf);
+        const pyHalf = mapY(xHalfVal);
+        parts.push(`<polyline points="${padL},${pyHalf.toFixed(1)} ${pxHalf.toFixed(1)},${pyHalf.toFixed(1)} ${pxHalf.toFixed(1)},${H - padB}" class="svg-guide"/>`);
+        parts.push(`<circle cx="${pxHalf.toFixed(1)}" cy="${pyHalf.toFixed(1)}" r="4.5" fill="var(--data-3)"/>`);
+        parts.push(`<text x="${(pxHalf + 6).toFixed(1)}" y="${(H - padB - 8).toFixed(1)}" class="svg-label-pine">t₁/₂ = ${formatFr(tHalf, 1)} min</text>`);
+        parts.push(`<text x="${padL + 6}" y="${(pyHalf - 6).toFixed(1)}" class="svg-label-pine">x_max/2 = ${formatFr(xHalfVal, 2)}</text>`);
+      }
+
+      // Secant line (between t1 = 5 and t2 = 30 min)
+      if (KINETIC_STATE.showSecant) {
+        const t1 = 5, t2 = 30;
+        const x1 = xmax * (1 - Math.exp(-k * t1));
+        const x2 = xmax * (1 - Math.exp(-k * t2));
+        const vmoy = (x2 - x1) / (t2 - t1);
+        parts.push(`<line x1="${mapX(t1).toFixed(1)}" y1="${mapY(x1).toFixed(1)}" x2="${mapX(t2).toFixed(1)}" y2="${mapY(x2).toFixed(1)}" class="svg-secant"/>`);
+        parts.push(`<circle cx="${mapX(t1).toFixed(1)}" cy="${mapY(x1).toFixed(1)}" r="4" fill="var(--data-4)"/>`);
+        parts.push(`<circle cx="${mapX(t2).toFixed(1)}" cy="${mapY(x2).toFixed(1)}" r="4" fill="var(--data-4)"/>`);
+        const midX = mapX((t1 + t2) / 2);
+        const midY = mapY((x1 + x2) / 2) + 16;
+        parts.push(`<text x="${midX.toFixed(1)}" y="${midY.toFixed(1)}" class="svg-label-brick">v_moy(5→30) = ${formatFr(vmoy, 3)} mmol/min</text>`);
+      }
+
+      // Current time t & Tangent line
+      const tCur = KINETIC_STATE.time;
+      const xCur = xmax * (1 - Math.exp(-k * tCur));
+      const vCur = xmax * k * Math.exp(-k * tCur);
+      const vVolCur = vCur / V;
+
+      if (KINETIC_STATE.showTangent) {
+        // Draw tangent line segment clipped cleanly to plot bounds
+        const tA = Math.max(0, tCur - 16);
+        const tB = Math.min(tMaxPlot, tCur + 22);
+        const ptsTan = [];
+        for (let ts = tA; ts <= tB; ts += 0.5) {
+          const xs = xCur + vCur * (ts - tCur);
+          if (xs >= 0 && xs <= xMaxPlot) {
+            ptsTan.push(`${mapX(ts).toFixed(1)},${mapY(xs).toFixed(1)}`);
+          }
+        }
+        if (ptsTan.length >= 2) {
+          parts.push(`<line x1="${ptsTan[0].split(',')[0]}" y1="${ptsTan[0].split(',')[1]}" x2="${ptsTan[ptsTan.length - 1].split(',')[0]}" y2="${ptsTan[ptsTan.length - 1].split(',')[1]}" class="svg-tangent"/>`);
+        }
+        // Highlight current point M(t, x(t))
+        const mx = mapX(tCur);
+        const my = mapY(xCur);
+        parts.push(`<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="5.5" fill="var(--data-2)" stroke="var(--surface-container-low)" stroke-width="2"/>`);
+        const lblX = Math.min(mx + 10, W - padR - 140);
+        const lblY = Math.max(my - 12, padT + 16);
+        parts.push(`<text x="${lblX.toFixed(1)}" y="${lblY.toFixed(1)}" class="svg-label-warm">v(${formatFr(tCur, 1)}) = ${formatFr(vCur, 3)}</text>`);
+      }
+
+      svg.innerHTML = parts.join('');
+
+      // Update readouts
+      const roX = document.getElementById('ro-x');
+      const roV = document.getElementById('ro-v');
+      const roVvol = document.getElementById('ro-vvol');
+      const roThalf = document.getElementById('ro-thalf');
+      const insight = document.getElementById('kinetic-insight');
+
+      if (roX) roX.textContent = `${formatFr(xCur, 2)} mmol`;
+      if (roV) roV.textContent = `${formatFr(vCur, 3)} mmol/min`;
+      if (roVvol) roVvol.textContent = `${formatFr(vVolCur, 2)} mmol/(L·min)`;
+      if (roThalf) roThalf.textContent = `${formatFr(tHalf, 1)} min`;
+
+      if (insight) {
+        if (Math.abs(xmax - 5.0) > 0.05) {
+          insight.textContent = `Le réactif limitant a été modifié : l’avancement maximal vaut désormais ${formatFr(xmax, 2)} mmol et la vitesse initiale change également.`;
+        } else if (KINETIC_STATE.catalyst || KINETIC_STATE.temp > 20 || KINETIC_STATE.c2 > 0.40) {
+          insight.textContent = `x_max reste égal à 5,00 mmol, mais t₁/₂ chute à ${formatFr(tHalf, 1)} min (contre 13,9 min pour le témoin) : la réaction est accélérée.`;
+        } else if (tCur === 0) {
+          insight.textContent = `À t = 0, la pente de la tangente est maximale : v(0) = ${formatFr(vCur, 3)} mmol/min.`;
+        } else {
+          insight.textContent = `À t = ${formatFr(tCur, 1)} min, la pente de la tangente diminue (${formatFr(vCur, 3)} mmol/min) car les réactifs se consomment.`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 4. CLASSIC TUNISIAN BAC REACTIONS
+    // =========================================================================
+    function renderClassicSVG(type) {
+      const W = 400, H = 250, padL = 44, padR = 16, padT = 18, padB = 34;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const mapX = (u) => padL + u * plotW;
+      const mapY = (v) => padT + plotH - v * plotH;
+
+      const parts = [];
+      // Grid
+      for (let i = 1; i <= 4; i++) {
+        const y = mapY(i * 0.25);
+        parts.push(`<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" class="svg-gridline"/>`);
+      }
+      parts.push(`<line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" class="svg-axis"/>`);
+      parts.push(`<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" class="svg-axis"/>`);
+      parts.push(`<text x="${W - padR}" y="${H - 10}" text-anchor="end" class="svg-axis-text">t</text>`);
+      parts.push(`<text x="${padL + 6}" y="${padT + 4}" class="svg-axis-text">x</text>`);
+
+      if (type === `h2o2`) {
+        const yMax = mapY(0.86);
+        parts.push(`<line x1="${padL}" y1="${yMax.toFixed(1)}" x2="${W - padR}" y2="${yMax.toFixed(1)}" class="svg-gridline"/>`);
+        parts.push(`<text x="${padL - 6}" y="${(yMax + 4).toFixed(1)}" text-anchor="end" class="svg-axis-text">x_max</text>`);
+        const c1 = [], c2 = [], c3 = [];
+        for (let i = 0; i <= 60; i++) {
+          const u = i / 60;
+          c1.push(`${mapX(u).toFixed(1)},${mapY(0.86 * (1 - Math.exp(-0.9 * u))).toFixed(1)}`);
+          c2.push(`${mapX(u).toFixed(1)},${mapY(0.86 * (1 - Math.exp(-4.5 * u))).toFixed(1)}`);
+          c3.push(`${mapX(u).toFixed(1)},${mapY(0.86 * (1 - Math.exp(-12 * u))).toFixed(1)}`);
+        }
+        parts.push(`<polyline points="${c1.join(' ')}" class="svg-curve-ref"/>`);
+        parts.push(`<polyline points="${c2.join(' ')}" class="svg-curve-alt"/>`);
+        parts.push(`<polyline points="${c3.join(' ')}" class="svg-curve-main"/>`);
+        parts.push(`<text x="${mapX(0.18).toFixed(1)}" y="${mapY(0.80).toFixed(1)}" class="svg-label">Catalase (enzyme)</text>`);
+        parts.push(`<text x="${mapX(0.42).toFixed(1)}" y="${mapY(0.64).toFixed(1)}" class="svg-label-warm">Fe³⁺ (homogène)</text>`);
+        parts.push(`<text x="${mapX(0.60).toFixed(1)}" y="${mapY(0.32).toFixed(1)}" class="svg-axis-text">Sans catalyseur</text>`);
+      } else if (type === `ester`) {
+        const yMax = mapY(0.90);
+        const yF = mapY(0.60); // 67% limit
+        parts.push(`<line x1="${padL}" y1="${yMax.toFixed(1)}" x2="${W - padR}" y2="${yMax.toFixed(1)}" class="svg-gridline"/>`);
+        parts.push(`<line x1="${padL}" y1="${yF.toFixed(1)}" x2="${W - padR}" y2="${yF.toFixed(1)}" class="svg-guide"/>`);
+        parts.push(`<text x="${padL - 6}" y="${(yMax + 4).toFixed(1)}" text-anchor="end" class="svg-axis-text">x_max</text>`);
+        parts.push(`<text x="${padL - 6}" y="${(yF + 4).toFixed(1)}" text-anchor="end" class="svg-label-pine">x_f</text>`);
+        const c1 = [], c2 = [];
+        for (let i = 0; i <= 60; i++) {
+          const u = i / 60;
+          c1.push(`${mapX(u).toFixed(1)},${mapY(0.60 * (1 - Math.exp(-2.2 * u))).toFixed(1)}`);
+          c2.push(`${mapX(u).toFixed(1)},${mapY(0.60 * (1 - Math.exp(-9.0 * u))).toFixed(1)}`);
+        }
+        parts.push(`<polyline points="${c1.join(' ')}" class="svg-curve-alt"/>`);
+        parts.push(`<polyline points="${c2.join(' ')}" class="svg-curve-main"/>`);
+        parts.push(`<text x="${mapX(0.24).toFixed(1)}" y="${mapY(0.67).toFixed(1)}" class="svg-label">Chauffage + H₃O⁺</text>`);
+        parts.push(`<text x="${mapX(0.45).toFixed(1)}" y="${mapY(0.34).toFixed(1)}" class="svg-label-warm">À froid sans catalyseur</text>`);
+      } else {
+        // Sigmoid autocatalysis curve vs standard
+        const yMax = mapY(0.86);
+        parts.push(`<line x1="${padL}" y1="${yMax.toFixed(1)}" x2="${W - padR}" y2="${yMax.toFixed(1)}" class="svg-gridline"/>`);
+        parts.push(`<text x="${padL - 6}" y="${(yMax + 4).toFixed(1)}" text-anchor="end" class="svg-axis-text">x_max</text>`);
+        const sig = [], catInit = [];
+        for (let i = 0; i <= 60; i++) {
+          const u = i / 60;
+          // Logistic sigmoid starting from 0
+          const rawS = 1 / (1 + Math.exp(-10 * (u - 0.42)));
+          const s0 = 1 / (1 + Math.exp(4.2));
+          const valS = 0.86 * (rawS - s0) / (1 - s0);
+          sig.push(`${mapX(u).toFixed(1)},${mapY(valS).toFixed(1)}`);
+          catInit.push(`${mapX(u).toFixed(1)},${mapY(0.86 * (1 - Math.exp(-7 * u))).toFixed(1)}`);
+        }
+        parts.push(`<polyline points="${catInit.join(' ')}" class="svg-curve-ref"/>`);
+        parts.push(`<polyline points="${sig.join(' ')}" class="svg-curve-main"/>`);
+        parts.push(`<circle cx="${mapX(0.42).toFixed(1)}" cy="${mapY(0.43).toFixed(1)}" r="4.5" fill="var(--data-2)"/>`);
+        parts.push(`<text x="${mapX(0.45).toFixed(1)}" y="${mapY(0.38).toFixed(1)}" class="svg-label-warm">v max (autocatalyse Mn²⁺)</text>`);
+        parts.push(`<text x="${mapX(0.14).toFixed(1)}" y="${mapY(0.76).toFixed(1)}" class="svg-axis-text">Avec Mn²⁺ ajouté à t=0</text>`);
+      }
+
+      return `<svg viewBox="0 0 ${W} ${H}" class="chart-svg" role="img" aria-label="Allure cinétique de la réaction sélectionnée">${parts.join('')}</svg>`;
+    }
+
+    function selectClassic(key) {
+      const data = CLASSICS_DATA[key];
+      const stage = document.getElementById('classic-stage');
+      if (!data || !stage) return;
+
+      ['h2o2', 'ester', 'kmno4'].forEach(k => {
+        const tab = document.getElementById(`tab-${k}`);
+        if (tab) {
+          tab.setAttribute('aria-selected', String(k === key));
+          if (k === key) tab.classList.add('btn-active');
+          else tab.classList.remove('btn-active');
+        }
+      });
+
+      stage.innerHTML = `
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div>
+            <span class="tag-warm">${data.badge}</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm); margin-bottom: var(--space-xs);">${data.title}</h3>
+          </div>
+          <div class="eq-box">
+            <span class="eq-formula">${data.equation}</span>
+          </div>
+          <ul style="margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: var(--space-sm);">
+            ${data.bullets.map(b => `<li class="prose" style="font-size: 0.96rem;">${b}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="aside-box" style="margin-top: 0;">
+          <div class="aside-title">Allure graphique x = f(t)</div>
+          ${renderClassicSVG(data.curveType)}
+          <p class="prose" style="font-size: 0.88rem; color: var(--on-surface-variant); margin-top: var(--space-sm);">${data.curveNote}</p>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. INTERACTIVE FLASHCARDS (DECK + GRID + PERSISTENCE)
+    // =========================================================================
+    function getFilteredCards() {
+      const cat = APP_PROGRESS.category;
+      const base = cat === 'all' ? FLASHCARDS : FLASHCARDS.filter(c => c.cat === cat);
+      // Maintain custom deck order from APP_PROGRESS.deckIds
+      const ordered = [];
+      APP_PROGRESS.deckIds.forEach(id => {
+        const found = base.find(c => c.id === id);
+        if (found) ordered.push(found);
+      });
+      return ordered.length ? ordered : base;
+    }
+
+    function getCardStatus(id) {
+      if (APP_PROGRESS.masteredIds.includes(id)) return 'mastered';
+      if (APP_PROGRESS.reviewIds.includes(id)) return 'review';
+      return 'unseen';
+    }
+
+    function updateProgressBar() {
+      const total = FLASHCARDS.length;
+      const mastered = APP_PROGRESS.masteredIds.length;
+      const pct = Math.round((mastered / total) * 100);
+      const txt = document.getElementById('fc-progress-text');
+      const fill = document.getElementById('fc-progress-fill');
+      if (txt) txt.textContent = `${mastered} / ${total} maîtrisées`;
+      if (fill) fill.style.width = `${pct}%`;
+    }
+
+    function renderFlashcards() {
+      const cards = getFilteredCards();
+      if (APP_PROGRESS.currentIdx >= cards.length) APP_PROGRESS.currentIdx = 0;
+      const current = cards[APP_PROGRESS.currentIdx];
+
+      const cardEl = document.getElementById('active-flashcard');
+      const fCat = document.getElementById('fc-front-cat');
+      const bCat = document.getElementById('fc-back-cat');
+      const fStatus = document.getElementById('fc-front-status');
+      const fQ = document.getElementById('fc-front-q');
+      const bA = document.getElementById('fc-back-a');
+      const counter = document.getElementById('fc-counter');
+
+      if (current && cardEl) {
+        if (APP_PROGRESS.isFlipped) cardEl.classList.add('is-flipped');
+        else cardEl.classList.remove('is-flipped');
+
+        if (fCat) fCat.textContent = current.catLabel;
+        if (bCat) bCat.textContent = current.catLabel;
+        if (fQ) fQ.innerHTML = current.q;
+        if (bA) bA.innerHTML = current.a;
+        if (counter) counter.textContent = `Carte ${APP_PROGRESS.currentIdx + 1} / ${cards.length}`;
+
+        if (fStatus) {
+          const st = getCardStatus(current.id);
+          fStatus.className = 'status-badge';
+          if (st === 'mastered') {
+            fStatus.classList.add('status-mastered');
+            fStatus.textContent = `Maîtrisée`;
+          } else if (st === 'review') {
+            fStatus.classList.add('status-review');
+            fStatus.textContent = `À revoir`;
+          } else {
+            fStatus.classList.add('status-unseen');
+            fStatus.textContent = `Non évaluée`;
+          }
+        }
+      }
+
+      // Render Grid Mode
+      const gridEl = document.getElementById('flash-grid-container');
+      if (gridEl) {
+        gridEl.innerHTML = cards.map((c, idx) => {
+          const st = getCardStatus(c.id);
+          const stLabel = st === 'mastered' ? 'Maîtrisée' : st === 'review' ? 'À revoir' : 'Recto';
+          const stClass = st === 'mastered' ? 'status-mastered' : st === 'review' ? 'status-review' : 'status-unseen';
+          return `
+            <div class="mini-flash-scene">
+              <div class="mini-flash" tabindex="0" role="button" aria-label="Retourner la carte ${idx + 1}" onclick="this.classList.toggle('is-flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('is-flipped');}">
+                <div class="mini-face front">
+                  <div class="flash-meta-row">
+                    <span class="tag-warm">${c.catLabel}</span>
+                    <span class="status-badge ${stClass}">${stLabel}</span>
+                  </div>
+                  <div class="mini-q">${c.q}</div>
+                  <div class="flash-hint">Cliquer pour retourner</div>
+                </div>
+                <div class="mini-face back">
+                  <div class="flash-meta-row">
+                    <span class="dossier-pill">Réponse</span>
+                    <span class="dossier-meta">#${idx + 1}</span>
+                  </div>
+                  <div class="mini-a">${c.a}</div>
+                  <div class="flash-hint">Cliquer pour revenir</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      updateProgressBar();
+    }
+
+    function flipActiveCard() {
+      APP_PROGRESS.isFlipped = !APP_PROGRESS.isFlipped;
+      const cardEl = document.getElementById('active-flashcard');
+      if (cardEl) cardEl.classList.toggle('is-flipped', APP_PROGRESS.isFlipped);
+    }
+
+    function handleCardKey(event) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        flipActiveCard();
+      }
+    }
+
+    function nextFlashCard() {
+      const cards = getFilteredCards();
+      if (!cards.length) return;
+      APP_PROGRESS.currentIdx = (APP_PROGRESS.currentIdx + 1) % cards.length;
+      APP_PROGRESS.isFlipped = false;
+      renderFlashcards();
+      persistProgress();
+    }
+
+    function prevFlashCard() {
+      const cards = getFilteredCards();
+      if (!cards.length) return;
+      APP_PROGRESS.currentIdx = (APP_PROGRESS.currentIdx - 1 + cards.length) % cards.length;
+      APP_PROGRESS.isFlipped = false;
+      renderFlashcards();
+      persistProgress();
+    }
+
+    function shuffleFlashDeck() {
+      const arr = [...APP_PROGRESS.deckIds];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+      APP_PROGRESS.deckIds = arr;
+      APP_PROGRESS.currentIdx = 0;
+      APP_PROGRESS.isFlipped = false;
+      renderFlashcards();
+      persistProgress();
+    }
+
+    function setFlashCategory(cat) {
+      APP_PROGRESS.category = cat;
+      APP_PROGRESS.currentIdx = 0;
+      APP_PROGRESS.isFlipped = false;
+      ['all', 'grandeurs', 'suivi', 'bac'].forEach(k => {
+        const b = document.getElementById(`fc-cat-${k}`);
+        if (b) {
+          if (k === cat) b.classList.add('btn-active');
+          else b.classList.remove('btn-active');
+        }
+      });
+      renderFlashcards();
+      persistProgress();
+    }
+
+    function setFlashView(mode) {
+      APP_PROGRESS.viewMode = mode;
+      const deckEl = document.getElementById('flash-deck-container');
+      const gridEl = document.getElementById('flash-grid-container');
+      const bDeck = document.getElementById('fc-view-deck');
+      const bGrid = document.getElementById('fc-view-grid');
+
+      if (mode === 'deck') {
+        if (deckEl) deckEl.classList.remove('hidden');
+        if (gridEl) gridEl.classList.add('hidden');
+        if (bDeck) bDeck.classList.add('btn-active');
+        if (bGrid) bGrid.classList.remove('btn-active');
+      } else {
+        if (deckEl) deckEl.classList.add('hidden');
+        if (gridEl) gridEl.classList.remove('hidden');
+        if (bGrid) bGrid.classList.add('btn-active');
+        if (bDeck) bDeck.classList.remove('btn-active');
+      }
+    }
+
+    function markFlashCard(status) {
+      const cards = getFilteredCards();
+      const current = cards[APP_PROGRESS.currentIdx];
+      if (!current) return;
+
+      APP_PROGRESS.masteredIds = APP_PROGRESS.masteredIds.filter(id => id !== current.id);
+      APP_PROGRESS.reviewIds = APP_PROGRESS.reviewIds.filter(id => id !== current.id);
+
+      if (status === 'mastered') APP_PROGRESS.masteredIds.push(current.id);
+      else if (status === 'review') APP_PROGRESS.reviewIds.push(current.id);
+
+      if (cards.length > 1) {
+        APP_PROGRESS.currentIdx = (APP_PROGRESS.currentIdx + 1) % cards.length;
+        APP_PROGRESS.isFlipped = false;
+      }
+      renderFlashcards();
+      persistProgress();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Confirmer la réinitialisation`;
+        btn.classList.add('btn-warning');
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Réinitialiser`;
+      btn.classList.remove('btn-warning');
+      APP_PROGRESS.masteredIds = [];
+      APP_PROGRESS.reviewIds = [];
+      APP_PROGRESS.currentIdx = 0;
+      APP_PROGRESS.isFlipped = false;
+      renderFlashcards();
+      persistProgress();
+    }
+
+    // =========================================================================
+    // 6. APPLICATION STEPS REVEAL
+    // =========================================================================
+    function toggleStep(num, btn) {
+      const ans = document.getElementById(`step-ans-${num}`);
+      if (!ans) return;
+      const willShow = ans.classList.contains('hidden');
+      ans.classList.toggle('hidden', !willShow);
+      if (btn) btn.textContent = willShow ? `Masquer la réponse` : `Voir la réponse`;
+    }
+
+    function toggleAllSteps() {
+      const anyHidden = [1, 2, 3].some(n => {
+        const el = document.getElementById(`step-ans-${n}`);
+        return el && el.classList.contains('hidden');
+      });
+      [1, 2, 3].forEach(n => {
+        const el = document.getElementById(`step-ans-${n}`);
+        if (el) el.classList.toggle('hidden', !anyHidden);
+      });
+      const masterBtn = document.getElementById('btn-toggle-all-steps');
+      if (masterBtn) masterBtn.textContent = anyHidden ? `Masquer toute la solution` : `Afficher toute la solution`;
+    }
+
+    // =========================================================================
+    // 7. PERSISTENCE & INITIALIZATION
+    // =========================================================================
+    async function persistProgress() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            masteredIds: APP_PROGRESS.masteredIds,
+            reviewIds: APP_PROGRESS.reviewIds,
+            currentIdx: APP_PROGRESS.currentIdx,
+            category: APP_PROGRESS.category
+          });
+        } catch (e) {
+          // Ignore persistence errors silently in offline preview
+        }
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            if (Array.isArray(saved.masteredIds)) APP_PROGRESS.masteredIds = saved.masteredIds;
+            if (Array.isArray(saved.reviewIds)) APP_PROGRESS.reviewIds = saved.reviewIds;
+            if (typeof saved.currentIdx === 'number') APP_PROGRESS.currentIdx = saved.currentIdx;
+            if (typeof saved.category === 'string') setFlashCategory(saved.category);
+          }
+        } catch (e) {
+          // Proceed with defaults
+        }
+      }
+
+      updateEvolutionTable(2.5);
+      syncKineticControlsUI();
+      renderKineticChart();
+      selectClassic('h2o2');
+      renderFlashcards();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+
+<!-- NAV-FLOTTANTE:début -->
+<style>
+  .nvf-btn{position:fixed;z-index:2147483000;display:inline-flex;align-items:center;justify-content:center;
+    border:0;cursor:pointer;text-decoration:none;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:#1e293b;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.28);
+    transition:transform .2s ease,opacity .25s ease,background-color .2s ease,visibility .25s}
+  .nvf-btn:hover{background:#0f172a;transform:translateY(-2px)}
+  .nvf-btn:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+  .nvf-btn svg{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .nvf-home{left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));
+    gap:8px;height:46px;padding:0 18px 0 14px;border-radius:999px;font-size:14px;font-weight:600;line-height:1}
+  .nvf-top{right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));
+    width:48px;height:48px;border-radius:50%;opacity:0;visibility:hidden;transform:translateY(12px)}
+  .nvf-top.nvf-show{opacity:1;visibility:visible;transform:translateY(0)}
+  .nvf-top.nvf-show:hover{transform:translateY(-2px)}
+  @media (max-width:480px){.nvf-home span{display:none}.nvf-home{width:46px;padding:0}}
+  @media print{.nvf-btn{display:none!important}}
+  @media (prefers-reduced-motion:reduce){.nvf-btn{transition:none}}
+</style>
+<a class="nvf-btn nvf-home" href="page_cours.html" aria-label="Retour à l’accueil" title="Retour à l’accueil">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
+  <span>Les cours</span>
+</a>
+<button type="button" class="nvf-btn nvf-top" id="nvfTop" aria-label="Remonter en haut de la page" title="Haut de page">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+<script>
+(function(){
+  var b=document.getElementById('nvfTop');if(!b)return;
+  var seuil=300,tick=false;
+  function maj(){
+    var y=window.pageYOffset||document.documentElement.scrollTop||0;
+    b.classList.toggle('nvf-show',y>seuil);tick=false;
+  }
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(maj);}},{passive:true});
+  b.addEventListener('click',function(){
+    var reduit=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:0,behavior:reduit?'auto':'smooth'});
+  });
+  maj();
+})();
+</script>
+<!-- NAV-FLOTTANTE:fin -->
+</body>
+</html>

@@ -1,0 +1,4344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="paper">
+  <title>Induction électromagnétique, loi de Lenz et dipôle RL — Terminale</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script defer src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: Prussian midnight steps */
+      --background: #f7f3ea;
+      --surface-container-low: #f0eadc;
+      --surface-container: #fcfaf4;
+      --surface-container-high: #e9e1cf;
+
+      /* Text */
+      --on-surface: #1b2333;
+      --on-surface-variant: #4d5a72;
+
+      /* Borders */
+      --outline: #a3aec2;
+      --outline-variant: #d8d0bd;
+
+      /* Accents */
+      --primary: #96630f;
+      --on-primary: #fffaf0;
+      --primary-container: #f3e3c0;
+      --on-primary-container: #4a3207;
+      --secondary: #5b6b88;
+      --tertiary: #1f6f94;
+      --error: #b3392f;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #9a6812;
+      --data-2: #1f7aa6;
+      --data-3: #17784f;
+      --data-4: #c4502f;
+      --data-context: #8b97ad;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(150, 99, 15, 0.09), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --mint-tint: color-mix(in srgb, var(--data-3) 12%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --brass-area: color-mix(in srgb, var(--data-1) 12%, transparent);
+
+      /* Shared semantic tokens */
+      --positive: #17784f;
+      --warning: #9a6812;
+      --focus: #96630f;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.5rem, 1.4rem + 4vw, 4.4rem);
+      --headline-size: clamp(1.85rem, 1.25rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.03rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+      max-width: 18ch;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    .hero-lede {
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: 0 0 var(--space-lg);
+    }
+
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .toc-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .toc-link:hover {
+      color: var(--on-surface);
+      border-color: var(--outline);
+      background: var(--surface-container);
+    }
+
+    .toc-num {
+      color: var(--primary);
+    }
+
+    /* Editorial sections */
+    .chapter {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--hairline);
+    }
+
+    .chapter:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .chapter-head {
+      max-width: 68ch;
+    }
+
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs);
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    h2.section-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    h3.sub-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+
+    .prose p {
+      margin: 0 0 var(--space-md);
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .term-brass {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .term-sky {
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    .term-mint {
+      color: var(--data-3);
+      font-weight: 600;
+    }
+
+    /* Midnight panel & observation well */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      color: var(--on-surface);
+    }
+
+    /* Asymmetric split layout for text + schematic */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .split-grid-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Callout / Law quote */
+    .lenz-law {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+      max-width: 65ch;
+    }
+
+    .lenz-law .coord-label {
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .lenz-law blockquote {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.25rem, 1.1rem + 0.4vw, 1.45rem);
+      line-height: 1.4;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Formula block */
+    .formula-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-sm) 0;
+      overflow-x: auto;
+    }
+
+    .formula-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Buttons & Interactive Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--tertiary);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+
+    .btn.is-active {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .badge {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+
+    .badge-coral {
+      background: var(--coral-tint);
+      color: var(--data-4);
+      border-color: color-mix(in srgb, var(--data-4) 35%, transparent);
+    }
+
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--data-3);
+      border-color: color-mix(in srgb, var(--data-3) 35%, transparent);
+    }
+
+    /* Controls grid with always-visible labels above inputs */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .control-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+
+    .control-value {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 44px;
+      background: transparent;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 4px;
+      background: var(--outline-variant);
+      border-radius: var(--rounded-full);
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      margin-top: -7px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      border: 2px solid var(--background);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    input[type="range"]::-moz-range-track {
+      height: 4px;
+      background: var(--outline-variant);
+      border-radius: var(--rounded-full);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      border: 2px solid var(--background);
+    }
+
+    /* Checkboxes */
+    .check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+
+    .check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Metric strip */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .metric-tile {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      box-shadow: var(--panel-highlight);
+    }
+
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .metric-value {
+      font-family: var(--font-label);
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+
+    .metric-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      margin-top: var(--space-xs);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      padding: var(--space-md);
+      border-bottom: var(--hairline-strong);
+      font-weight: 500;
+    }
+
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .td-mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* SVG Lab containers */
+    .svg-stage {
+      width: 100%;
+      display: block;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .chart-stage {
+      width: 100%;
+      min-height: 280px;
+      display: block;
+    }
+
+    .chart-stage-sub {
+      width: 100%;
+      min-height: 220px;
+      display: block;
+    }
+
+    .magnet-interactive {
+      cursor: grab;
+    }
+
+    .magnet-interactive:active {
+      cursor: grabbing;
+    }
+
+    /* Readout strip inside observation wells */
+    .telemetry-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-sm);
+      border-top: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+
+
+
+
+
+
+
+
+
+    /* Footer */
+    .doc-footer {
+      border-top: var(--hairline);
+      padding: var(--space-xl) var(--space-lg);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    .doc-footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .split-grid,
+      .split-grid-equal {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .hero-header {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* ===== FLASHCARDS RECTO/VERSO ===== */
+    #fc-app {
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --mint-tint: color-mix(in srgb, var(--data-3) 13%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 13%, transparent);
+      --dur-medium: 360ms;
+      --dur-long: 520ms;
+      display: grid; gap: var(--space-lg);
+      font-size: var(--body-size); outline: none;
+    }
+    #fc-app * { min-width: 0; }
+    #fc-app .fc-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md); }
+    #fc-app .fc-topbar p { margin: 0; color: var(--on-surface-variant); max-width: 65ch; }
+#fc-app .mode-switch {
+      display: inline-flex;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs);
+      gap: var(--space-xs);
+      flex-shrink: 0;
+    }
+#fc-app .mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: transparent;
+      border: none;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+#fc-app .mode-btn:hover {
+      color: var(--on-surface);
+      background: var(--surface-container-high);
+    }
+#fc-app .mode-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+#fc-app .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+#fc-app .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+#fc-app .stat-tile {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+#fc-app .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+#fc-app .stat-value {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: clamp(1.5rem, 1.3rem + 0.6vw, 1.85rem);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+#fc-app .stat-value.accent-mint { color: var(--data-3); }
+#fc-app .stat-value.accent-brass { color: var(--data-1); }
+#fc-app .stat-value.accent-coral { color: var(--data-4); }
+#fc-app .stat-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+#fc-app .progress-track {
+      height: 6px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      display: flex;
+      margin-top: var(--space-xs);
+    }
+#fc-app .progress-seg-mastered {
+      background: var(--data-3);
+      transition: width var(--dur-medium) var(--ease-out);
+    }
+#fc-app .progress-seg-partial {
+      background: var(--data-1);
+      transition: width var(--dur-medium) var(--ease-out);
+    }
+#fc-app .progress-seg-review {
+      background: var(--data-4);
+      transition: width var(--dur-medium) var(--ease-out);
+    }
+#fc-app .controls-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+    }
+#fc-app .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+#fc-app .chip-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+#fc-app .chip-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+#fc-app .chip-btn[aria-pressed="true"] {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+#fc-app .deck-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+#fc-app .btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+#fc-app .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+#fc-app .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+#fc-app .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+#fc-app .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+#fc-app .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+#fc-app .btn-danger-armed {
+      background: var(--coral-tint);
+      border-color: var(--data-4);
+      color: var(--data-4);
+    }
+#fc-app .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+#fc-app .eval-banner {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+#fc-app .eval-banner[hidden] {
+      display: none;
+    }
+#fc-app .eval-banner-text {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+#fc-app .eval-banner-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      margin: 0;
+      color: var(--on-surface);
+    }
+#fc-app .eval-banner-sub {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+#fc-app .stage-container {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+#fc-app .flashcard-scene {
+      perspective: 1400px;
+      width: 100%;
+    }
+#fc-app .flashcard-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      transform-style: preserve-3d;
+      transition: transform var(--dur-long) var(--ease-out);
+      position: relative;
+    }
+#fc-app .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+#fc-app .flashcard-face {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      min-height: 410px;
+    }
+#fc-app .flashcard-front {
+      background-image: var(--brass-glow);
+    }
+#fc-app .flashcard-back {
+      transform: rotateY(180deg);
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+#fc-app .flashcard-inner.is-flipped .flashcard-front {
+      pointer-events: none;
+    }
+#fc-app .flashcard-inner:not(.is-flipped) .flashcard-back {
+      pointer-events: none;
+    }
+#fc-app .card-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+#fc-app .card-meta-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+#fc-app .badge {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+#fc-app .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+#fc-app .status-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: var(--hairline);
+      color: var(--on-surface-variant);
+      background: var(--background);
+    }
+#fc-app .status-pill.is-mastered {
+      background: var(--mint-tint);
+      border-color: color-mix(in srgb, var(--data-3) 45%, transparent);
+      color: var(--data-3);
+    }
+#fc-app .status-pill.is-partial {
+      background: var(--brass-tint);
+      border-color: color-mix(in srgb, var(--data-1) 45%, transparent);
+      color: var(--data-1);
+    }
+#fc-app .status-pill.is-review {
+      background: var(--coral-tint);
+      border-color: color-mix(in srgb, var(--data-4) 45%, transparent);
+      color: var(--data-4);
+    }
+#fc-app .card-front-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin: auto 0;
+    }
+#fc-app .question-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+#fc-app .card-question {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.22;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+#fc-app .card-subprompt {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 60ch;
+    }
+#fc-app .hint-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 2px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+#fc-app .hint-box[hidden] {
+      display: none;
+    }
+#fc-app .card-footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+    }
+#fc-app .flip-cue {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+#fc-app .card-back-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+#fc-app .answer-lead {
+      font-size: 1.03rem;
+      line-height: 1.62;
+      color: var(--on-surface);
+    }
+#fc-app .answer-lead p {
+      margin: 0 0 var(--space-sm) 0;
+    }
+#fc-app .answer-lead p:last-child {
+      margin-bottom: 0;
+    }
+#fc-app .answer-lead ul {
+      margin: var(--space-xs) 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+#fc-app .formula-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      overflow-x: auto;
+      color: var(--on-surface);
+    }
+#fc-app .formula-well-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+#fc-app .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+#fc-app .observation-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      margin-top: var(--space-sm);
+      text-align: center;
+    }
+#fc-app .exam-tip {
+      background: var(--brass-tint);
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.92rem;
+      color: var(--on-primary-container);
+      display: flex;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+#fc-app .exam-tip strong {
+      color: var(--primary);
+    }
+#fc-app .stage-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+#fc-app .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+#fc-app .eval-bar {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+#fc-app .eval-prompt {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+#fc-app .eval-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+#fc-app .btn-eval-review {
+      border-color: color-mix(in srgb, var(--data-4) 55%, transparent);
+      color: var(--data-4);
+    }
+#fc-app .btn-eval-review:hover:not(:disabled), #fc-app .btn-eval-review[aria-pressed="true"] {
+      background: var(--coral-tint);
+      border-color: var(--data-4);
+      color: var(--on-surface);
+    }
+#fc-app .btn-eval-partial {
+      border-color: color-mix(in srgb, var(--data-1) 55%, transparent);
+      color: var(--data-1);
+    }
+#fc-app .btn-eval-partial:hover:not(:disabled), #fc-app .btn-eval-partial[aria-pressed="true"] {
+      background: var(--brass-tint);
+      border-color: var(--data-1);
+      color: var(--on-surface);
+    }
+#fc-app .btn-eval-mastered {
+      border-color: color-mix(in srgb, var(--data-3) 55%, transparent);
+      color: var(--data-3);
+    }
+#fc-app .btn-eval-mastered:hover:not(:disabled), #fc-app .btn-eval-mastered[aria-pressed="true"] {
+      background: var(--mint-tint);
+      border-color: var(--data-3);
+      color: var(--on-surface);
+    }
+#fc-app .rail-panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+#fc-app .rail-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+#fc-app .rail-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0;
+    }
+#fc-app .deck-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-height: 520px;
+      overflow-y: auto;
+    }
+#fc-app .deck-item-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+#fc-app .deck-item-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+#fc-app .deck-item-btn[aria-current="true"] {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+#fc-app .deck-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      color: var(--tertiary);
+      flex-shrink: 0;
+    }
+#fc-app .deck-item-title {
+      font-size: 0.86rem;
+      line-height: 1.3;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+#fc-app .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background: var(--outline);
+      flex-shrink: 0;
+    }
+#fc-app .status-dot.is-mastered { background: var(--data-3); }
+#fc-app .status-dot.is-partial { background: var(--data-1); }
+#fc-app .status-dot.is-review { background: var(--data-4); }
+#fc-app .empty-state {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-2xl) var(--space-lg);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+#fc-app .empty-state[hidden] {
+      display: none;
+    }
+#fc-app .empty-state h3 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      margin: 0;
+      color: var(--on-surface);
+    }
+#fc-app .empty-state p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 48ch;
+    }
+#fc-app .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+#fc-app .theme-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+#fc-app .theme-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+#fc-app .theme-card-name {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+    }
+#fc-app .theme-card-ratio {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      color: var(--tertiary);
+    }
+#fc-app .footer-meta {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+    }
+#fc-app .shortcuts-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+#fc-app .kbd {
+      display: inline-block;
+      padding: 0.1rem 0.4rem;
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      margin-right: var(--space-xs);
+    }
+#fc-app .katex {
+      font-size: 1.04em;
+      color: var(--on-surface);
+    }
+#fc-app .katex-display {
+      margin: var(--space-sm) 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+#fc-app .physics-svg {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+@media (max-width: 920px) {
+#fc-app .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+#fc-app .deck-list {
+        max-height: 240px;
+      }
+}
+@media (max-width: 640px) {
+#fc-app .flashcard-face {
+        padding: var(--space-md);
+        min-height: 360px;
+      }
+#fc-app .controls-toolbar {
+        padding: var(--space-sm) var(--space-md);
+      }
+#fc-app .nav-bar {
+        justify-content: stretch;
+      }
+#fc-app .nav-bar .btn {
+        flex: 1;
+      }
+}
+@media (prefers-reduced-motion: reduce) {
+#fc-app .flashcard-inner {
+        transform: none !important;
+      }
+#fc-app .flashcard-inner:not(.is-flipped) .flashcard-back {
+        display: none;
+      }
+#fc-app .flashcard-inner.is-flipped .flashcard-front {
+        display: none;
+      }
+#fc-app .flashcard-back {
+        transform: none !important;
+      }
+}
+  </style>
+</head>
+<body>
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <p class="deck-brass">Physique · 4ème année secondaire (Tunisie) · Dipôle RL &amp; Auto-induction</p>
+      <h1 class="hero-title"><em>L’inertie magnétique</em> d’une bobine</h1>
+      <p class="hero-lede">
+        Lorsqu’un aimant s’approche d’une bobine ou que l’intensité d’un courant varie, un même principe de modération gouverne le circuit : la bobine s’oppose toujours à la variation qui lui donne naissance. Exploration interactive du phénomène, de la loi de Lenz jusqu’aux régimes transitoires du dipôle RL.
+      </p>
+      <nav class="toc-strip" aria-label="Plan du chapitre">
+        <a class="toc-link" href="#sec-induction"><span class="toc-num">01</span> Induction &amp; Loi de Lenz</a>
+        <a class="toc-link" href="#sec-autoinduction"><span class="toc-num">02</span> Auto-induction &amp; f.é.m.</a>
+        <a class="toc-link" href="#sec-dipole-rl"><span class="toc-num">03</span> Oscilloscope RL (τ, i, u<sub>L</sub>)</a>
+        <a class="toc-link" href="#sec-energie"><span class="toc-num">04</span> Énergie magnétique</a>
+        <a class="toc-link" href="#sec-evaluation"><span class="toc-num">05</span> Entraînement Bac</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- SECTION 1 : INDUCTION ET LOI DE LENZ -->
+    <section id="sec-induction" class="chapter reveal">
+      <div class="chapter-head">
+        <p class="coord-label">01 · Phénomène d’induction électromagnétique &amp; Loi de Lenz</p>
+        <h2 class="section-title">Un aimant immobile ne produit rien : <em>seule la variation</em> engendre le courant induit</h2>
+      </div>
+
+      <div class="split-grid">
+        <div class="prose">
+          <p>
+            Lorsqu’on déplace un aimant à proximité d’une bobine fermée sur un galvanomètre à zéro central, l’aiguille dévie brièvement : un courant électrique transitoire parcourt le circuit. C’est le <span class="term-brass">courant induit</span>.
+          </p>
+          <p>
+            Le dispositif se compose de deux rôles complémentaires : l’<span class="term-sky">inducteur</span> (l’aimant ou le circuit qui crée un champ magnétique variable au voisinage de la bobine) et l’<span class="term-brass">induit</span> (le circuit fermé dans lequel naît le courant induit). Dès que le mouvement relatif cesse, la variation du champ magnétique s’annule et le courant induit disparaît instantanément.
+          </p>
+
+          <div class="lenz-law">
+            <p class="coord-label">Loi de Lenz (loi de modération)</p>
+            <blockquote>
+              « Le courant induit a un sens tel que, par ses effets magnétiques, il s’oppose à la cause qui lui donne naissance. »
+            </blockquote>
+          </div>
+
+          <p>
+            En pratique, si l’on approche le pôle Nord d’un aimant vers une face de la bobine, celle-ci développe en regard une <span class="term-brass">polarité Nord</span> afin de créer une force magnétique répulsive s’opposant à l’approche. Inversement, lorsqu’on éloigne ce pôle Nord, la face en regard devient un <span class="term-sky">pôle Sud</span> pour retenir l’aimant par attraction.
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-sm);">
+            <span class="coord-label" style="margin: 0;">Banc expérimental interactif · Loi de Lenz</span>
+            <span id="lenz-badge" class="badge">Aimant immobile — i = 0</span>
+          </div>
+
+          <div class="observation-well">
+            <svg id="lenz-svg" class="svg-stage" viewBox="0 0 640 310" style="min-height: 270px;" role="img" aria-label="Simulation d'un aimant droit déplacé devant une bobine reliée à un galvanomètre">
+              <!-- Rail de déplacement -->
+              <line x1="32" y1="128" x2="310" y2="128" stroke="var(--outline-variant)" stroke-width="2" stroke-dasharray="4 4" />
+              <text x="32" y="42" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">INDUCTEUR (AIMANT MOBILE)</text>
+              <text x="350" y="42" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">INDUIT (BOBINE FERMÉE)</text>
+
+              <!-- Champ magnétique indicatif (lignes discrètes autour de l'aimant) -->
+              <g id="magnet-group" class="magnet-interactive" tabindex="0" aria-label="Aimant mobile : utiliser la souris ou les flèches gauche et droite">
+                <!-- Halo champ -->
+                <path d="M 155 100 C 200 72, 225 98, 225 128 C 225 158, 200 184, 155 156" fill="none" stroke="var(--outline)" stroke-width="1" stroke-dasharray="3 3" opacity="0.65" />
+                <path d="M 155 112 C 185 95, 200 112, 200 128 C 200 144, 185 161, 155 144" fill="none" stroke="var(--outline)" stroke-width="1" stroke-dasharray="3 3" opacity="0.85" />
+                <!-- Corps de l'aimant -->
+                <rect id="magnet-left-half" x="40" y="104" width="60" height="48" rx="3" fill="var(--tertiary)" />
+                <rect id="magnet-right-half" x="100" y="104" width="60" height="48" rx="3" fill="var(--data-4)" />
+                <rect x="40" y="104" width="120" height="48" rx="3" fill="none" stroke="var(--on-surface)" stroke-width="1.2" />
+                <text id="magnet-left-pole" x="70" y="134" text-anchor="middle" fill="var(--background)" font-family="var(--font-label)" font-size="18" font-weight="600">S</text>
+                <text id="magnet-right-pole" x="130" y="134" text-anchor="middle" fill="var(--background)" font-family="var(--font-label)" font-size="18" font-weight="600">N</text>
+                <!-- Poignée visuelle -->
+                <line x1="94" y1="118" x2="94" y2="138" stroke="var(--background)" stroke-width="1.5" opacity="0.5" />
+                <line x1="106" y1="118" x2="106" y2="138" stroke="var(--background)" stroke-width="1.5" opacity="0.5" />
+              </g>
+
+              <!-- Vecteur force magnétique d'opposition -->
+              <g id="force-group" opacity="0">
+                <line id="force-line" x1="275" y1="128" x2="225" y2="128" stroke="var(--primary)" stroke-width="2.5" />
+                <polygon id="force-head" points="225,128 235,122 235,134" fill="var(--primary)" />
+                <text id="force-label" x="250" y="114" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="11" font-weight="600">F répulsion</text>
+              </g>
+
+              <!-- Circuit fermé vers le galvanomètre -->
+              <path d="M 358 158 L 358 242 L 415 242" fill="none" stroke="var(--outline)" stroke-width="2.2" />
+              <path d="M 526 158 L 526 242 L 485 242" fill="none" stroke="var(--outline)" stroke-width="2.2" />
+
+              <!-- Flèches de courant induit sur les fils -->
+              <g id="wire-arrows" opacity="0">
+                <polygon id="wire-arrow-bottom" points="400,242 388,236 388,248" fill="var(--data-1)" />
+                <text id="current-label" x="450" y="294" text-anchor="middle" fill="var(--data-1)" font-family="var(--font-label)" font-size="11" font-weight="600">i induit</text>
+              </g>
+
+              <!-- Bobine (noyau + spires perspective) -->
+              <rect x="352" y="96" width="180" height="64" rx="4" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1" />
+              <!-- Face en regard (polarité induite) -->
+              <rect id="coil-face-bg" x="346" y="96" width="24" height="64" rx="3" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1" />
+              <text id="coil-face-pole" x="358" y="133" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="15" font-weight="600">–</text>
+
+              <!-- Spires avant -->
+              <g stroke="var(--data-1)" stroke-width="2.5" fill="none">
+                <path d="M 374 92 C 384 92, 384 164, 374 164" />
+                <path d="M 398 92 C 408 92, 408 164, 398 164" />
+                <path d="M 422 92 C 432 92, 432 164, 422 164" />
+                <path d="M 446 92 C 456 92, 456 164, 446 164" />
+                <path d="M 470 92 C 480 92, 480 164, 470 164" />
+                <path d="M 494 92 C 504 92, 504 164, 494 164" />
+                <path d="M 518 92 C 528 92, 528 164, 518 164" />
+              </g>
+
+              <!-- Flèches de courant sur les spires -->
+              <g id="coil-turn-arrows" opacity="0">
+                <polygon id="turn-arrow-1" points="405,120 400,131 410,131" fill="var(--primary)" />
+                <polygon id="turn-arrow-2" points="453,120 448,131 458,131" fill="var(--primary)" />
+                <polygon id="turn-arrow-3" points="501,120 496,131 506,131" fill="var(--primary)" />
+              </g>
+
+              <!-- Galvanomètre à zéro central -->
+              <g transform="translate(450, 242)">
+                <circle cx="0" cy="0" r="34" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+                <path d="M -22 -14 A 26 26 0 0 1 22 -14" fill="none" stroke="var(--outline-variant)" stroke-width="1.5" />
+                <line x1="0" y1="-26" x2="0" y2="-20" stroke="var(--on-surface-variant)" stroke-width="1.5" />
+                <text x="-20" y="-17" fill="var(--tertiary)" font-family="var(--font-label)" font-size="9">−</text>
+                <text x="16" y="-17" fill="var(--primary)" font-family="var(--font-label)" font-size="9">+</text>
+                <text x="0" y="21" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">G</text>
+                <g id="galvo-needle" transform="rotate(0)">
+                  <line x1="0" y1="6" x2="0" y2="-22" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" />
+                  <circle cx="0" cy="0" r="3.5" fill="var(--on-surface)" />
+                </g>
+              </g>
+            </svg>
+
+            <div class="telemetry-strip">
+              <span id="lenz-explanation" style="color: var(--on-surface);">Glissez l’aimant horizontalement ou utilisez les commandes ci-dessous.</span>
+              <span id="lenz-readout" style="color: var(--tertiary);">v = 0.0 · i_ind = 0.0 mA</span>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-primary" onclick="triggerMagnetMotion(1)">
+              <i data-lucide="arrow-right" aria-hidden="true" style="width:16px;height:16px;"></i>
+              Approcher l’aimant
+            </button>
+            <button type="button" class="btn" onclick="triggerMagnetMotion(-1)">
+              <i data-lucide="arrow-left" aria-hidden="true" style="width:16px;height:16px;"></i>
+              Éloigner l’aimant
+            </button>
+            <button type="button" class="btn" onclick="stopMagnetMotion()">
+              Immobiliser
+            </button>
+            <button type="button" class="btn" id="flip-poles-btn" onclick="flipMagnetPoles()">
+              Inverser pôles (Face : N)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 : AUTO-INDUCTION -->
+    <section id="sec-autoinduction" class="chapter reveal">
+      <div class="chapter-head">
+        <p class="coord-label">02 · Phénomène d’auto-induction &amp; inductance propre L</p>
+        <h2 class="section-title">Quand le courant varie, la bobine devient <em>son propre inducteur</em></h2>
+      </div>
+
+      <div class="split-grid-equal">
+        <div>
+          <div class="prose">
+            <p>
+              Une bobine n’a pas besoin d’un aimant extérieur pour être le siège d’une induction : si l’intensité $i(t)$ du courant qui la traverse varie au cours du temps, le champ magnétique qu’elle produit varie lui aussi. La bobine joue simultanément le rôle d’<span class="term-sky">inducteur</span> et d’<span class="term-brass">induit</span>. C’est l’<span class="term-brass">auto-induction</span>.
+            </p>
+            <p>
+              La variation temporelle $\frac{di}{dt}$ fait naître une force électromotrice (f.é.m.) d’auto-induction $e$ qui, conformément à la loi de Lenz, s’oppose à la variation de $i(t)$ :
+            </p>
+          </div>
+
+          <div class="formula-box">
+            <div class="formula-label">Force électromotrice d’auto-induction</div>
+            $$e = -L \frac{di}{dt}$$
+            <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin: var(--space-xs) 0 0;">
+              $L &gt; 0$ est l’<strong>inductance propre</strong> de la bobine, exprimée en <strong>Henry ($\text{H}$)</strong>. Plus $L$ est grande, plus la bobine s’oppose aux variations rapides du courant.
+            </p>
+          </div>
+
+          <div class="formula-box">
+            <div class="formula-label">Tension aux bornes d’une bobine réelle (L, r) en convention récepteur</div>
+            $$u_L(t) = -e + r \cdot i(t) = L \frac{di}{dt} + r \cdot i(t)$$
+          </div>
+
+          <div class="table-wrap" style="margin-top: var(--space-md);">
+            <table>
+              <thead>
+                <tr>
+                  <th>Régime / Modèle</th>
+                  <th>Condition</th>
+                  <th>Expression de u<sub>L</sub></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Bobine purement inductive</td>
+                  <td class="td-mono">$r = 0$</td>
+                  <td class="td-mono">$u_L(t) = L\frac{di}{dt}$</td>
+                </tr>
+                <tr>
+                  <td>Régime transitoire (réelle)</td>
+                  <td class="td-mono">$\frac{di}{dt} \neq 0$</td>
+                  <td class="td-mono">$u_L(t) = L\frac{di}{dt} + r\,i(t)$</td>
+                </tr>
+                <tr>
+                  <td>Régime permanent</td>
+                  <td class="td-mono">$i = \text{Cste} \implies \frac{di}{dt} = 0$</td>
+                  <td class="td-mono">$u_L = r\,i$ (résistor $r$)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-sm);">
+            <span class="coord-label" style="margin: 0;">Expérience des deux lampes identiques (r = R)</span>
+            <span id="lamps-badge" class="badge">Interrupteur K ouvert</span>
+          </div>
+
+          <div class="observation-well">
+            <svg id="lamps-svg" class="svg-stage" viewBox="0 0 560 270" style="min-height: 240px;" role="img" aria-label="Circuit comparant une branche résistive avec lampe L1 et une branche inductive avec bobine et lampe L2">
+              <!-- Générateur E -->
+              <line x1="50" y1="70" x2="50" y2="122" stroke="var(--outline)" stroke-width="2" />
+              <line x1="50" y1="148" x2="50" y2="210" stroke="var(--outline)" stroke-width="2" />
+              <line x1="36" y1="122" x2="64" y2="122" stroke="var(--primary)" stroke-width="3" />
+              <line x1="43" y1="148" x2="57" y2="148" stroke="var(--on-surface)" stroke-width="2" />
+              <text x="26" y="140" fill="var(--primary)" font-family="var(--font-label)" font-size="13" font-weight="600">E</text>
+
+              <!-- Interrupteur K -->
+              <line x1="50" y1="70" x2="95" y2="70" stroke="var(--outline)" stroke-width="2" />
+              <circle cx="95" cy="70" r="3" fill="var(--on-surface)" />
+              <line id="switch-arm" x1="95" y1="70" x2="126" y2="54" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="132" cy="70" r="3" fill="var(--on-surface)" />
+              <text x="110" y="45" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">K</text>
+
+              <!-- Nœuds et fils principaux -->
+              <line x1="132" y1="70" x2="170" y2="70" stroke="var(--outline)" stroke-width="2" />
+              <line x1="170" y1="70" x2="170" y2="210" stroke="var(--outline)" stroke-width="2" />
+              <line x1="50" y1="210" x2="365" y2="210" stroke="var(--outline)" stroke-width="2" />
+              <line x1="365" y1="70" x2="365" y2="210" stroke="var(--outline)" stroke-width="2" />
+
+              <!-- Branche 1 : Résistor R + Lampe L1 -->
+              <line x1="170" y1="70" x2="205" y2="70" stroke="var(--data-2)" stroke-width="2" />
+              <rect x="205" y="59" width="54" height="22" rx="2" fill="var(--surface-container)" stroke="var(--data-2)" stroke-width="2" />
+              <text x="232" y="74" text-anchor="middle" fill="var(--data-2)" font-family="var(--font-label)" font-size="11">R</text>
+              <line x1="259" y1="70" x2="296" y2="70" stroke="var(--data-2)" stroke-width="2" />
+
+              <!-- Lampe L1 -->
+              <circle id="lamp1-glow" cx="314" cy="70" r="24" fill="var(--tertiary)" opacity="0" />
+              <circle cx="314" cy="70" r="15" fill="var(--surface-container)" stroke="var(--data-2)" stroke-width="2" />
+              <line x1="304" y1="60" x2="324" y2="80" stroke="var(--data-2)" stroke-width="1.5" />
+              <line x1="324" y1="60" x2="304" y2="80" stroke="var(--data-2)" stroke-width="1.5" />
+              <text x="314" y="42" text-anchor="middle" fill="var(--data-2)" font-family="var(--font-label)" font-size="11">L₁ (instantanée)</text>
+              <line x1="329" y1="70" x2="365" y2="70" stroke="var(--data-2)" stroke-width="2" />
+
+              <!-- Branche 2 : Bobine (L, r=R) + Lampe L2 -->
+              <line x1="170" y1="140" x2="200" y2="140" stroke="var(--data-1)" stroke-width="2" />
+              <!-- Symbole bobine -->
+              <path d="M 200 140 C 200 124, 215 124, 215 140 C 215 124, 230 124, 230 140 C 230 124, 245 124, 245 140 C 245 124, 260 124, 260 140" fill="none" stroke="var(--data-1)" stroke-width="2.2" />
+              <text x="230" y="164" text-anchor="middle" fill="var(--data-1)" font-family="var(--font-label)" font-size="11">(L, r = R)</text>
+              <line x1="260" y1="140" x2="299" y2="140" stroke="var(--data-1)" stroke-width="2" />
+
+              <!-- Lampe L2 -->
+              <circle id="lamp2-glow" cx="314" cy="140" r="24" fill="var(--primary)" opacity="0" />
+              <circle cx="314" cy="140" r="15" fill="var(--surface-container)" stroke="var(--data-1)" stroke-width="2" />
+              <line x1="304" y1="130" x2="324" y2="150" stroke="var(--data-1)" stroke-width="1.5" />
+              <line x1="324" y1="130" x2="304" y2="150" stroke="var(--data-1)" stroke-width="1.5" />
+              <text x="314" y="113" text-anchor="middle" fill="var(--data-1)" font-family="var(--font-label)" font-size="11">L₂ (retardée)</text>
+              <line x1="329" y1="140" x2="365" y2="140" stroke="var(--data-1)" stroke-width="2" />
+
+              <!-- Mini chronogramme i1(t) et i2(t) à droite -->
+              <g transform="translate(390, 42)">
+                <text x="0" y="0" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">COURANTS i₁(t) vs i₂(t)</text>
+                <line x1="10" y1="168" x2="155" y2="168" stroke="var(--on-surface)" stroke-width="1.2" />
+                <line x1="10" y1="22" x2="10" y2="168" stroke="var(--on-surface)" stroke-width="1.2" />
+                <line x1="10" y1="45" x2="155" y2="45" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+                <text x="4" y="49" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">I₀</text>
+                <path id="lamps-trace-1" d="" fill="none" stroke="var(--data-2)" stroke-width="2" />
+                <path id="lamps-trace-2" d="" fill="none" stroke="var(--data-1)" stroke-width="2.5" />
+                <text x="150" y="38" text-anchor="end" fill="var(--data-2)" font-family="var(--font-label)" font-size="10">i₁ (L₁)</text>
+                <text x="150" y="106" text-anchor="end" fill="var(--data-1)" font-family="var(--font-label)" font-size="10">i₂ (L₂)</text>
+              </g>
+            </svg>
+
+            <div class="telemetry-strip">
+              <span id="lamps-status" style="color: var(--on-surface);">Fermez K pour observer le retard à l’allumage de L₂.</span>
+              <span id="lamps-values" style="color: var(--primary);">i₁ = 0 % · i₂ = 0 %</span>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <button type="button" id="lamps-toggle-btn" class="btn btn-primary" onclick="toggleLampsSwitch()">
+              Fermer l’interrupteur K
+            </button>
+            <button type="button" class="btn" onclick="resetLampsDemo()">
+              Réinitialiser
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 : ÉTABLISSEMENT ET RUPTURE DANS UN DIPÔLE RL -->
+    <section id="sec-dipole-rl" class="chapter reveal">
+      <div class="chapter-head">
+        <p class="coord-label">03 · Réponse d’un dipôle RL à un échelon de tension</p>
+        <h2 class="section-title">Établissement et rupture du courant : <em>l’exponentielle</em> et la constante de temps $\tau$</h2>
+      </div>
+
+      <div class="split-grid-equal">
+        <div class="formula-box">
+          <div class="formula-label">1 · Établissement du courant (échelon E)</div>
+          <p style="font-size: 0.95rem; margin: 0 0 var(--space-xs);">
+            Loi des mailles : $u_L + u_R = E \implies L\frac{di}{dt} + (R+r)i = E$. En posant $R_T = R + r$ et $\tau = \frac{L}{R_T}$ :
+          </p>
+          $$\tau \frac{di}{dt} + i = \frac{E}{R_T} \implies i(t) = I_0\left(1 - e^{-t/\tau}\right) \quad \text{avec} \quad I_0 = \frac{E}{R_T}$$
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin: var(--space-xs) 0 0;">
+            À $t = 0$, $i(0) = 0$ (continuité de $i$). À $t = \tau$, $i(\tau) = 0{,}63\,I_0$ ($63\,\%$ de $I_0$). La tangente à l’origine coupe l’asymptote $i = I_0$ en $t = \tau$.
+          </p>
+        </div>
+
+        <div class="formula-box">
+          <div class="formula-label">2 · Rupture du courant (E = 0)</div>
+          <p style="font-size: 0.95rem; margin: 0 0 var(--space-xs);">
+            Après coupure du générateur (circuit fermé sans $E$, donc $u_L + u_R = 0$) :
+          </p>
+          $$\tau \frac{di}{dt} + i = 0 \implies i(t) = I_0\,e^{-t/\tau}$$
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin: var(--space-xs) 0 0;">
+            La bobine restitue son énergie et assure la continuité : $i(0) = I_0$. À $t = \tau$, $i(\tau) = 0{,}37\,I_0$ ($37\,\%$ de $I_0$). Remarque : $u_L(t) = -u_R(t)$ change de signe à $t = 0^+$.
+          </p>
+        </div>
+      </div>
+
+      <!-- OSCILLOSCOPE INTERACTIF RL -->
+      <div class="panel">
+        <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+          <div>
+            <p class="coord-label" style="margin: 0 0 var(--space-xs);">Laboratoire oscilloscope · Dipôle (R, L, r)</p>
+            <h3 class="sub-title" style="margin: 0;">Courbes temporelles $i(t)$, $u_L(t)$ et $u_R(t)$</h3>
+          </div>
+          <div class="btn-row" role="group" aria-label="Mode de fonctionnement du dipôle RL">
+            <button type="button" class="btn is-active" id="mode-etab" onclick="setRlMode('etablissement')">Établissement</button>
+            <button type="button" class="btn" id="mode-rupt" onclick="setRlMode('rupture')">Rupture</button>
+            <button type="button" class="btn" id="mode-cycl" onclick="setRlMode('cycle')">Cycle E → 0</button>
+          </div>
+        </div>
+
+        <!-- Contrôles paramétriques -->
+        <div class="controls-grid" style="margin-bottom: var(--space-md);">
+          <div class="control-field">
+            <div class="control-header">
+              <label class="control-label" for="slider-E">Générateur E (V)</label>
+              <span class="control-value" id="val-E">6.0 V</span>
+            </div>
+            <input type="range" id="slider-E" min="2" max="12" step="0.5" value="6" oninput="updateRlParam('E', this.value)">
+          </div>
+
+          <div class="control-field">
+            <div class="control-header">
+              <label class="control-label" for="slider-L">Inductance L (H)</label>
+              <span class="control-value" id="val-L">0.40 H</span>
+            </div>
+            <input type="range" id="slider-L" min="0.05" max="1.00" step="0.05" value="0.40" oninput="updateRlParam('L', this.value)">
+          </div>
+
+          <div class="control-field">
+            <div class="control-header">
+              <label class="control-label" for="slider-R">Résistor R (Ω)</label>
+              <span class="control-value" id="val-R">70 Ω</span>
+            </div>
+            <input type="range" id="slider-R" min="10" max="200" step="5" value="70" oninput="updateRlParam('R', this.value)">
+          </div>
+
+          <div class="control-field">
+            <div class="control-header">
+              <label class="control-label" for="slider-r">Résistance interne r (Ω)</label>
+              <span class="control-value" id="val-r">10 Ω</span>
+            </div>
+            <input type="range" id="slider-r" min="0" max="30" step="1" value="10" oninput="updateRlParam('r', this.value)">
+          </div>
+        </div>
+
+        <div class="check-row" style="margin-bottom: var(--space-md);">
+          <label class="check-item">
+            <input type="checkbox" id="chk-tangent" checked onchange="toggleRlOption('tangent', this.checked)">
+            Tangente à l’origine (méthode de τ)
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="chk-markers" checked onchange="toggleRlOption('markers', this.checked)">
+            Repères τ (63 % / 37 %) et 5τ
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="chk-voltages" checked onchange="toggleRlOption('voltages', this.checked)">
+            Afficher Voie B : tensions u<sub>L</sub>(t) et u<sub>R</sub>(t)
+          </label>
+        </div>
+
+        <!-- Observation Well : Voie A i(t) & Voie B uL(t), uR(t) -->
+        <div class="observation-well">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+            <span style="font-size: var(--label-size); color: var(--data-1);">VOIE A · INTENSITÉ i(t) EN mA</span>
+            <span style="font-size: var(--label-size); color: var(--on-surface-variant);">Glissez sur le graphe pour sonder l’instant t</span>
+          </div>
+
+          <svg id="rl-chart-i" class="chart-stage" viewBox="0 0 760 280" role="img" aria-label="Graphique de l'intensité i en fonction du temps dans le dipôle RL"></svg>
+
+          <div id="rl-voltages-wrap" style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: var(--hairline);">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+              <span style="font-size: var(--label-size); color: var(--tertiary);">
+                VOIE B · TENSIONS <span style="color: var(--data-2);">u<sub>L</sub>(t)</span> &amp; <span style="color: var(--data-3);">u<sub>R</sub>(t)</span> EN V
+              </span>
+              <span id="rl-kirchhoff-note" style="font-size: var(--label-size); color: var(--on-surface-variant);">
+                Loi des mailles : u<sub>L</sub>(t) + u<sub>R</sub>(t) = E
+              </span>
+            </div>
+            <svg id="rl-chart-u" class="chart-stage-sub" viewBox="0 0 760 220" role="img" aria-label="Graphique des tensions aux bornes de la bobine et du résistor"></svg>
+          </div>
+
+          <!-- Sondage instantané -->
+          <div class="telemetry-strip" id="rl-probe-strip">
+            <span id="probe-t" style="color: var(--primary);">t = 5.00 ms (= 1.00 τ)</span>
+            <span id="probe-i" style="color: var(--data-1);">i = 47.4 mA</span>
+            <span id="probe-didt" style="color: var(--on-surface-variant);">di/dt = +5.52 A/s</span>
+            <span id="probe-ul" style="color: var(--data-2);">u_L = +2.68 V</span>
+            <span id="probe-ur" style="color: var(--data-3);">u_R = +3.32 V</span>
+          </div>
+        </div>
+
+        <!-- 4 indicateurs clés -->
+        <div class="metrics-grid" style="margin-top: var(--space-md);">
+          <div class="metric-tile">
+            <div class="metric-label">Résistance totale R<sub>T</sub></div>
+            <div class="metric-value" id="kpi-rt">80 Ω</div>
+            <div class="metric-note">R + r</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-label">Constante de temps τ</div>
+            <div class="metric-value" id="kpi-tau">5.00 ms</div>
+            <div class="metric-note" id="kpi-5tau">5τ = 25.0 ms (régime perm.)</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-label">Intensité permanente I₀</div>
+            <div class="metric-value" id="kpi-i0">75.0 mA</div>
+            <div class="metric-note">E / (R + r)</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-label">Énergie max E<sub>m,max</sub></div>
+            <div class="metric-value" id="kpi-em">1.13 mJ</div>
+            <div class="metric-note">½ · L · I₀²</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 : ÉNERGIE MAGNÉTIQUE -->
+    <section id="sec-energie" class="chapter reveal">
+      <div class="chapter-head">
+        <p class="coord-label">04 · Bilan énergétique &amp; continuité de l’intensité</p>
+        <h2 class="section-title">L’énergie magnétique $E_m = \frac{1}{2} L i^2$ explique <em>pourquoi i(t) est toujours continue</em></h2>
+      </div>
+
+      <div class="split-grid">
+        <div class="prose">
+          <p>
+            Une bobine idéale ou réelle traversée par un courant d’intensité $i(t)$ emmagasine de l’énergie sous forme magnétique :
+          </p>
+          <div class="formula-box">
+            <div class="formula-label">Énergie magnétique emmagasinée</div>
+            $$E_m(t) = \frac{1}{2} L \left[i(t)\right]^2$$
+            <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin: var(--space-xs) 0 0;">
+              $E_m$ en Joules ($\text{J}$), $L$ en Henry ($\text{H}$) et $i$ en Ampères ($\text{A}$).
+            </p>
+          </div>
+          <p>
+            L’énergie d’un système physique ne peut jamais subir de discontinuité instantanée (ce qui exigerait une puissance infinie). Par conséquent, $E_m(t)$ est une fonction continue du temps, ce qui impose la <span class="term-brass">continuité de l’intensité $i(t)$</span> lors de toute commutation :
+          </p>
+          <p>
+            • À la fermeture ($t = 0$) : $i(0^+) = i(0^-) = 0$.<br>
+            • À l’ouverture ($t = 0$) : $i(0^+) = i(0^-) = I_0$ — la bobine restitue progressivement son énergie au circuit, contrairement à la tension $u_L(t)$ qui peut sauter brutalement.
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-sm);">
+            <span class="coord-label" style="margin: 0;">Évolution de E<sub>m</sub>(t) synchronisée avec l’oscilloscope RL</span>
+            <span id="em-mode-badge" class="badge badge-brass">Établissement</span>
+          </div>
+
+          <div class="observation-well">
+            <svg id="rl-chart-em" class="chart-stage-sub" viewBox="0 0 600 220" role="img" aria-label="Courbe de l'énergie magnétique Em en fonction du temps"></svg>
+            <div class="telemetry-strip">
+              <span id="em-readout-t" style="color: var(--on-surface-variant);">À t = 1.00 τ :</span>
+              <span id="em-readout-val" style="color: var(--primary);">E_m = 0.45 mJ (39.9 % de E_m,max)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 : ENTRAÎNEMENT BAC -->
+    <section id="sec-evaluation" class="chapter reveal">
+      <div class="chapter-head">
+        <p class="coord-label">05 · Révision active · Flashcards recto/verso</p>
+        <h2 class="section-title">Quatorze cartes pour <em>maîtriser le chapitre</em></h2>
+      </div>
+
+      <div id="fc-app" tabindex="-1">
+        <div class="fc-topbar">
+          <p>14 cartes mémoire à retournement 3D : lisez la question (recto), formulez votre réponse, puis retournez la carte (verso) et évaluez-vous.</p>
+          <div class="mode-switch" role="group" aria-label="Mode d'étude">
+          <button type="button" id="btn-mode-study" class="mode-btn" aria-pressed="true" onclick="setStudyMode('study')">
+            <i data-lucide="layers" aria-hidden="true"></i>
+            <span>Révision</span>
+          </button>
+          <button type="button" id="btn-mode-quiz" class="mode-btn" aria-pressed="false" onclick="setStudyMode('quiz')">
+            <i data-lucide="check-circle-2" aria-hidden="true"></i>
+            <span>Auto-évaluation</span>
+          </button>
+        </div>
+        </div>
+        <section class="telemetry-strip" aria-label="Suivi de progression">
+      <div class="panel stat-tile">
+        <span class="stat-label">Progression globale</span>
+        <span class="stat-value accent-brass" id="stat-progress">0 %</span>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-seg-mastered" id="bar-mastered" style="width: 0%"></div>
+          <div class="progress-seg-partial" id="bar-partial" style="width: 0%"></div>
+          <div class="progress-seg-review" id="bar-review" style="width: 0%"></div>
+        </div>
+        <span class="stat-sub" id="stat-seen-count">0 / 14 cartes évaluées</span>
+      </div>
+
+      <div class="panel stat-tile">
+        <span class="stat-label">Cartes maîtrisées</span>
+        <span class="stat-value accent-mint" id="stat-mastered">0</span>
+        <span class="stat-sub" id="stat-partial-note">0 partiellement acquises</span>
+      </div>
+
+      <div class="panel stat-tile">
+        <span class="stat-label">À retravailler</span>
+        <span class="stat-value accent-coral" id="stat-review">0</span>
+        <span class="stat-sub">Priorité de reprise</span>
+      </div>
+
+      <div class="panel stat-tile">
+        <span class="stat-label">Score d'auto-évaluation</span>
+        <span class="stat-value" id="stat-score">—</span>
+        <span class="stat-sub" id="stat-streak">Série maîtrisée : 0</span>
+      </div>
+    </section>
+
+    <!-- Filter & Deck Controls -->
+    <section class="controls-toolbar" aria-label="Filtres et actions sur le paquet">
+      <div class="filter-group" role="group" aria-label="Filtrer par thème">
+        <button type="button" class="chip-btn" id="filter-all" aria-pressed="true" onclick="setTopicFilter('all')">
+          Toutes (14)
+        </button>
+        <button type="button" class="chip-btn" id="filter-induction" aria-pressed="false" onclick="setTopicFilter('induction')">
+          Induction &amp; Lenz
+        </button>
+        <button type="button" class="chip-btn" id="filter-auto" aria-pressed="false" onclick="setTopicFilter('auto')">
+          Auto-induction &amp; u_L
+        </button>
+        <button type="button" class="chip-btn" id="filter-rl" aria-pressed="false" onclick="setTopicFilter('rl')">
+          Établissement &amp; Rupture
+        </button>
+        <button type="button" class="chip-btn" id="filter-energy" aria-pressed="false" onclick="setTopicFilter('energy')">
+          Constante τ &amp; Énergie
+        </button>
+        <button type="button" class="chip-btn" id="filter-weak" aria-pressed="false" onclick="setTopicFilter('weak')">
+          À revoir uniquement
+        </button>
+      </div>
+
+      <div class="deck-actions">
+        <button type="button" class="btn" id="btn-shuffle" onclick="shuffleActiveDeck()">
+          <i data-lucide="shuffle" aria-hidden="true"></i>
+          <span>Mélanger</span>
+        </button>
+        <button type="button" class="btn" id="btn-reset" onclick="handleResetProgress(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span>Réinitialiser</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Workspace -->
+    <main class="workspace-grid">
+      <div class="stage-container">
+        <!-- Self-eval Mode Banner -->
+        <div class="eval-banner" id="eval-banner" hidden>
+          <div class="eval-banner-text">
+            <h2 class="eval-banner-title" id="eval-banner-title">Session d'auto-évaluation active</h2>
+            <p class="eval-banner-sub" id="eval-banner-sub">
+              Formulez la réponse mentalement ou sur brouillon avant de retourner la carte, puis évaluez votre maîtrise.
+            </p>
+          </div>
+          <button type="button" class="btn" id="btn-focus-weak" onclick="focusWeakCards()">
+            <i data-lucide="target" aria-hidden="true"></i>
+            <span>Cibler « À revoir »</span>
+          </button>
+        </div>
+
+        <!-- Empty State (when filter yields 0 cards) -->
+        <div class="empty-state" id="empty-state" hidden>
+          <i data-lucide="sparkles" aria-hidden="true"></i>
+          <h3>Aucune carte à revoir dans ce filtre</h3>
+          <p id="empty-state-msg">
+            Toutes les cartes ont été évaluées positivement ou aucune carte ne correspond à ce filtre pour le moment.
+          </p>
+          <button type="button" class="btn btn-primary" onclick="setTopicFilter('all')">
+            Revenir à toutes les cartes
+          </button>
+        </div>
+
+        <!-- 3D Flashcard -->
+        <div class="flashcard-scene" id="flashcard-scene">
+          <div class="flashcard-inner" id="flashcard-inner">
+            <!-- RECTO -->
+            <article class="flashcard-face flashcard-front" aria-label="Recto de la carte mémoire — Question">
+              <div class="card-meta-bar">
+                <div class="card-meta-left">
+                  <span class="badge badge-brass" id="front-index">CARTE 01 / 14</span>
+                  <span class="badge" id="front-topic">INDUCTION &amp; LENZ</span>
+                </div>
+                <span class="status-pill" id="front-status">Non évaluée</span>
+              </div>
+
+              <div class="card-front-body">
+                <span class="question-kicker">Question · Recto</span>
+                <h2 class="card-question" id="card-question-text"></h2>
+                <p class="card-subprompt" id="card-subprompt-text"></p>
+
+                <div class="hint-box" id="hint-box" hidden>
+                  <strong>Indice :</strong> <span id="hint-text"></span>
+                </div>
+              </div>
+
+              <div class="card-footer-row">
+                <button type="button" class="btn" id="btn-toggle-hint" onclick="toggleHint()">
+                  <i data-lucide="lightbulb" aria-hidden="true"></i>
+                  <span id="hint-btn-label">Afficher un indice</span>
+                </button>
+
+                <button type="button" class="btn btn-primary" id="btn-flip-front" onclick="flipCard()">
+                  <i data-lucide="refresh-cw" aria-hidden="true"></i>
+                  <span>Retourner la carte</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- VERSO -->
+            <article class="flashcard-face flashcard-back" aria-label="Verso de la carte mémoire — Réponse détaillée">
+              <div class="card-meta-bar">
+                <div class="card-meta-left">
+                  <span class="badge badge-brass" id="back-index">CARTE 01 / 14</span>
+                  <span class="badge" id="back-topic">RÉPONSE DÉTAILLÉE</span>
+                </div>
+                <span class="status-pill" id="back-status">Non évaluée</span>
+              </div>
+
+              <div class="card-back-body" id="card-back-body">
+                <div class="answer-lead" id="card-answer-text"></div>
+
+                <div class="formula-well" id="formula-well" hidden>
+                  <div class="formula-well-label">Relations fondamentales</div>
+                  <div id="card-formula-text"></div>
+                </div>
+
+                <div class="observation-well" id="diagram-well" hidden>
+                  <div id="card-diagram-svg"></div>
+                  <div class="observation-caption" id="card-diagram-caption"></div>
+                </div>
+
+                <div class="exam-tip" id="exam-tip-box">
+                  <i data-lucide="compass" aria-hidden="true"></i>
+                  <div><strong>Point Bac :</strong> <span id="card-tip-text"></span></div>
+                </div>
+              </div>
+
+              <div class="card-footer-row">
+                <span class="flip-cue">
+                  <i data-lucide="corner-down-left" aria-hidden="true"></i>
+                  <span>Évaluez votre maîtrise ci-dessous ou revenez au recto</span>
+                </span>
+                <button type="button" class="btn" id="btn-flip-back" onclick="flipCard()">
+                  <i data-lucide="rotate-cw" aria-hidden="true"></i>
+                  <span>Voir la question</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Navigation & Self-Evaluation Controls -->
+        <div class="stage-controls" id="stage-controls">
+          <div class="eval-bar">
+            <span class="eval-prompt" id="eval-prompt-label">Auto-évaluation de la carte active</span>
+            <div class="eval-buttons" role="group" aria-label="Évaluer cette carte">
+              <button type="button" class="btn btn-eval-review" id="btn-rate-review" aria-pressed="false" onclick="rateCurrentCard('review')">
+                <i data-lucide="x-circle" aria-hidden="true"></i>
+                <span>À revoir</span>
+              </button>
+              <button type="button" class="btn btn-eval-partial" id="btn-rate-partial" aria-pressed="false" onclick="rateCurrentCard('partial')">
+                <i data-lucide="help-circle" aria-hidden="true"></i>
+                <span>Presque</span>
+              </button>
+              <button type="button" class="btn btn-eval-mastered" id="btn-rate-mastered" aria-pressed="false" onclick="rateCurrentCard('mastered')">
+                <i data-lucide="check-circle" aria-hidden="true"></i>
+                <span>Maîtrisée</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="nav-bar">
+            <button type="button" class="btn" id="btn-prev" onclick="prevCard()">
+              <i data-lucide="arrow-left" aria-hidden="true"></i>
+              <span>Précédente</span>
+            </button>
+
+            <button type="button" class="btn btn-primary" id="btn-flip-main" onclick="flipCard()">
+              <i data-lucide="repeat" aria-hidden="true"></i>
+              <span id="flip-main-label">Retourner (Espace)</span>
+            </button>
+
+            <button type="button" class="btn" id="btn-next" onclick="nextCard()">
+              <span>Suivante</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deck Index Rail -->
+      <aside class="rail-panel" aria-label="Index des cartes du paquet">
+        <div class="rail-header">
+          <h2 class="rail-title">Index du chapitre</h2>
+          <span class="stat-label" id="rail-count">14 cartes</span>
+        </div>
+        <ol class="deck-list" id="deck-index-list"></ol>
+      </aside>
+    </main>
+
+    <!-- Mastery Breakdown by Topic -->
+    <section aria-label="Bilan par axe du programme">
+      <div class="summary-grid" id="theme-summary-grid"></div>
+    </section>
+
+    
+        <footer class="footer-meta"><div class="shortcuts-list" aria-label="Raccourcis clavier">
+        <span><span class="kbd">Espace</span>Retourner</span>
+        <span><span class="kbd">←</span><span class="kbd">→</span>Naviguer</span>
+        <span><span class="kbd">I</span>Indice</span>
+        <span><span class="kbd">1</span>À revoir · <span class="kbd">2</span>Presque · <span class="kbd">3</span>Maîtrisée</span>
+      </div></footer>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <span>Synthèse interactive conforme au programme officiel tunisien de Physique — 4ème année secondaire (sections scientifiques), fondée directement sur les variations du champ magnétique et du courant.</span>
+      <span style="font-family: var(--font-label); font-size: var(--label-size);"><p>&copy simphysique.tn - chrif.md@gmail.com</p></span>
+     
+    </div>
+  </footer>
+
+  <script>
+    /* ================================================================
+       SIMULATION 1 : BANC AIMANT-BOBINE & LOI DE LENZ
+       ================================================================ */
+    const lenzState = {
+      magnetX: 52,          // 40..200 (coordinate of magnet left edge)
+      targetX: null,        // animated motion target
+      polarity: 1,          // 1 => N faces coil; -1 => S faces coil
+      velocity: 0,          // smoothed px/frame
+      dragging: false,
+      dragOffsetX: 0,
+      lastX: 52,
+      animId: null
+    };
+
+    function getSvgPoint(svg, clientX, clientY) {
+      if (!svg) return { x: 0, y: 0 };
+      const rect = svg.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return { x: 0, y: 0 };
+      const vb = svg.viewBox.baseVal;
+      return {
+        x: ((clientX - rect.left) / rect.width) * vb.width,
+        y: ((clientY - rect.top) / rect.height) * vb.height
+      };
+    }
+
+    function updateLampsTracePaths(tNorm, isOn) {
+      const tr1 = document.getElementById('lamps-trace-1');
+      const tr2 = document.getElementById('lamps-trace-2');
+      if (!tr1 || !tr2) return;
+
+      const x0 = 10;
+      const y0 = 168;
+      const w = 145;
+      const h = 123; // I0 at y = 45 (168 - 123)
+
+      if (!isOn && tNorm <= 0.001) {
+        tr1.setAttribute('d', `M ${x0} ${y0} L ${x0 + w} ${y0}`);
+        tr2.setAttribute('d', `M ${x0} ${y0} L ${x0 + w} ${y0}`);
+        return;
+      }
+
+      const steps = 40;
+      const maxDrawX = Math.max(0.02, Math.min(1, tNorm));
+      let d1 = `M ${x0} ${y0}`;
+      let d2 = `M ${x0} ${y0}`;
+
+      if (isOn) {
+        d1 = `M ${x0} ${y0} L ${x0} ${y0 - h} L ${x0 + w * maxDrawX} ${y0 - h}`;
+        for (let k = 0; k <= steps; k++) {
+          const f = (k / steps) * maxDrawX;
+          const tauUnits = f * 5;
+          const i2 = 1 - Math.exp(-tauUnits);
+          const px = x0 + f * w;
+          const py = y0 - i2 * h;
+          d2 += ` L ${px.toFixed(1)} ${py.toFixed(1)}`;
+        }
+      } else {
+        d1 = `M ${x0} ${y0} L ${x0 + w} ${y0}`;
+        for (let k = 0; k <= steps; k++) {
+          const f = (k / steps) * maxDrawX;
+          const tauUnits = f * 5;
+          const i2 = Math.exp(-tauUnits);
+          const px = x0 + f * w;
+          const py = y0 - i2 * h;
+          if (k === 0) d2 = `M ${px.toFixed(1)} ${py.toFixed(1)}`;
+          else d2 += ` L ${px.toFixed(1)} ${py.toFixed(1)}`;
+        }
+      }
+
+      tr1.setAttribute('d', d1);
+      tr2.setAttribute('d', d2);
+    }
+
+    function renderLenzScene() {
+      const magnetGroup = document.getElementById('magnet-group');
+      const needle = document.getElementById('galvo-needle');
+      const badge = document.getElementById('lenz-badge');
+      const explanation = document.getElementById('lenz-explanation');
+      const readout = document.getElementById('lenz-readout');
+      const faceBg = document.getElementById('coil-face-bg');
+      const facePole = document.getElementById('coil-face-pole');
+      const forceGroup = document.getElementById('force-group');
+      const forceLine = document.getElementById('force-line');
+      const forceHead = document.getElementById('force-head');
+      const forceLabel = document.getElementById('force-label');
+      const wireArrows = document.getElementById('wire-arrows');
+      const wireArrowBottom = document.getElementById('wire-arrow-bottom');
+      const coilTurnArrows = document.getElementById('coil-turn-arrows');
+      const turnArrow1 = document.getElementById('turn-arrow-1');
+      const turnArrow2 = document.getElementById('turn-arrow-2');
+      const turnArrow3 = document.getElementById('turn-arrow-3');
+
+      if (!magnetGroup || !needle || !badge || !explanation || !readout) return;
+
+      const dx = lenzState.magnetX - 40;
+      magnetGroup.setAttribute('transform', `translate(${dx.toFixed(1)}, 0)`);
+
+      // Distance coupling: stronger when magnet right end (magnetX + 120) is near coil left face (346)
+      const gap = Math.max(18, 346 - (lenzState.magnetX + 120));
+      const coupling = Math.pow(70 / (gap + 40), 1.6);
+      const v = lenzState.velocity;
+      const isMoving = Math.abs(v) > 0.18;
+
+      // Induced current proxy
+      const iInd = isMoving ? (v * coupling * lenzState.polarity * 1.45) : 0;
+      const clampedI = Math.max(-25, Math.min(25, iInd));
+      const angle = Math.max(-52, Math.min(52, clampedI * 2.2));
+      needle.setAttribute('transform', `rotate(${angle.toFixed(1)})`);
+
+      const facingPole = lenzState.polarity === 1 ? `N` : `S`;
+
+      if (!isMoving) {
+        badge.className = `badge`;
+        badge.textContent = `Aimant immobile — i = 0`;
+        explanation.textContent = `Aucun mouvement relatif : le champ magnétique ne varie plus dans la bobine, le courant induit cesse.`;
+        readout.textContent = `v = 0.0 · i_ind = 0.0 mA`;
+        if (faceBg) faceBg.setAttribute('fill', 'var(--surface-container)');
+        if (facePole) {
+          facePole.textContent = `–`;
+          facePole.setAttribute('fill', 'var(--on-surface-variant)');
+        }
+        if (forceGroup) forceGroup.setAttribute('opacity', '0');
+        if (wireArrows) wireArrows.setAttribute('opacity', '0');
+        if (coilTurnArrows) coilTurnArrows.setAttribute('opacity', '0');
+        return;
+      }
+
+      const approaching = v > 0;
+      // Lenz's law: approaching => same pole (repulsion); receding => opposite pole (attraction)
+      const inducedFacePole = approaching ? facingPole : (facingPole === `N` ? `S` : `N`);
+      const inducedIsNorth = inducedFacePole === `N`;
+
+      badge.className = inducedIsNorth ? `badge badge-coral` : `badge`;
+      badge.textContent = approaching
+        ? `Approche pôle ${facingPole} → Face ${inducedFacePole} (Répulsion)`
+        : `Éloignement pôle ${facingPole} → Face ${inducedFacePole} (Attraction)`;
+
+      explanation.textContent = approaching
+        ? `On approche le pôle ${facingPole} : la bobine développe une face ${inducedFacePole} pour repousser l’aimant et s’opposer à l’approche.`
+        : `On éloigne le pôle ${facingPole} : la bobine développe une face ${inducedFacePole} pour retenir l’aimant et s’opposer à l’éloignement.`;
+
+      const signStr = clampedI >= 0 ? `+` : ``;
+      readout.textContent = `v = ${v >= 0 ? `+` : ``}${(v * 2.2).toFixed(1)} cm/s · i_ind = ${signStr}${clampedI.toFixed(1)} mA`;
+
+      if (faceBg && facePole) {
+        faceBg.setAttribute('fill', inducedIsNorth ? 'var(--data-4)' : 'var(--tertiary)');
+        facePole.textContent = inducedFacePole;
+        facePole.setAttribute('fill', 'var(--background)');
+      }
+
+      // Force arrow between magnet and coil
+      if (forceGroup && forceLine && forceHead && forceLabel) {
+        const fxCenter = lenzState.magnetX + 150;
+        forceGroup.setAttribute('opacity', '1');
+        if (approaching) {
+          // Force pushes magnet left
+          forceLine.setAttribute('x1', String(fxCenter + 40));
+          forceLine.setAttribute('x2', String(fxCenter - 6));
+          forceHead.setAttribute('points', `${fxCenter - 6},128 ${fxCenter + 4},122 ${fxCenter + 4},134`);
+          forceLabel.setAttribute('x', String(fxCenter + 17));
+          forceLabel.textContent = `F répulsion`;
+        } else {
+          // Force pulls magnet right
+          forceLine.setAttribute('x1', String(fxCenter - 6));
+          forceLine.setAttribute('x2', String(fxCenter + 40));
+          forceHead.setAttribute('points', `${fxCenter + 40},128 ${fxCenter + 30},122 ${fxCenter + 30},134`);
+          forceLabel.setAttribute('x', String(fxCenter + 17));
+          forceLabel.textContent = `F attraction`;
+        }
+      }
+
+      // Current arrows on turns and bottom wire
+      const currentPositive = clampedI >= 0;
+      if (wireArrows && wireArrowBottom) {
+        wireArrows.setAttribute('opacity', '1');
+        if (currentPositive) {
+          wireArrowBottom.setAttribute('points', '400,242 388,236 388,248');
+        } else {
+          wireArrowBottom.setAttribute('points', '388,242 400,236 400,248');
+        }
+      }
+
+      if (coilTurnArrows && turnArrow1 && turnArrow2 && turnArrow3) {
+        coilTurnArrows.setAttribute('opacity', '1');
+        const xs = [405, 453, 501];
+        const targets = [turnArrow1, turnArrow2, turnArrow3];
+        for (let k = 0; k < 3; k++) {
+          const cx = xs[k];
+          if (currentPositive) {
+            targets[k].setAttribute('points', `${cx},118 ${cx - 5},129 ${cx + 5},129`);
+          } else {
+            targets[k].setAttribute('points', `${cx},136 ${cx - 5},125 ${cx + 5},125`);
+          }
+        }
+      }
+    }
+
+    function stepLenzLoop() {
+      if (lenzState.targetX !== null && !lenzState.dragging) {
+        const diff = lenzState.targetX - lenzState.magnetX;
+        if (Math.abs(diff) < 0.7) {
+          lenzState.magnetX = lenzState.targetX;
+          lenzState.targetX = null;
+          lenzState.velocity = 0;
+        } else {
+          const step = diff * 0.085;
+          lenzState.magnetX += step;
+          lenzState.velocity = lenzState.velocity * 0.55 + step * 0.45;
+        }
+      } else if (!lenzState.dragging) {
+        lenzState.velocity *= 0.75;
+        if (Math.abs(lenzState.velocity) < 0.08) lenzState.velocity = 0;
+      } else {
+        const instV = lenzState.magnetX - lenzState.lastX;
+        lenzState.velocity = lenzState.velocity * 0.6 + instV * 0.4;
+        lenzState.lastX = lenzState.magnetX;
+      }
+
+      renderLenzScene();
+      lenzState.animId = requestAnimationFrame(stepLenzLoop);
+    }
+
+    function triggerMagnetMotion(direction) {
+      if (direction > 0) {
+        if (lenzState.magnetX > 175) lenzState.magnetX = 40;
+        lenzState.targetX = 195;
+      } else {
+        if (lenzState.magnetX < 65) lenzState.magnetX = 195;
+        lenzState.targetX = 40;
+      }
+    }
+
+    function stopMagnetMotion() {
+      lenzState.targetX = null;
+      lenzState.velocity = 0;
+      renderLenzScene();
+    }
+
+    function flipMagnetPoles() {
+      lenzState.polarity *= -1;
+      const leftHalf = document.getElementById('magnet-left-half');
+      const rightHalf = document.getElementById('magnet-right-half');
+      const leftPole = document.getElementById('magnet-left-pole');
+      const rightPole = document.getElementById('magnet-right-pole');
+      const btn = document.getElementById('flip-poles-btn');
+
+      if (lenzState.polarity === 1) {
+        if (leftHalf) leftHalf.setAttribute('fill', 'var(--tertiary)');
+        if (rightHalf) rightHalf.setAttribute('fill', 'var(--data-4)');
+        if (leftPole) leftPole.textContent = `S`;
+        if (rightPole) rightPole.textContent = `N`;
+        if (btn) btn.textContent = `Inverser pôles (Face : N)`;
+      } else {
+        if (leftHalf) leftHalf.setAttribute('fill', 'var(--data-4)');
+        if (rightHalf) rightHalf.setAttribute('fill', 'var(--tertiary)');
+        if (leftPole) leftPole.textContent = `N`;
+        if (rightPole) rightPole.textContent = `S`;
+        if (btn) btn.textContent = `Inverser pôles (Face : S)`;
+      }
+      renderLenzScene();
+    }
+
+    function initLenzEvents() {
+      const svg = document.getElementById('lenz-svg');
+      const magnet = document.getElementById('magnet-group');
+      if (!svg || !magnet) return;
+
+      magnet.addEventListener('pointerdown', function (ev) {
+        ev.preventDefault();
+        const pt = getSvgPoint(svg, ev.clientX, ev.clientY);
+        lenzState.dragging = true;
+        lenzState.targetX = null;
+        lenzState.dragOffsetX = pt.x - lenzState.magnetX;
+        lenzState.lastX = lenzState.magnetX;
+        if (magnet.setPointerCapture) magnet.setPointerCapture(ev.pointerId);
+      });
+
+      window.addEventListener('pointermove', function (ev) {
+        if (!lenzState.dragging) return;
+        const pt = getSvgPoint(svg, ev.clientX, ev.clientY);
+        const nextX = Math.max(36, Math.min(200, pt.x - lenzState.dragOffsetX));
+        lenzState.magnetX = nextX;
+      });
+
+      window.addEventListener('pointerup', function () {
+        lenzState.dragging = false;
+      });
+
+      magnet.addEventListener('keydown', function (ev) {
+        if (ev.key === 'ArrowRight') {
+          ev.preventDefault();
+          lenzState.targetX = null;
+          const next = Math.min(200, lenzState.magnetX + 10);
+          lenzState.velocity = next - lenzState.magnetX;
+          lenzState.magnetX = next;
+          renderLenzScene();
+        } else if (ev.key === 'ArrowLeft') {
+          ev.preventDefault();
+          lenzState.targetX = null;
+          const next = Math.max(36, lenzState.magnetX - 10);
+          lenzState.velocity = next - lenzState.magnetX;
+          lenzState.magnetX = next;
+          renderLenzScene();
+        }
+      });
+
+      if (lenzState.animId) cancelAnimationFrame(lenzState.animId);
+      lenzState.animId = requestAnimationFrame(stepLenzLoop);
+    }
+
+    /* ================================================================
+       SIMULATION 2 : EXPÉRIENCE DES DEUX LAMPES
+       ================================================================ */
+    const lampsState = {
+      isOn: false,
+      progress: 0,
+      i2Norm: 0,
+      animId: null
+    };
+
+    function renderLampsScene() {
+      const arm = document.getElementById('switch-arm');
+      const glow1 = document.getElementById('lamp1-glow');
+      const glow2 = document.getElementById('lamp2-glow');
+      const badge = document.getElementById('lamps-badge');
+      const status = document.getElementById('lamps-status');
+      const values = document.getElementById('lamps-values');
+      const toggleBtn = document.getElementById('lamps-toggle-btn');
+
+      if (!arm || !glow1 || !glow2 || !badge || !status || !values || !toggleBtn) return;
+
+      if (lampsState.isOn) {
+        arm.setAttribute('x2', '132');
+        arm.setAttribute('y2', '70');
+        toggleBtn.textContent = `Ouvrir l’interrupteur K`;
+      } else {
+        arm.setAttribute('x2', '126');
+        arm.setAttribute('y2', '54');
+        toggleBtn.textContent = `Fermer l’interrupteur K`;
+      }
+
+      const i1Norm = lampsState.isOn ? 1 : 0;
+      const i2Norm = lampsState.i2Norm;
+
+      glow1.setAttribute('opacity', (i1Norm * 0.55).toFixed(2));
+      glow2.setAttribute('opacity', (i2Norm * 0.65).toFixed(2));
+
+      if (!lampsState.isOn && i2Norm < 0.02) {
+        badge.className = `badge`;
+        badge.textContent = `Interrupteur K ouvert`;
+        status.textContent = `Fermez K pour observer le retard à l’allumage de L₂.`;
+      } else if (lampsState.isOn && i2Norm < 0.98) {
+        badge.className = `badge badge-brass`;
+        badge.textContent = `Régime transitoire (établissement)`;
+        status.textContent = `L₁ brille aussitôt ; L₂ est freinée par e = −L(di₂/dt).`;
+      } else if (lampsState.isOn && i2Norm >= 0.98) {
+        badge.className = `badge badge-mint`;
+        badge.textContent = `Régime permanent atteint`;
+        status.textContent = `di₂/dt = 0 : la bobine équivaut à r = R, L₁ et L₂ ont le même éclat.`;
+      } else {
+        badge.className = `badge`;
+        badge.textContent = `Extinction progressive de L₂`;
+        status.textContent = `L₁ s’éteint aussitôt ; la bobine restitue son énergie à L₂.`;
+      }
+
+      values.textContent = `i₁ = ${Math.round(i1Norm * 100)} % · i₂ = ${Math.round(i2Norm * 100)} %`;
+      updateLampsTracePaths(lampsState.progress, lampsState.isOn);
+    }
+
+    function stepLampsLoop() {
+      let needsMore = false;
+      if (lampsState.isOn) {
+        if (lampsState.progress < 1) {
+          lampsState.progress = Math.min(1, lampsState.progress + 0.014);
+          lampsState.i2Norm = 1 - Math.exp(-lampsState.progress * 5);
+          needsMore = true;
+        } else {
+          lampsState.i2Norm = 1;
+        }
+      } else {
+        if (lampsState.progress < 1 && lampsState.i2Norm > 0.005) {
+          lampsState.progress = Math.min(1, lampsState.progress + 0.014);
+          lampsState.i2Norm = Math.exp(-lampsState.progress * 5);
+          needsMore = true;
+        } else {
+          lampsState.i2Norm = 0;
+        }
+      }
+
+      renderLampsScene();
+      if (needsMore) {
+        lampsState.animId = requestAnimationFrame(stepLampsLoop);
+      } else {
+        lampsState.animId = null;
+      }
+    }
+
+    function toggleLampsSwitch() {
+      lampsState.isOn = !lampsState.isOn;
+      lampsState.progress = 0;
+      if (lampsState.animId) cancelAnimationFrame(lampsState.animId);
+      lampsState.animId = requestAnimationFrame(stepLampsLoop);
+    }
+
+    function resetLampsDemo() {
+      if (lampsState.animId) cancelAnimationFrame(lampsState.animId);
+      lampsState.animId = null;
+      lampsState.isOn = false;
+      lampsState.progress = 0;
+      lampsState.i2Norm = 0;
+      renderLampsScene();
+    }
+
+    /* ================================================================
+       SIMULATION 3 & 4 : OSCILLOSCOPE RL & ÉNERGIE MAGNÉTIQUE
+       ================================================================ */
+    const rlState = {
+      mode: 'etablissement', // 'etablissement' | 'rupture' | 'cycle'
+      E: 6.0,
+      L: 0.40,
+      R: 70,
+      r: 10,
+      showTangent: true,
+      showMarkers: true,
+      showVoltages: true,
+      probeRatio: 1 / 6 // default probe at t = 1*tau (when tMax = 6*tau)
+    };
+
+    function computeRlDerived() {
+      const RT = rlState.R + rlState.r;
+      const tau = rlState.L / RT;
+      const I0 = rlState.E / RT;
+      const EmMax = 0.5 * rlState.L * I0 * I0;
+      const tMax = rlState.mode === 'cycle' ? 12 * tau : 6 * tau;
+      return { RT, tau, I0, EmMax, tMax };
+    }
+
+    function evalRlAt(t, d) {
+      if (rlState.mode === 'etablissement') {
+        const exp = Math.exp(-t / d.tau);
+        const i = d.I0 * (1 - exp);
+        const didt = (d.I0 / d.tau) * exp;
+        const uR = rlState.R * i;
+        const uL = rlState.E - uR;
+        const Em = 0.5 * rlState.L * i * i;
+        return { i, didt, uR, uL, Em, phase: 'etab' };
+      } else if (rlState.mode === 'rupture') {
+        const exp = Math.exp(-t / d.tau);
+        const i = d.I0 * exp;
+        const didt = -(d.I0 / d.tau) * exp;
+        const uR = rlState.R * i;
+        const uL = -uR;
+        const Em = 0.5 * rlState.L * i * i;
+        return { i, didt, uR, uL, Em, phase: 'rupt' };
+      } else {
+        const tHalf = 6 * d.tau;
+        if (t <= tHalf) {
+          const exp = Math.exp(-t / d.tau);
+          const i = d.I0 * (1 - exp);
+          const didt = (d.I0 / d.tau) * exp;
+          const uR = rlState.R * i;
+          const uL = rlState.E - uR;
+          const Em = 0.5 * rlState.L * i * i;
+          return { i, didt, uR, uL, Em, phase: 'etab' };
+        } else {
+          const dt = t - tHalf;
+          const iStart = d.I0 * (1 - Math.exp(-6));
+          const exp = Math.exp(-dt / d.tau);
+          const i = iStart * exp;
+          const didt = -(iStart / d.tau) * exp;
+          const uR = rlState.R * i;
+          const uL = -uR;
+          const Em = 0.5 * rlState.L * i * i;
+          return { i, didt, uR, uL, Em, phase: 'rupt' };
+        }
+      }
+    }
+
+    function renderRlCharts() {
+      const d = computeRlDerived();
+
+      // Update KPIs
+      const kpiRt = document.getElementById('kpi-rt');
+      const kpiTau = document.getElementById('kpi-tau');
+      const kpi5Tau = document.getElementById('kpi-5tau');
+      const kpiI0 = document.getElementById('kpi-i0');
+      const kpiEm = document.getElementById('kpi-em');
+
+      if (kpiRt) kpiRt.textContent = `${d.RT.toFixed(0)} Ω`;
+      if (kpiTau) kpiTau.textContent = `${(d.tau * 1000).toFixed(2)} ms`;
+      if (kpi5Tau) kpi5Tau.textContent = `5τ = ${(5 * d.tau * 1000).toFixed(1)} ms (régime perm.)`;
+      if (kpiI0) kpiI0.textContent = `${(d.I0 * 1000).toFixed(1)} mA`;
+      if (kpiEm) kpiEm.textContent = `${(d.EmMax * 1000).toFixed(2)} mJ`;
+
+      const emBadge = document.getElementById('em-mode-badge');
+      if (emBadge) {
+        emBadge.textContent = rlState.mode === 'etablissement' ? `Établissement`
+          : rlState.mode === 'rupture' ? `Rupture` : `Cycle complet`;
+      }
+
+      const kNote = document.getElementById('rl-kirchhoff-note');
+      if (kNote) {
+        kNote.textContent = rlState.mode === 'etablissement'
+          ? `Loi des mailles : u_L(t) + u_R(t) = E (${rlState.E.toFixed(1)} V)`
+          : rlState.mode === 'rupture'
+            ? `Loi des mailles (E = 0) : u_L(t) + u_R(t) = 0 V`
+            : `Loi des mailles : E (0→6τ) puis 0 V (6τ→12τ)`;
+      }
+
+      drawCurrentChart(d);
+      drawVoltageChart(d);
+      drawEnergyChart(d);
+      updateProbeReadout(d);
+    }
+
+    function drawCurrentChart(d) {
+      const svg = document.getElementById('rl-chart-i');
+      if (!svg) return;
+
+      const W = 760, H = 280;
+      const padL = 64, padR = 26, padT = 22, padB = 38;
+      const pw = W - padL - padR;
+      const ph = H - padT - padB;
+      const yMax = d.I0 * 1.15;
+
+      function xOf(t) { return padL + (t / d.tMax) * pw; }
+      function yOf(i) { return padT + ph - (i / yMax) * ph; }
+
+      let html = ``;
+
+      // Gridlines (4 horizontal + tau vertical steps)
+      const nTau = rlState.mode === 'cycle' ? 12 : 6;
+      for (let k = 0; k <= nTau; k++) {
+        const tx = xOf(k * d.tau);
+        html += `<line x1="${tx.toFixed(1)}" y1="${padT}" x2="${tx.toFixed(1)}" y2="${padT + ph}" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2 3" />`;
+        if (k % (nTau > 6 ? 2 : 1) === 0) {
+          const lbl = k === 0 ? `0` : `${k}τ`;
+          html += `<text x="${tx.toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">${lbl}</text>`;
+        }
+      }
+
+      // Asymptote I0
+      const yI0 = yOf(d.I0);
+      html += `<line x1="${padL}" y1="${yI0.toFixed(1)}" x2="${padL + pw}" y2="${yI0.toFixed(1)}" stroke="var(--data-context)" stroke-width="1.2" stroke-dasharray="5 4" />`;
+      html += `<text x="${padL - 8}" y="${(yI0 + 4).toFixed(1)}" text-anchor="end" fill="var(--primary)" font-family="var(--font-label)" font-size="11">I₀</text>`;
+      html += `<text x="${padL + pw}" y="${(yI0 - 6).toFixed(1)}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">${(d.I0 * 1000).toFixed(1)} mA</text>`;
+
+      // Axes
+      html += `<line x1="${padL}" y1="${padT + ph}" x2="${padL + pw}" y2="${padT + ph}" stroke="var(--on-surface)" stroke-width="1.2" />`;
+      html += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + ph}" stroke="var(--on-surface)" stroke-width="1.2" />`;
+      html += `<text x="${padL - 8}" y="${(padT + ph + 4).toFixed(1)}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">0</text>`;
+
+      // Curve i(t) + subtle area
+      const N = 160;
+      let pathD = ``;
+      let areaD = `M ${xOf(0).toFixed(1)} ${yOf(0).toFixed(1)}`;
+      for (let k = 0; k <= N; k++) {
+        const t = (k / N) * d.tMax;
+        const val = evalRlAt(t, d);
+        const px = xOf(t).toFixed(1);
+        const py = yOf(val.i).toFixed(1);
+        pathD += (k === 0 ? `M ` : ` L `) + `${px} ${py}`;
+        areaD += ` L ${px} ${py}`;
+      }
+      areaD += ` L ${xOf(d.tMax).toFixed(1)} ${yOf(0).toFixed(1)} Z`;
+
+      html += `<path d="${areaD}" fill="var(--brass-area)" />`;
+      html += `<path d="${pathD}" fill="none" stroke="var(--data-1)" stroke-width="3" stroke-linejoin="round" />`;
+
+      // Tangent at origin
+      if (rlState.showTangent) {
+        if (rlState.mode === 'etablissement' || rlState.mode === 'cycle') {
+          html += `<line x1="${xOf(0).toFixed(1)}" y1="${yOf(0).toFixed(1)}" x2="${xOf(d.tau).toFixed(1)}" y2="${yI0.toFixed(1)}" stroke="var(--tertiary)" stroke-width="1.6" stroke-dasharray="4 3" />`;
+          html += `<circle cx="${xOf(d.tau).toFixed(1)}" cy="${yI0.toFixed(1)}" r="4" fill="var(--tertiary)" />`;
+        }
+        if (rlState.mode === 'rupture') {
+          html += `<line x1="${xOf(0).toFixed(1)}" y1="${yI0.toFixed(1)}" x2="${xOf(d.tau).toFixed(1)}" y2="${yOf(0).toFixed(1)}" stroke="var(--tertiary)" stroke-width="1.6" stroke-dasharray="4 3" />`;
+          html += `<circle cx="${xOf(d.tau).toFixed(1)}" cy="${yOf(0).toFixed(1)}" r="4" fill="var(--tertiary)" />`;
+        }
+        if (rlState.mode === 'cycle') {
+          const t6 = 6 * d.tau;
+          const t7 = 7 * d.tau;
+          html += `<line x1="${xOf(t6).toFixed(1)}" y1="${yI0.toFixed(1)}" x2="${xOf(t7).toFixed(1)}" y2="${yOf(0).toFixed(1)}" stroke="var(--tertiary)" stroke-width="1.6" stroke-dasharray="4 3" />`;
+          html += `<circle cx="${xOf(t7).toFixed(1)}" cy="${yOf(0).toFixed(1)}" r="4" fill="var(--tertiary)" />`;
+        }
+      }
+
+      // Tau and 5tau markers
+      if (rlState.showMarkers) {
+        const tTau = d.tau;
+        const iTau = rlState.mode === 'rupture' ? d.I0 * Math.exp(-1) : d.I0 * (1 - Math.exp(-1));
+        const xTau = xOf(tTau);
+        const yTau = yOf(iTau);
+        const pctLabel = rlState.mode === 'rupture' ? `0.37 I₀` : `0.63 I₀`;
+
+        html += `<line x1="${padL}" y1="${yTau.toFixed(1)}" x2="${xTau.toFixed(1)}" y2="${yTau.toFixed(1)}" stroke="var(--tertiary)" stroke-width="1.2" stroke-dasharray="3 3" />`;
+        html += `<line x1="${xTau.toFixed(1)}" y1="${yTau.toFixed(1)}" x2="${xTau.toFixed(1)}" y2="${yOf(0).toFixed(1)}" stroke="var(--tertiary)" stroke-width="1.2" stroke-dasharray="3 3" />`;
+        html += `<circle cx="${xTau.toFixed(1)}" cy="${yTau.toFixed(1)}" r="4.5" fill="var(--data-1)" stroke="var(--background)" stroke-width="1.5" />`;
+        html += `<text x="${(xTau + 8).toFixed(1)}" y="${(yTau + 4).toFixed(1)}" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11">${pctLabel} (t = τ)</text>`;
+
+        const x5 = xOf(5 * d.tau);
+        html += `<line x1="${x5.toFixed(1)}" y1="${padT}" x2="${x5.toFixed(1)}" y2="${yOf(0).toFixed(1)}" stroke="var(--data-3)" stroke-width="1" stroke-dasharray="2 3" />`;
+        html += `<text x="${(x5 - 6).toFixed(1)}" y="${(padT + 14).toFixed(1)}" text-anchor="end" fill="var(--data-3)" font-family="var(--font-label)" font-size="10">Régime perm. (5τ)</text>`;
+      }
+
+      // Probe cursor
+      const tProbe = rlState.probeRatio * d.tMax;
+      const valP = evalRlAt(tProbe, d);
+      const xP = xOf(tProbe);
+      const yP = yOf(valP.i);
+      html += `<line x1="${xP.toFixed(1)}" y1="${padT}" x2="${xP.toFixed(1)}" y2="${yOf(0).toFixed(1)}" stroke="var(--on-surface)" stroke-width="1" opacity="0.55" />`;
+      html += `<circle cx="${xP.toFixed(1)}" cy="${yP.toFixed(1)}" r="5.5" fill="var(--on-surface)" stroke="var(--primary)" stroke-width="2" />`;
+
+      svg.innerHTML = html;
+    }
+
+    function drawVoltageChart(d) {
+      const wrap = document.getElementById('rl-voltages-wrap');
+      const svg = document.getElementById('rl-chart-u');
+      if (!wrap || !svg) return;
+
+      wrap.style.display = rlState.showVoltages ? 'block' : 'none';
+      if (!rlState.showVoltages) return;
+
+      const W = 760, H = 220;
+      const padL = 64, padR = 26, padT = 18, padB = 34;
+      const pw = W - padL - padR;
+      const ph = H - padT - padB;
+
+      const hasNeg = rlState.mode !== 'etablissement';
+      const uMax = rlState.E * 1.15;
+      const uMin = hasNeg ? -rlState.E * 1.15 : 0;
+
+      function xOf(t) { return padL + (t / d.tMax) * pw; }
+      function yOf(u) { return padT + ((uMax - u) / (uMax - uMin)) * ph; }
+
+      const yZero = yOf(0);
+      let html = ``;
+
+      // Grid
+      const nTau = rlState.mode === 'cycle' ? 12 : 6;
+      for (let k = 0; k <= nTau; k++) {
+        const tx = xOf(k * d.tau);
+        html += `<line x1="${tx.toFixed(1)}" y1="${padT}" x2="${tx.toFixed(1)}" y2="${padT + ph}" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2 3" />`;
+      }
+
+      // E and -E guidelines
+      const yE = yOf(rlState.E);
+      html += `<line x1="${padL}" y1="${yE.toFixed(1)}" x2="${padL + pw}" y2="${yE.toFixed(1)}" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />`;
+      html += `<text x="${padL - 8}" y="${(yE + 4).toFixed(1)}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">+E</text>`;
+
+      if (hasNeg) {
+        const yNegE = yOf(-rlState.E);
+        html += `<line x1="${padL}" y1="${yNegE.toFixed(1)}" x2="${padL + pw}" y2="${yNegE.toFixed(1)}" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />`;
+        html += `<text x="${padL - 8}" y="${(yNegE + 4).toFixed(1)}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">−E</text>`;
+      }
+
+      // Zero axis
+      html += `<line x1="${padL}" y1="${yZero.toFixed(1)}" x2="${padL + pw}" y2="${yZero.toFixed(1)}" stroke="var(--on-surface)" stroke-width="1.2" />`;
+      html += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + ph}" stroke="var(--on-surface)" stroke-width="1.2" />`;
+      html += `<text x="${padL - 8}" y="${(yZero + 4).toFixed(1)}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">0 V</text>`;
+
+      // Curves uL(t) and uR(t)
+      const N = 220;
+      let pathUL = ``;
+      let pathUR = ``;
+      for (let k = 0; k <= N; k++) {
+        const t = (k / N) * d.tMax;
+        const val = evalRlAt(t, d);
+        const px = xOf(t).toFixed(1);
+        const pyL = yOf(val.uL).toFixed(1);
+        const pyR = yOf(val.uR).toFixed(1);
+        pathUL += (k === 0 ? `M ` : ` L `) + `${px} ${pyL}`;
+        pathUR += (k === 0 ? `M ` : ` L `) + `${px} ${pyR}`;
+      }
+
+      html += `<path d="${pathUR}" fill="none" stroke="var(--data-3)" stroke-width="2" stroke-linejoin="round" />`;
+      html += `<path d="${pathUL}" fill="none" stroke="var(--data-2)" stroke-width="2.5" stroke-linejoin="round" />`;
+
+      // Direct end labels
+      const endVal = evalRlAt(d.tMax, d);
+      html += `<text x="${padL + pw - 4}" y="${(yOf(endVal.uL) - 7).toFixed(1)}" text-anchor="end" fill="var(--data-2)" font-family="var(--font-label)" font-size="11" font-weight="600">u_L</text>`;
+      html += `<text x="${padL + pw - 4}" y="${(yOf(endVal.uR) + 14).toFixed(1)}" text-anchor="end" fill="var(--data-3)" font-family="var(--font-label)" font-size="11" font-weight="600">u_R</text>`;
+
+      // Probe cursor
+      const tProbe = rlState.probeRatio * d.tMax;
+      const valP = evalRlAt(tProbe, d);
+      const xP = xOf(tProbe);
+      html += `<line x1="${xP.toFixed(1)}" y1="${padT}" x2="${xP.toFixed(1)}" y2="${padT + ph}" stroke="var(--on-surface)" stroke-width="1" opacity="0.55" />`;
+      html += `<circle cx="${xP.toFixed(1)}" cy="${yOf(valP.uL).toFixed(1)}" r="4.5" fill="var(--data-2)" stroke="var(--background)" stroke-width="1.5" />`;
+      html += `<circle cx="${xP.toFixed(1)}" cy="${yOf(valP.uR).toFixed(1)}" r="4.5" fill="var(--data-3)" stroke="var(--background)" stroke-width="1.5" />`;
+
+      svg.innerHTML = html;
+    }
+
+    function drawEnergyChart(d) {
+      const svg = document.getElementById('rl-chart-em');
+      if (!svg) return;
+
+      const W = 600, H = 220;
+      const padL = 62, padR = 22, padT = 20, padB = 34;
+      const pw = W - padL - padR;
+      const ph = H - padT - padB;
+      const emMaxPlot = Math.max(1e-9, d.EmMax * 1.15);
+
+      function xOf(t) { return padL + (t / d.tMax) * pw; }
+      function yOf(em) { return padT + ph - (em / emMaxPlot) * ph; }
+
+      let html = ``;
+      const nTau = rlState.mode === 'cycle' ? 12 : 6;
+      for (let k = 0; k <= nTau; k++) {
+        const tx = xOf(k * d.tau);
+        html += `<line x1="${tx.toFixed(1)}" y1="${padT}" x2="${tx.toFixed(1)}" y2="${padT + ph}" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2 3" />`;
+        if (k % (nTau > 6 ? 2 : 1) === 0) {
+          html += `<text x="${tx.toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">${k === 0 ? `0` : `${k}τ`}</text>`;
+        }
+      }
+
+      const yMaxLine = yOf(d.EmMax);
+      html += `<line x1="${padL}" y1="${yMaxLine.toFixed(1)}" x2="${padL + pw}" y2="${yMaxLine.toFixed(1)}" stroke="var(--data-context)" stroke-width="1.2" stroke-dasharray="5 4" />`;
+      html += `<text x="${padL - 8}" y="${(yMaxLine + 4).toFixed(1)}" text-anchor="end" fill="var(--primary)" font-family="var(--font-label)" font-size="10">E_max</text>`;
+
+      html += `<line x1="${padL}" y1="${yOf(0).toFixed(1)}" x2="${padL + pw}" y2="${yOf(0).toFixed(1)}" stroke="var(--on-surface)" stroke-width="1.2" />`;
+      html += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${yOf(0).toFixed(1)}" stroke="var(--on-surface)" stroke-width="1.2" />`;
+
+      const N = 150;
+      let pathD = ``;
+      let areaD = `M ${xOf(0).toFixed(1)} ${yOf(0).toFixed(1)}`;
+      for (let k = 0; k <= N; k++) {
+        const t = (k / N) * d.tMax;
+        const val = evalRlAt(t, d);
+        const px = xOf(t).toFixed(1);
+        const py = yOf(val.Em).toFixed(1);
+        pathD += (k === 0 ? `M ` : ` L `) + `${px} ${py}`;
+        areaD += ` L ${px} ${py}`;
+      }
+      areaD += ` L ${xOf(d.tMax).toFixed(1)} ${yOf(0).toFixed(1)} Z`;
+
+      html += `<path d="${areaD}" fill="var(--brass-area)" />`;
+      html += `<path d="${pathD}" fill="none" stroke="var(--data-1)" stroke-width="2.5" stroke-linejoin="round" />`;
+
+      const tProbe = rlState.probeRatio * d.tMax;
+      const valP = evalRlAt(tProbe, d);
+      const xP = xOf(tProbe);
+      const yP = yOf(valP.Em);
+      html += `<line x1="${xP.toFixed(1)}" y1="${padT}" x2="${xP.toFixed(1)}" y2="${yOf(0).toFixed(1)}" stroke="var(--on-surface)" stroke-width="1" opacity="0.55" />`;
+      html += `<circle cx="${xP.toFixed(1)}" cy="${yP.toFixed(1)}" r="5" fill="var(--primary)" stroke="var(--background)" stroke-width="1.5" />`;
+
+      svg.innerHTML = html;
+    }
+
+    function updateProbeReadout(d) {
+      const tProbe = rlState.probeRatio * d.tMax;
+      const val = evalRlAt(tProbe, d);
+      const tauRatio = tProbe / d.tau;
+
+      const pT = document.getElementById('probe-t');
+      const pI = document.getElementById('probe-i');
+      const pDidt = document.getElementById('probe-didt');
+      const pUl = document.getElementById('probe-ul');
+      const pUr = document.getElementById('probe-ur');
+      const emT = document.getElementById('em-readout-t');
+      const emVal = document.getElementById('em-readout-val');
+
+      if (pT) pT.textContent = `t = ${(tProbe * 1000).toFixed(2)} ms (= ${tauRatio.toFixed(2)} τ)`;
+      if (pI) pI.textContent = `i = ${(val.i * 1000).toFixed(1)} mA`;
+      if (pDidt) pDidt.textContent = `di/dt = ${val.didt >= 0 ? `+` : ``}${val.didt.toFixed(2)} A/s`;
+      if (pUl) pUl.textContent = `u_L = ${val.uL >= 0 ? `+` : ``}${val.uL.toFixed(2)} V`;
+      if (pUr) pUr.textContent = `u_R = +${val.uR.toFixed(2)} V`;
+
+      const emPct = d.EmMax > 0 ? (val.Em / d.EmMax) * 100 : 0;
+      if (emT) emT.textContent = `À t = ${tauRatio.toFixed(2)} τ :`;
+      if (emVal) emVal.textContent = `E_m = ${(val.Em * 1000).toFixed(2)} mJ (${emPct.toFixed(1)} % de E_m,max)`;
+    }
+
+    function setRlMode(mode) {
+      rlState.mode = mode;
+      const bE = document.getElementById('mode-etab');
+      const bR = document.getElementById('mode-rupt');
+      const bC = document.getElementById('mode-cycl');
+      if (bE) bE.classList.toggle('is-active', mode === 'etablissement');
+      if (bR) bR.classList.toggle('is-active', mode === 'rupture');
+      if (bC) bC.classList.toggle('is-active', mode === 'cycle');
+      rlState.probeRatio = mode === 'cycle' ? 1 / 12 : 1 / 6;
+      renderRlCharts();
+    }
+
+    function updateRlParam(key, rawValue) {
+      const val = parseFloat(rawValue);
+      if (Number.isNaN(val)) return;
+      rlState[key] = val;
+
+      const labelId = `val-${key}`;
+      const el = document.getElementById(labelId);
+      if (el) {
+        if (key === 'E') el.textContent = `${val.toFixed(1)} V`;
+        else if (key === 'L') el.textContent = `${val.toFixed(2)} H`;
+        else el.textContent = `${val.toFixed(0)} Ω`;
+      }
+      renderRlCharts();
+    }
+
+    function toggleRlOption(opt, checked) {
+      if (opt === 'tangent') rlState.showTangent = checked;
+      else if (opt === 'markers') rlState.showMarkers = checked;
+      else if (opt === 'voltages') rlState.showVoltages = checked;
+      renderRlCharts();
+    }
+
+    function attachScrubInteraction(svgId, padL, padR, totalW) {
+      const svg = document.getElementById(svgId);
+      if (!svg) return;
+      let scrubbing = false;
+
+      function updateFromEvent(ev) {
+        const pt = getSvgPoint(svg, ev.clientX, ev.clientY);
+        const ratio = (pt.x - padL) / (totalW - padL - padR);
+        rlState.probeRatio = Math.max(0, Math.min(1, ratio));
+        renderRlCharts();
+      }
+
+      svg.addEventListener('pointerdown', function (ev) {
+        scrubbing = true;
+        updateFromEvent(ev);
+      });
+      window.addEventListener('pointermove', function (ev) {
+        if (!scrubbing) return;
+        updateFromEvent(ev);
+      });
+      window.addEventListener('pointerup', function () {
+        scrubbing = false;
+      });
+    }
+
+    /* ================================================================
+       REVEAL OBSERVER & INITIALISATION
+       ================================================================ */
+    function initScrollReveals() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      els.forEach(function (el) { obs.observe(el); });
+    }
+
+    function initAllSimulations() {
+      initLenzEvents();
+      renderLenzScene();
+      renderLampsScene();
+      attachScrubInteraction('rl-chart-i', 64, 26, 760);
+      attachScrubInteraction('rl-chart-u', 64, 26, 760);
+      attachScrubInteraction('rl-chart-em', 62, 22, 600);
+      renderRlCharts();
+      initScrollReveals();
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+      }
+      initAllSimulations();
+    });
+  </script>
+  <script>
+  (function () {
+
+    const TOPIC_META = {
+      induction: { label: `Induction & Lenz` },
+      auto: { label: `Auto-induction & u_L` },
+      rl: { label: `Établissement & Rupture` },
+      energy: { label: `Constante τ & Énergie` }
+    };
+
+    const SVGS = {
+      inducteur_induit: `
+        <svg class="physics-svg" viewBox="0 0 520 190" role="img" aria-label="Schéma d'un aimant mobile devant une bobine reliée à un galvanomètre">
+          <!-- Aimant (Inducteur) -->
+          <rect x="34" y="68" width="65" height="36" rx="2" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"/>
+          <rect x="99" y="68" width="65" height="36" rx="2" fill="var(--brass-tint)" stroke="var(--data-1)" stroke-width="1.5"/>
+          <text x="66" y="92" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600">S</text>
+          <text x="131" y="92" text-anchor="middle" fill="var(--data-1)" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600">N</text>
+          <text x="99" y="42" text-anchor="middle" fill="var(--data-1)" font-family="JetBrains Mono, monospace" font-size="11">INDUCTEUR</text>
+          <!-- Vecteur vitesse -->
+          <line x1="172" y1="86" x2="216" y2="86" stroke="var(--data-2)" stroke-width="2"/>
+          <polygon points="216,81 226,86 216,91" fill="var(--data-2)"/>
+          <text x="196" y="74" text-anchor="middle" fill="var(--data-2)" font-family="JetBrains Mono, monospace" font-size="12">v</text>
+
+          <!-- Bobine (Induit) -->
+          <rect x="246" y="58" width="110" height="56" rx="6" fill="none" stroke="var(--outline)" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <path d="M 258 58 C 266 58, 266 114, 258 114 C 250 114, 250 58, 258 58
+                   M 278 58 C 286 58, 286 114, 278 114 C 270 114, 270 58, 278 58
+                   M 298 58 C 306 58, 306 114, 298 114 C 290 114, 290 58, 298 58
+                   M 318 58 C 326 58, 326 114, 318 114 C 310 114, 310 58, 318 58
+                   M 338 58 C 346 58, 346 114, 338 114 C 330 114, 330 58, 338 58"
+                fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="301" y="42" text-anchor="middle" fill="var(--data-2)" font-family="JetBrains Mono, monospace" font-size="11">INDUIT (circuit fermé)</text>
+
+          <!-- Fils vers galvanomètre -->
+          <polyline points="258,114 258,150 400,150" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.6"/>
+          <polyline points="338,114 338,136 446,136 446,112" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.6"/>
+          <line x1="400" y1="150" x2="400" y2="112" stroke="var(--on-surface-variant)" stroke-width="1.6"/>
+
+          <!-- Galvanomètre -->
+          <circle cx="423" cy="86" r="27" fill="var(--surface-container)" stroke="var(--data-3)" stroke-width="2"/>
+          <text x="423" y="103" text-anchor="middle" fill="var(--data-3)" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">G</text>
+          <line x1="423" y1="86" x2="436" y2="68" stroke="var(--data-1)" stroke-width="2"/>
+          <circle cx="423" cy="86" r="2.5" fill="var(--on-surface)"/>
+          <text x="423" y="42" text-anchor="middle" fill="var(--data-3)" font-family="JetBrains Mono, monospace" font-size="11">COURANT INDUIT i</text>
+        </svg>
+      `,
+      lenz_poles: `
+        <svg class="physics-svg" viewBox="0 0 520 185" role="img" aria-label="Application de la loi de Lenz lors de l'approche et de l'éloignement d'un pôle Nord">
+          <!-- Cas 1 : Approche -->
+          <text x="125" y="22" text-anchor="middle" fill="var(--data-1)" font-family="JetBrains Mono, monospace" font-size="11">CAS 1 · APPROCHE DU PÔLE N</text>
+          <rect x="20" y="54" width="46" height="32" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.4"/>
+          <rect x="66" y="54" width="46" height="32" fill="var(--brass-tint)" stroke="var(--data-1)" stroke-width="1.4"/>
+          <text x="43" y="75" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="13">S</text>
+          <text x="89" y="75" text-anchor="middle" fill="var(--data-1)" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">N</text>
+          <line x1="118" y1="70" x2="146" y2="70" stroke="var(--data-2)" stroke-width="2"/>
+          <polygon points="146,66 154,70 146,74" fill="var(--data-2)"/>
+          <text x="134" y="60" text-anchor="middle" fill="var(--data-2)" font-family="JetBrains Mono, monospace" font-size="11">v</text>
+
+          <rect x="165" y="46" width="66" height="48" rx="4" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="1.6"/>
+          <text x="180" y="76" text-anchor="middle" fill="var(--data-4)" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700">N</text>
+          <text x="215" y="76" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="13">S</text>
+          <text x="125" y="122" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Face en regard : polarité N</text>
+          <text x="125" y="142" text-anchor="middle" fill="var(--data-4)" font-family="JetBrains Mono, monospace" font-size="11">→ RÉPULSION (freine l'approche)</text>
+
+          <line x1="260" y1="16" x2="260" y2="168" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+
+          <!-- Cas 2 : Éloignement -->
+          <text x="392" y="22" text-anchor="middle" fill="var(--data-2)" font-family="JetBrains Mono, monospace" font-size="11">CAS 2 · ÉLOIGNEMENT DU PÔLE N</text>
+          <rect x="284" y="54" width="46" height="32" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.4"/>
+          <rect x="330" y="54" width="46" height="32" fill="var(--brass-tint)" stroke="var(--data-1)" stroke-width="1.4"/>
+          <text x="307" y="75" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="13">S</text>
+          <text x="353" y="75" text-anchor="middle" fill="var(--data-1)" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">N</text>
+          <line x1="322" y1="40" x2="294" y2="40" stroke="var(--data-2)" stroke-width="2"/>
+          <polygon points="294,36 286,40 294,44" fill="var(--data-2)"/>
+          <text x="306" y="34" text-anchor="middle" fill="var(--data-2)" font-family="JetBrains Mono, monospace" font-size="11">v</text>
+
+          <rect x="422" y="46" width="66" height="48" rx="4" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="1.6"/>
+          <text x="437" y="76" text-anchor="middle" fill="var(--data-3)" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700">S</text>
+          <text x="472" y="76" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="13">N</text>
+          <text x="392" y="122" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Face en regard : polarité S</text>
+          <text x="392" y="142" text-anchor="middle" fill="var(--data-3)" font-family="JetBrains Mono, monospace" font-size="11">→ ATTRACTION (freine l'éloignement)</text>
+        </svg>
+      `,
+      circuit_rl: `
+        <svg class="physics-svg" viewBox="0 0 520 200" role="img" aria-label="Schéma du circuit série dipôle RL alimenté par un générateur idéal de tension E">
+          <!-- Boucle -->
+          <polyline points="85,155 85,45 160,45" fill="none" stroke="var(--on-surface)" stroke-width="1.8"/>
+          <line x1="205" y1="45" x2="265" y2="45" fill="none" stroke="var(--on-surface)" stroke-width="1.8"/>
+          <line x1="345" y1="45" x2="435" y2="45" fill="none" stroke="var(--on-surface)" stroke-width="1.8"/>
+          <line x1="435" y1="45" x2="435" y2="75" fill="none" stroke="var(--on-surface)" stroke-width="1.8"/>
+          <line x1="435" y1="135" x2="435" y2="155" fill="none" stroke="var(--on-surface)" stroke-width="1.8"/>
+          <line x1="435" y1="155" x2="85" y2="155" fill="none" stroke="var(--on-surface)" stroke-width="1.8"/>
+
+          <!-- Générateur idéal E -->
+          <circle cx="85" cy="100" r="22" fill="var(--surface-container)" stroke="var(--data-1)" stroke-width="1.8"/>
+          <line x1="63" y1="100" x2="107" y2="100" stroke="var(--data-1)" stroke-width="1.6"/>
+          <text x="50" y="105" text-anchor="end" fill="var(--data-1)" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600">E</text>
+          <!-- Flèche tension E -->
+          <line x1="118" y1="124" x2="118" y2="78" stroke="var(--data-1)" stroke-width="1.6"/>
+          <polygon points="114,78 118,70 122,78" fill="var(--data-1)"/>
+
+          <!-- Interrupteur K -->
+          <circle cx="160" cy="45" r="3" fill="var(--on-surface)"/>
+          <circle cx="205" cy="45" r="3" fill="var(--on-surface)"/>
+          <line x1="160" y1="45" x2="202" y2="30" stroke="var(--tertiary)" stroke-width="2"/>
+          <text x="182" y="24" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="12">K</text>
+
+          <!-- Flèche courant i -->
+          <polygon points="236,41 246,45 236,49" fill="var(--data-3)"/>
+          <text x="241" y="34" text-anchor="middle" fill="var(--data-3)" font-family="JetBrains Mono, monospace" font-size="12">i(t)</text>
+
+          <!-- Résistor R -->
+          <rect x="265" y="33" width="80" height="24" rx="2" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="1.8"/>
+          <text x="305" y="49" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="13">R</text>
+          <!-- Flèche u_R (convention récepteur) -->
+          <line x1="342" y1="74" x2="268" y2="74" stroke="var(--data-2)" stroke-width="1.6"/>
+          <polygon points="268,70 260,74 268,78" fill="var(--data-2)"/>
+          <text x="305" y="92" text-anchor="middle" fill="var(--data-2)" font-family="JetBrains Mono, monospace" font-size="12">u_R = R·i</text>
+
+          <!-- Bobine (L, r) -->
+          <path d="M 435 75 C 450 75, 450 90, 435 90 C 450 90, 450 105, 435 105 C 450 105, 450 120, 435 120 C 450 120, 450 135, 435 135"
+                fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <text x="468" y="109" text-anchor="start" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="13">(L, r)</text>
+          <!-- Flèche u_L (convention récepteur : remonte) -->
+          <line x1="406" y1="135" x2="406" y2="75" stroke="var(--data-1)" stroke-width="1.6"/>
+          <polygon points="402,75 406,67 410,75" fill="var(--data-1)"/>
+          <text x="394" y="109" text-anchor="end" fill="var(--data-1)" font-family="JetBrains Mono, monospace" font-size="12">u_L</text>
+
+          <!-- Loi des mailles -->
+          <text x="260" y="182" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="11.5">Loi des mailles : u_L(t) + u_R(t) = E</text>
+        </svg>
+      `,
+      tau_etablissement: `
+        <svg class="physics-svg" viewBox="0 0 520 220" role="img" aria-label="Courbe d'établissement du courant i(t) avec détermination graphique de la constante de temps tau">
+          <!-- Grille -->
+          <line x1="60" y1="30" x2="60" y2="175" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+          <line x1="60" y1="175" x2="480" y2="175" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+          <polygon points="56,32 60,22 64,32" fill="var(--on-surface-variant)"/>
+          <polygon points="478,171 488,175 478,179" fill="var(--on-surface-variant)"/>
+          <text x="48" y="28" text-anchor="end" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="12">i(t)</text>
+          <text x="492" y="180" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="12">t</text>
+
+          <!-- Asymptote I_0 -->
+          <line x1="60" y1="45" x2="465" y2="45" stroke="var(--data-2)" stroke-width="1.3" stroke-dasharray="5 4"/>
+          <text x="52" y="49" text-anchor="end" fill="var(--data-2)" font-family="JetBrains Mono, monospace" font-size="12">I₀</text>
+
+          <!-- 0,63 I_0 -->
+          <line x1="60" y1="93" x2="140" y2="93" stroke="var(--data-3)" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <text x="52" y="97" text-anchor="end" fill="var(--data-3)" font-family="JetBrains Mono, monospace" font-size="11">0,63·I₀</text>
+
+          <!-- Tangente à l'origine coupant I_0 à t = tau (x = 140) -->
+          <line x1="60" y1="175" x2="140" y2="45" stroke="var(--data-4)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <line x1="140" y1="45" x2="140" y2="175" stroke="var(--data-3)" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <text x="140" y="193" text-anchor="middle" fill="var(--data-3)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">τ</text>
+
+          <!-- Repère 5*tau (x = 460) -->
+          <line x1="460" y1="46" x2="460" y2="175" stroke="var(--outline)" stroke-width="1" stroke-dasharray="3 3"/>
+          <text x="460" y="193" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="11">5τ</text>
+
+          <!-- Courbe i(t) = I0 * (1 - exp(-t/tau)), tau=80px -->
+          <path d="M 60 175 C 90 126, 115 104, 140 93 C 185 73, 240 53, 300 48 C 360 45.8, 410 45.4, 465 45.2"
+                fill="none" stroke="var(--data-1)" stroke-width="2.6"/>
+
+          <!-- Points remarquables -->
+          <circle cx="140" cy="45" r="4" fill="var(--data-4)"/>
+          <circle cx="140" cy="93" r="4.5" fill="var(--data-3)"/>
+
+          <!-- Légendes -->
+          <text x="230" y="128" fill="var(--data-1)" font-family="JetBrains Mono, monospace" font-size="11">Régime transitoire (0 → 5τ)</text>
+          <text x="380" y="36" text-anchor="middle" fill="var(--data-2)" font-family="JetBrains Mono, monospace" font-size="11">Régime permanent</text>
+        </svg>
+      `,
+      rupture_courbe: `
+        <svg class="physics-svg" viewBox="0 0 520 215" role="img" aria-label="Courbe de rupture du courant i(t) décroissant exponentiellement vers zéro">
+          <!-- Axes -->
+          <line x1="60" y1="25" x2="60" y2="170" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+          <line x1="60" y1="170" x2="480" y2="170" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+          <polygon points="56,27 60,17 64,27" fill="var(--on-surface-variant)"/>
+          <polygon points="478,166 488,170 478,174" fill="var(--on-surface-variant)"/>
+          <text x="48" y="24" text-anchor="end" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="12">i(t)</text>
+          <text x="492" y="175" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="12">t</text>
+
+          <!-- Valeur initiale I_0 (y=40) -->
+          <text x="52" y="44" text-anchor="end" fill="var(--data-2)" font-family="JetBrains Mono, monospace" font-size="12">I₀</text>
+
+          <!-- 0,37 I_0 (y = 170 - 0.37*130 = 122) -->
+          <line x1="60" y1="122" x2="140" y2="122" stroke="var(--data-3)" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <text x="52" y="126" text-anchor="end" fill="var(--data-3)" font-family="JetBrains Mono, monospace" font-size="11">0,37·I₀</text>
+
+          <!-- Tangente à l'origine (60,40) -> (140,170) -->
+          <line x1="60" y1="40" x2="140" y2="170" stroke="var(--data-4)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <line x1="140" y1="122" x2="140" y2="170" stroke="var(--data-3)" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <text x="140" y="188" text-anchor="middle" fill="var(--data-3)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">τ</text>
+
+          <!-- 5*tau -->
+          <text x="460" y="188" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="11">5τ</text>
+
+          <!-- Courbe i(t) = I0 * exp(-t/tau) -->
+          <path d="M 60 40 C 86 82, 112 108, 140 122 C 188 145, 250 162, 320 167 C 380 169, 430 169.6, 465 169.8"
+                fill="none" stroke="var(--data-1)" stroke-width="2.6"/>
+
+          <circle cx="140" cy="170" r="4" fill="var(--data-4)"/>
+          <circle cx="140" cy="122" r="4.5" fill="var(--data-3)"/>
+
+          <text x="275" y="102" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="11">Continuité : i(0⁺) = I₀</text>
+          <text x="275" y="120" fill="var(--data-1)" font-family="JetBrains Mono, monospace" font-size="11">La bobine restitue E_m</text>
+        </svg>
+      `,
+      tensions_rl: `
+        <svg class="physics-svg" viewBox="0 0 520 215" role="img" aria-label="Évolution de u_L(t) et u_R(t) lors de l'établissement du courant pour une bobine réelle (L, r)">
+          <!-- Axes -->
+          <line x1="60" y1="25" x2="60" y2="170" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+          <line x1="60" y1="170" x2="480" y2="170" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+          <text x="52" y="42" text-anchor="end" fill="var(--data-1)" font-family="JetBrains Mono, monospace" font-size="12">E</text>
+          <line x1="60" y1="38" x2="465" y2="38" stroke="var(--outline)" stroke-width="1" stroke-dasharray="4 4"/>
+
+          <!-- Niveau r*I0 (y = 145) -->
+          <line x1="60" y1="145" x2="465" y2="145" stroke="var(--data-1)" stroke-width="1" stroke-dasharray="3 3"/>
+          <text x="52" y="149" text-anchor="end" fill="var(--data-1)" font-family="JetBrains Mono, monospace" font-size="11">r·I₀</text>
+
+          <!-- Niveau R*I0 (y = 63) -->
+          <line x1="60" y1="63" x2="465" y2="63" stroke="var(--data-2)" stroke-width="1" stroke-dasharray="3 3"/>
+          <text x="52" y="67" text-anchor="end" fill="var(--data-2)" font-family="JetBrains Mono, monospace" font-size="11">R·I₀</text>
+
+          <!-- u_L(t) de E (38) vers r*I0 (145) -->
+          <path d="M 60 38 C 95 92, 130 120, 175 134 C 235 142, 320 144.5, 465 145"
+                fill="none" stroke="var(--data-1)" stroke-width="2.4"/>
+          <text x="355" y="136" fill="var(--data-1)" font-family="JetBrains Mono, monospace" font-size="11.5">u_L(t)</text>
+
+          <!-- u_R(t) de 0 (170) vers R*I0 (63) -->
+          <path d="M 60 170 C 95 116, 130 88, 175 74 C 235 66, 320 63.5, 465 63"
+                fill="none" stroke="var(--data-2)" stroke-width="2.4"/>
+          <text x="355" y="80" fill="var(--data-2)" font-family="JetBrains Mono, monospace" font-size="11.5">u_R(t)</text>
+
+          <text x="492" y="175" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="12">t</text>
+          <text x="265" y="196" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="11">À tout instant : u_L(t) + u_R(t) = E</text>
+        </svg>
+      `
+    };
+
+    const FLASHCARDS = [
+      {
+        id: `c01`,
+        topic: `induction`,
+        shortTitle: `Inducteur et induit`,
+        question: `Dans le phénomène d'induction électromagnétique, quels sont les rôles respectifs de l'inducteur et de l'induit ?`,
+        subprompt: `Appuyez-vous sur l'expérience de déplacement d'un aimant devant une bobine fermée.`,
+        hint: `Pensez à qui crée le champ magnétique variable et où apparaît le courant transitoire.`,
+        answerHtml: `
+          <ul>
+            <li><strong>L'inducteur</strong> est le dispositif qui crée un champ magnétique variable au voisinage du circuit (par exemple : un aimant en mouvement ou un autre circuit parcouru par un courant d'intensité variable).</li>
+            <li><strong>L'induit</strong> est le circuit fermé (une bobine reliée à un galvanomètre ou un oscilloscope) dans lequel prend naissance le <strong>courant induit</strong>.</li>
+            <li>Le courant induit est <em>transitoire</em> : il cesse dès que le mouvement relatif (ou la variation du champ magnétique) s'arrête.</li>
+          </ul>
+        `,
+        formula: ``,
+        svgKey: `inducteur_induit`,
+        svgCaption: `Mise en évidence expérimentale : aimant mobile (inducteur) et bobine fermée (induit).`,
+        tip: `Pour qu'il y ait courant induit, deux conditions sont indispensables : un circuit induit fermé et une variation temporelle du champ magnétique vu par la bobine.`
+      },
+      {
+        id: `c02`,
+        topic: `induction`,
+        shortTitle: `Énoncé de la loi de Lenz`,
+        question: `Énoncer la loi de Lenz et préciser pourquoi on l'appelle aussi « loi de modération ».`,
+        subprompt: `Indiquez ce qui détermine le sens du courant induit dans un circuit fermé.`,
+        hint: `Le courant induit produit ses propres effets magnétiques pour contrer la cause qui le fait naître.`,
+        answerHtml: `
+          <p><strong>Énoncé de la loi de Lenz :</strong></p>
+          <p>« Le courant induit a un sens tel que, par ses effets magnétiques, il s'oppose à la cause qui lui donne naissance. »</p>
+          <p>On la qualifie de <strong>loi de modération</strong> car le phénomène d'induction modère (freine) toujours la perturbation extérieure (mouvement de l'aimant ou variation de l'intensité du courant) qui en est l'origine.</p>
+        `,
+        formula: ``,
+        svgKey: ``,
+        svgCaption: ``,
+        tip: `Au Bac, citez l'énoncé exact avec les termes « par ses effets magnétiques » et « s'oppose à la cause qui lui donne naissance ».`
+      },
+      {
+        id: `c03`,
+        topic: `induction`,
+        shortTitle: `Application de Lenz (N / S)`,
+        question: `Comment prévoir la polarité de la face d'une bobine fermée lorsqu'on approche puis qu'on éloigne le pôle Nord d'un aimant ?`,
+        subprompt: `Déduisez la nature de la force magnétique exercée sur l'aimant dans les deux cas.`,
+        hint: `Approche → il faut repousser l'aimant. Éloignement → il faut le retenir.`,
+        answerHtml: `
+          <ul>
+            <li><strong>Lors de l'approche du pôle Nord :</strong> le courant induit crée sur la face de la bobine en regard une <strong>polarité Nord (N)</strong>. Il en résulte une force magnétique <em>répulsive</em> qui s'oppose à l'approche de l'aimant.</li>
+            <li><strong>Lors de l'éloignement du pôle Nord :</strong> la face en regard développe une <strong>polarité Sud (S)</strong>. Il en résulte une force magnétique <em>attractive</em> qui s'oppose à l'éloignement de l'aimant.</li>
+          </ul>
+        `,
+        formula: ``,
+        svgKey: `lenz_poles`,
+        svgCaption: `Polarités induites face au pôle Nord mobile selon la loi de Lenz.`,
+        tip: `Pour trouver le sens du courant induit à partir de la polarité de la face : regardez la face de la bobine ; un « N » a des flèches antihoraires et un « S » a des flèches horaires.`
+      },
+      {
+        id: `c04`,
+        topic: `auto`,
+        shortTitle: `Phénomène d'auto-induction`,
+        question: `Qu'est-ce que l'auto-induction et quel rôle particulier la bobine joue-t-elle dans ce phénomène ?`,
+        subprompt: `Précisez la condition nécessaire à l'apparition de ce phénomène dans un circuit.`,
+        hint: `Contrairement à l'aimant + bobine, un seul circuit suffit ici.`,
+        answerHtml: `
+          <p><strong>L'auto-induction</strong> est le phénomène d'induction électromagnétique produit dans un circuit par les <strong>variations de l'intensité $i(t)$ du courant qui le traverse lui-même</strong>.</p>
+          <p>Dans ce phénomène, la bobine joue simultanément le double rôle :</p>
+          <ul>
+            <li>d'<strong>inducteur</strong> (elle crée son propre champ magnétique variable lorsque $i(t)$ varie) ;</li>
+            <li>d'<strong>induit</strong> (elle est le siège de la force électromotrice induite qui en résulte).</li>
+          </ul>
+        `,
+        formula: ``,
+        svgKey: ``,
+        svgCaption: ``,
+        tip: `En courant continu permanent ($\\frac{di}{dt} = 0$), l'auto-induction disparaît complètement.`
+      },
+      {
+        id: `c05`,
+        topic: `auto`,
+        shortTitle: `f.é.m. d'auto-induction & L`,
+        question: `Donner l'expression de la f.é.m. d'auto-induction $e$ et définir l'inductance propre $L$ d'une bobine.`,
+        subprompt: `Précisez l'unité de $L$ et la signification physique du signe « $-$ ».`,
+        hint: `La f.é.m. est proportionnelle à la dérivée temporelle de l'intensité du courant.`,
+        answerHtml: `
+          <p>Lorsque l'intensité $i(t)$ varie au cours du temps, il naît dans la bobine une f.é.m. d'auto-induction $e$ proportionnelle à l'opposé de la vitesse de variation du courant.</p>
+          <ul>
+            <li><strong>$L$</strong> est l'<strong>inductance propre</strong> (ou coefficient d'auto-induction) de la bobine, toujours positive ($L > 0$), exprimée en <strong>Henry ($\\text{H}$)</strong>.</li>
+            <li>Plus $L$ est grande, plus la bobine s'oppose efficacement aux variations rapides de l'intensité $i(t)$.</li>
+            <li>Le <strong>signe « $-$ »</strong> traduit la <em>loi de Lenz</em> : $e$ s'oppose à la variation $\\frac{di}{dt}$ qui lui donne naissance.</li>
+          </ul>
+        `,
+        formula: `$$e(t) = -L\\,\\frac{di}{dt}$$`,
+        svgKey: ``,
+        svgCaption: ``,
+        tip: `Vérifiez toujours les unités : avec $L$ en Henry ($\\text{H}$), $i$ en Ampères ($\\text{A}$) et $t$ en secondes ($\\text{s}$), $e$ est en Volts ($\\text{V}$).`
+      },
+      {
+        id: `c06`,
+        topic: `auto`,
+        shortTitle: `Tension u_L aux bornes d'une bobine`,
+        question: `Exprimer la tension $u_L(t)$ aux bornes d'une bobine réelle $(L, r)$ en convention récepteur, puis en régime permanent.`,
+        subprompt: `Distinguez le cas d'une bobine réelle $(r \\neq 0)$ de celui d'une bobine purement inductive $(r = 0)$.`,
+        hint: `En convention récepteur, $u_L = -e + r\\cdot i$.`,
+        answerHtml: `
+          <ul>
+            <li><strong>Bobine réelle $(L, r)$ en convention récepteur :</strong> elle combine l'effet inductif et sa résistance interne $r$.</li>
+            <li><strong>Bobine purement inductive ($r = 0$) :</strong> le terme résistif disparaît et $u_L(t) = L\\,\\frac{di}{dt}$.</li>
+            <li><strong>En régime permanent :</strong> $i = \\text{Cste} \\implies \\frac{di}{dt} = 0$, donc $u_L = r \\cdot i$. La bobine se comporte alors comme un conducteur ohmique de résistance $r$ (et comme un fil de résistance nulle si $r = 0$).</li>
+          </ul>
+        `,
+        formula: `$$u_L(t) = -e + r \\cdot i(t) = L\\,\\frac{di}{dt} + r \\cdot i(t)$$`,
+        svgKey: ``,
+        svgCaption: ``,
+        tip: `Si la flèche tension $u_L$ est en sens opposé à celle du courant $i$ (convention récepteur), le terme $L\\frac{di}{dt}$ est précédé du signe « $+$ ».`
+      },
+      {
+        id: `c07`,
+        topic: `rl`,
+        shortTitle: `Équation différentielle (établissement)`,
+        question: `Établir l'équation différentielle vérifiée par l'intensité $i(t)$ lors de l'établissement du courant dans un dipôle RL soumis à un échelon de tension $E$.`,
+        subprompt: `Le circuit série comporte un générateur idéal $E$, un conducteur ohmique $R$ et une bobine réelle $(L, r)$.`,
+        hint: `Appliquez la loi des mailles puis introduisez $R_T = R + r$ et $\\tau = \\frac{L}{R_T}$.`,
+        answerHtml: `
+          <p>En convention récepteur pour $R$ et $(L, r)$, la loi des mailles donne à tout instant $t \\ge 0$ :</p>
+          <p>$$u_L(t) + u_R(t) = E \\implies L\\,\\frac{di}{dt} + r\\cdot i + R\\cdot i = E$$</p>
+          <p>En posant la résistance totale du circuit <strong>$R_T = R + r$</strong> et la constante de temps <strong>$\\tau = \\frac{L}{R_T}$</strong>, on obtient la forme canonique de l'équation différentielle.</p>
+        `,
+        formula: `$$\\tau\\,\\frac{di}{dt} + i = \\frac{E}{R_T} \\qquad \\text{ou} \\qquad \\frac{di}{dt} + \\frac{1}{\\tau}\\,i = \\frac{E}{L}$$`,
+        svgKey: `circuit_rl`,
+        svgCaption: `Circuit série RL soumis à un échelon de tension E (fermeture de K à t = 0).`,
+        tip: `Piège fréquent : ne pas oublier la résistance interne $r$ de la bobine dans $R_T = R + r$ lorsque l'énoncé indique une bobine réelle.`
+      },
+      {
+        id: `c08`,
+        topic: `rl`,
+        shortTitle: `Solution i(t) à l'établissement`,
+        question: `Donner l'expression de la solution $i(t)$ lors de l'établissement du courant et décrire les deux régimes observables.`,
+        subprompt: `Précisez la valeur de $i(0)$ et la limite $I_0$ atteinte en régime permanent.`,
+        hint: `La solution exponentielle croît de $0$ vers $I_0 = \\frac{E}{R_T}$.`,
+        answerHtml: `
+          <ul>
+            <li><strong>À $t = 0$ :</strong> $i(0) = 0$ (continuité de l'intensité du courant assurée par l'auto-induction, le courant étant nul avant la fermeture de $K$).</li>
+            <li><strong>Régime transitoire ($0 \\le t \\lesssim 5\\tau$) :</strong> $i(t)$ croît de façon exponentielle vers sa valeur limite.</li>
+            <li><strong>Régime permanent ($t \\to \\infty$, pratiquement $t \\ge 5\\tau$) :</strong> $i(t) \\to I_0 = \\frac{E}{R_T}$.</li>
+          </ul>
+        `,
+        formula: `$$i(t) = I_0\\left(1 - e^{-t/\\tau}\\right) \\qquad \\text{avec} \\qquad I_0 = \\frac{E}{R_T} = \\frac{E}{R + r}$$`,
+        svgKey: ``,
+        svgCaption: ``,
+        tip: `Si on vous demande de vérifier qu'une expression est solution, dérivez $i(t)$ et remplacez $i$ et $\\frac{di}{dt}$ dans l'équation différentielle pour montrer l'égalité et vérifier $i(0)=0$.`
+      },
+      {
+        id: `c09`,
+        topic: `energy`,
+        shortTitle: `Constante de temps τ & graphique`,
+        question: `Définir la constante de temps $\\tau$ d'un dipôle RL et expliquer les deux méthodes graphiques pour la déterminer à l'établissement.`,
+        subprompt: `Indiquez l'unité de $\\tau$ et l'influence des paramètres $L$ et $R_T$.`,
+        hint: `Calculez $i(\\tau)$ et tracez la tangente à la courbe à $t = 0$.`,
+        answerHtml: `
+          <p>La constante de temps $\\tau = \\frac{L}{R_T}$ s'exprime en <strong>secondes ($\\text{s}$)</strong>. Elle caractérise la durée d'établissement (ou de rupture) du courant : plus $L$ est grande ou plus $R_T$ est faible, plus le régime permanent est long à atteindre.</p>
+          <ul>
+            <li><strong>Méthode 1 (tangente à l'origine) :</strong> $\\tau$ est l'abscisse du point d'intersection de la tangente à la courbe $i(t)$ à $t = 0$ avec l'asymptote horizontale $i = I_0$.</li>
+            <li><strong>Méthode 2 (à $63\\,\\%$) :</strong> $\\tau$ est la date pour laquelle $i(\\tau) = I_0(1 - e^{-1}) \\approx 0{,}63\\,I_0$ ($63\\,\\%$ de $I_0$).</li>
+          </ul>
+        `,
+        formula: `$$\\tau = \\frac{L}{R_T} \\qquad \\text{et} \\qquad i(\\tau) = 0{,}63\\,I_0$$`,
+        svgKey: `tau_etablissement`,
+        svgCaption: `Détermination graphique de τ par la tangente à l'origine et par l'ordonnée 0,63·I₀.`,
+        tip: `Pour vérifier l'homogénéité : $[L] = \\frac{[u]\\cdot[t]}{[i]}$ et $[R] = \\frac{[u]}{[i]}$, donc $\\left[\\frac{L}{R_T}\\right] = \\text{T}$ (une durée en secondes).`
+      },
+      {
+        id: `c10`,
+        topic: `rl`,
+        shortTitle: `Rupture du courant dans un dipôle RL`,
+        question: `Donner l'équation différentielle et la solution $i(t)$ lors de la rupture (extinction) du courant dans un dipôle RL.`,
+        subprompt: `Précisez comment déterminer $\\tau$ sur la courbe de décroissance et le rôle de la bobine.`,
+        hint: `Après coupure du générateur ($E = 0$), le courant initial vaut $I_0$.`,
+        answerHtml: `
+          <p>Après basculement permettant d'isoler le générateur ($E = 0$) tout en maintenant le dipôle RL fermé sur une maille résistive, le courant décroît exponentiellement sans s'annuler brutalement : la bobine restitue l'énergie emmagasinée.</p>
+          <ul>
+            <li><strong>À $t = 0$ :</strong> $i(0) = I_0$ (continuité de $i$).</li>
+            <li><strong>À $t = \\tau$ :</strong> $i(\\tau) = I_0 \\cdot e^{-1} \\approx 0{,}37\\,I_0$ (il reste $37\\,\\%$ de l'intensité initiale).</li>
+            <li><strong>Tangente à l'origine :</strong> elle coupe l'axe des temps ($i = 0$) à l'abscisse $t = \\tau$.</li>
+          </ul>
+        `,
+        formula: `$$\\tau\\,\\frac{di}{dt} + i = 0 \\qquad \\implies \\qquad i(t) = I_0\\,e^{-t/\\tau}$$`,
+        svgKey: `rupture_courbe`,
+        svgCaption: `Extinction du courant : décroissance exponentielle et repérage de τ à 0,37·I₀.`,
+        tip: `Si on ouvre brusquement un interrupteur dans l'air sans diode de roue libre ni résistance de boucle, $\\frac{di}{dt}$ devient très grand et provoque une surtension ($e$ élevée) créant une étincelle.`
+      },
+      {
+        id: `c11`,
+        topic: `rl`,
+        shortTitle: `Continuité de i(t) vs discontinuité de u_L`,
+        question: `Pourquoi l'intensité $i(t)$ est-elle toujours continue aux bornes d'une bobine alors que sa tension $u_L(t)$ peut subir une discontinuité ?`,
+        subprompt: `Comparez les valeurs à $t = 0^-$ et $t = 0^+$ lors de la fermeture de l'interrupteur $K$.`,
+        hint: `Une discontinuité de $i$ rendrait $\\frac{di}{dt}$ infini.`,
+        answerHtml: `
+          <ul>
+            <li><strong>Continuité de $i(t)$ :</strong> si $i(t)$ subissait une discontinuité, $\\frac{di}{dt}$ et la f.é.m. $e = -L\\frac{di}{dt}$ seraient infinies (et l'énergie $E_m = \\frac{1}{2}Li^2$ varierait brutalement), ce qui est physiquement impossible. Ainsi $i(0^+) = i(0^-)$.</li>
+            <li><strong>Discontinuité de $u_L(t)$ :</strong> à $t = 0^-$, le circuit est ouvert donc $u_L(0^-) = 0$. À $t = 0^+$ lors de l'établissement, $i(0^+) = 0 \\implies u_R(0^+) = 0$, et la loi des mailles impose $u_L(0^+) = E$. La tension $u_L$ saute donc de $0$ à $E$.</li>
+          </ul>
+        `,
+        formula: `$$i(0^+) = i(0^-) = 0 \\qquad \\text{mais} \\qquad u_L(0^+) = E \\neq u_L(0^-) = 0$$`,
+        svgKey: ``,
+        svgCaption: ``,
+        tip: `Pour déterminer la pente initiale $\\left(\\frac{di}{dt}\\right)_{t=0^+}$, utilisez $u_L(0^+) = L\\left(\\frac{di}{dt}\\right)_0 + r\\cdot 0 = E \\implies \\left(\\frac{di}{dt}\\right)_0 = \\frac{E}{L} = \\frac{I_0}{\\tau}$.`
+      },
+      {
+        id: `c12`,
+        topic: `energy`,
+        shortTitle: `Énergie magnétique emmagasinée`,
+        question: `Donner l'expression de l'énergie magnétique $E_m$ emmagasinée dans une bobine parcourue par un courant $i(t)$ et ses unités.`,
+        subprompt: `Quel est le lien entre cette énergie et la continuité de $i(t)$ ?`,
+        hint: `L'expression a une forme analogue à l'énergie cinétique $\\frac{1}{2}mv^2$.`,
+        answerHtml: `
+          <p>Une bobine d'inductance propre $L$ parcourue par un courant d'intensité $i(t)$ emmagasine de l'énergie sous forme magnétique :</p>
+          <ul>
+            <li><strong>$E_m$</strong> en <strong>Joules ($\\text{J}$)</strong> ;</li>
+            <li><strong>$L$</strong> en <strong>Henry ($\\text{H}$)</strong> ;</li>
+            <li><strong>$i$</strong> en <strong>Ampères ($\\text{A}$)</strong>.</li>
+          </ul>
+          <p>Comme l'énergie d'un système physique ne peut pas varier instantanément (sinon la puissance échangée serait infinie), $E_m(t)$ est continue, ce qui impose la <strong>continuité de $i(t)$</strong>.</p>
+        `,
+        formula: `$$E_m(t) = \\frac{1}{2}\\,L\\,i(t)^2 \\qquad \\text{et en régime permanent :} \\qquad E_{m,\\max} = \\frac{1}{2}\\,L\\,I_0^2$$`,
+        svgKey: ``,
+        svgCaption: ``,
+        tip: `Attention au carré sur l'intensité $i^2$ ! Si l'intensité $I_0$ double, l'énergie magnétique emmagasinée est multipliée par $4$.`
+      },
+      {
+        id: `c13`,
+        topic: `auto`,
+        shortTitle: `Bilan : t = 0⁺ vs régime permanent`,
+        question: `Comparer le comportement d'une bobine réelle $(L, r)$ à l'instant initial $t = 0^+$ de l'établissement du courant et en régime permanent.`,
+        subprompt: `Résumez les valeurs de $i$, $\\frac{di}{dt}$ et $u_L$ aux deux limites.`,
+        hint: `À $t = 0^+$, la bobine bloque le courant ; en régime permanent, seule sa résistance $r$ intervient.`,
+        answerHtml: `
+          <ul>
+            <li><strong>À $t = 0^+$ (juste après la fermeture de $K$) :</strong> $i(0^+) = 0$, mais $\\left(\\frac{di}{dt}\\right)_0 = \\frac{E}{L}$ est maximale. La bobine s'oppose fortement à l'installation du courant et toute la tension du générateur apparaît à ses bornes : $u_L(0^+) = E$.</li>
+            <li><strong>En régime permanent ($t \\gg \\tau$) :</strong> $i = I_0 = \\frac{E}{R+r}$ est constante, donc $\\frac{di}{dt} = 0$. La f.é.m. d'auto-induction est nulle ($e = 0$) et $u_L = r \\cdot I_0$. La bobine équivaut à un simple résistor de résistance $r$.</li>
+          </ul>
+        `,
+        formula: `$$u_L(0^+) = E \\qquad \\longrightarrow \\qquad u_{L,\\text{perm}} = r\\,I_0 = \\frac{r}{R+r}\\,E$$`,
+        svgKey: ``,
+        svgCaption: ``,
+        tip: `En travaux pratiques à l'oscilloscope, mesurer $u_{L,\\text{perm}}$ et $u_{R,\\text{perm}}$ permet de déterminer facilement $r$ grâce à $\\frac{u_{L,\\text{perm}}}{u_{R,\\text{perm}}} = \\frac{r}{R}$.`
+      },
+      {
+        id: `c14`,
+        topic: `rl`,
+        shortTitle: `Tensions u_L(t) et u_R(t)`,
+        question: `Donner les expressions temporelles de $u_R(t)$ et $u_L(t)$ lors de l'établissement du courant pour une bobine réelle $(L, r)$.`,
+        subprompt: `Comment vérifier que $u_L(t)$ et $u_R(t)$ respectent la loi des mailles à chaque instant ?`,
+        hint: `Utilisez $u_R(t) = R\\cdot i(t)$ et $u_L(t) = E - u_R(t)$.`,
+        answerHtml: `
+          <p>En multipliant $i(t) = I_0\\left(1 - e^{-t/\\tau}\\right)$ par $R$, on obtient $u_R(t)$, puis on déduit $u_L(t) = E - u_R(t)$ (avec $E = (R+r)I_0$) :</p>
+          <ul>
+            <li><strong>$u_R(t)$</strong> croît de $0$ à $R\\,I_0$ : c'est l'image fidèle de $i(t)$ (utile pour visualiser $i(t)$ à l'oscilloscope).</li>
+            <li><strong>$u_L(t)$</strong> décroît de $E$ à $r\\,I_0$ (ou de $E$ à $0$ si la bobine est purement inductive $r=0$).</li>
+          </ul>
+        `,
+        formula: `$$u_R(t) = R\\,I_0\\left(1 - e^{-t/\\tau}\\right) \\qquad ; \\qquad u_L(t) = r\\,I_0 + R\\,I_0\\,e^{-t/\\tau}$$`,
+        svgKey: `tensions_rl`,
+        svgCaption: `Évolution simultanée de u_L(t) et u_R(t) lors de l'établissement dans un dipôle RL réel.`,
+        tip: `Un oscilloscope mesure des tensions, jamais directement une intensité : on observe la tension $u_R(t) = R\\cdot i(t)$ aux bornes du conducteur ohmique pour étudier l'évolution de $i(t)$.`
+      }
+    ];
+
+    // Application state
+    const DEFAULT_STATE = {
+      mode: `study`,          // 'study' | 'quiz'
+      filter: `all`,          // 'all' | 'induction' | 'auto' | 'rl' | 'energy' | 'weak'
+      deckOrder: FLASHCARDS.map(function (c) { return c.id; }),
+      activeCardId: FLASHCARDS[0].id,
+      ratings: {},            // { [cardId]: 'mastered' | 'partial' | 'review' }
+      streak: 0
+    };
+
+    let appState = cloneDefaultState();
+    let isFlipped = false;
+    let hintVisible = false;
+
+    function cloneDefaultState() {
+      return {
+        mode: DEFAULT_STATE.mode,
+        filter: DEFAULT_STATE.filter,
+        deckOrder: DEFAULT_STATE.deckOrder.slice(),
+        activeCardId: DEFAULT_STATE.activeCardId,
+        ratings: {},
+        streak: 0
+      };
+    }
+
+    function getCardById(id) {
+      for (let i = 0; i < FLASHCARDS.length; i++) {
+        if (FLASHCARDS[i].id === id) return FLASHCARDS[i];
+      }
+      return null;
+    }
+
+    function getFilteredCards() {
+      const ordered = [];
+      for (let i = 0; i < appState.deckOrder.length; i++) {
+        const card = getCardById(appState.deckOrder[i]);
+        if (card) ordered.push(card);
+      }
+      // Ensure any missing cards are appended safely
+      for (let j = 0; j < FLASHCARDS.length; j++) {
+        if (ordered.indexOf(FLASHCARDS[j]) === -1) ordered.push(FLASHCARDS[j]);
+      }
+
+      if (appState.filter === `all`) return ordered;
+      if (appState.filter === `weak`) {
+        return ordered.filter(function (c) {
+          const r = appState.ratings[c.id];
+          return r === `review` || r === `partial`;
+        });
+      }
+      return ordered.filter(function (c) { return c.topic === appState.filter; });
+    }
+
+    function ensureActiveCardInFilter(filtered) {
+      if (!filtered.length) return -1;
+      for (let i = 0; i < filtered.length; i++) {
+        if (filtered[i].id === appState.activeCardId) return i;
+      }
+      appState.activeCardId = filtered[0].id;
+      return 0;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Non-fatal in preview environments
+        }
+      }
+    }
+
+    function renderMathOn(el) {
+      if (!el || typeof renderMathInElement !== `function`) return;
+      try {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: `$$`, right: `$$`, display: true },
+            { left: `$`, right: `$`, display: false }
+          ],
+          throwOnError: false
+        });
+      } catch (err) {
+        // Fallback leaves raw text safely
+      }
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function getStatusLabel(rating) {
+      if (rating === `mastered`) return `Maîtrisée`;
+      if (rating === `partial`) return `Presque`;
+      if (rating === `review`) return `À revoir`;
+      return `Non évaluée`;
+    }
+
+    function applyStatusClass(el, rating) {
+      if (!el) return;
+      el.classList.remove(`is-mastered`, `is-partial`, `is-review`);
+      if (rating === `mastered`) el.classList.add(`is-mastered`);
+      else if (rating === `partial`) el.classList.add(`is-partial`);
+      else if (rating === `review`) el.classList.add(`is-review`);
+    }
+
+    function renderStatsAndThemes() {
+      const total = FLASHCARDS.length;
+      let mastered = 0;
+      let partial = 0;
+      let review = 0;
+
+      for (let i = 0; i < total; i++) {
+        const r = appState.ratings[FLASHCARDS[i].id];
+        if (r === `mastered`) mastered++;
+        else if (r === `partial`) partial++;
+        else if (r === `review`) review++;
+      }
+
+      const evaluated = mastered + partial + review;
+      const pct = Math.round((mastered / total) * 100);
+
+      const statProgress = document.getElementById(`stat-progress`);
+      const statSeenCount = document.getElementById(`stat-seen-count`);
+      const statMastered = document.getElementById(`stat-mastered`);
+      const statPartialNote = document.getElementById(`stat-partial-note`);
+      const statReview = document.getElementById(`stat-review`);
+      const statScore = document.getElementById(`stat-score`);
+      const statStreak = document.getElementById(`stat-streak`);
+
+      const barMastered = document.getElementById(`bar-mastered`);
+      const barPartial = document.getElementById(`bar-partial`);
+      const barReview = document.getElementById(`bar-review`);
+
+      if (statProgress) statProgress.textContent = pct + ` %`;
+      if (statSeenCount) statSeenCount.textContent = evaluated + ` / ` + total + ` cartes évaluées`;
+      if (statMastered) statMastered.textContent = String(mastered);
+      if (statPartialNote) statPartialNote.textContent = partial + ` partiellement acquise` + (partial > 1 ? `s` : ``);
+      if (statReview) statReview.textContent = String(review);
+
+      if (statScore) {
+        if (evaluated === 0) {
+          statScore.textContent = `—`;
+        } else {
+          const weighted = Math.round(((mastered + 0.5 * partial) / evaluated) * 100);
+          statScore.textContent = weighted + ` %`;
+        }
+      }
+      if (statStreak) statStreak.textContent = `Série maîtrisée : ` + appState.streak;
+
+      if (barMastered) barMastered.style.width = ((mastered / total) * 100).toFixed(1) + `%`;
+      if (barPartial) barPartial.style.width = ((partial / total) * 100).toFixed(1) + `%`;
+      if (barReview) barReview.style.width = ((review / total) * 100).toFixed(1) + `%`;
+
+      // Update weak filter count label
+      const weakBtn = document.getElementById(`filter-weak`);
+      const weakCount = review + partial;
+      if (weakBtn) {
+        weakBtn.textContent = `À revoir (` + weakCount + `)`;
+      }
+
+      // Render theme summary grid
+      const grid = document.getElementById(`theme-summary-grid`);
+      if (!grid) return;
+      const keys = Object.keys(TOPIC_META);
+      let html = ``;
+      for (let k = 0; k < keys.length; k++) {
+        const key = keys[k];
+        const cards = FLASHCARDS.filter(function (c) { return c.topic === key; });
+        let tMastered = 0;
+        let tPartial = 0;
+        let tReview = 0;
+        for (let m = 0; m < cards.length; m++) {
+          const st = appState.ratings[cards[m].id];
+          if (st === `mastered`) tMastered++;
+          else if (st === `partial`) tPartial++;
+          else if (st === `review`) tReview++;
+        }
+        const mW = ((tMastered / cards.length) * 100).toFixed(1);
+        const pW = ((tPartial / cards.length) * 100).toFixed(1);
+        const rW = ((tReview / cards.length) * 100).toFixed(1);
+        html += `
+          <div class="theme-card">
+            <div class="theme-card-top">
+              <span class="theme-card-name">${TOPIC_META[key].label}</span>
+              <span class="theme-card-ratio">${tMastered} / ${cards.length} maîtrisées</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-seg-mastered" style="width:${mW}%"></div>
+              <div class="progress-seg-partial" style="width:${pW}%"></div>
+              <div class="progress-seg-review" style="width:${rW}%"></div>
+            </div>
+          </div>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    function renderFilterAndModeUI() {
+      const btnStudy = document.getElementById(`btn-mode-study`);
+      const btnQuiz = document.getElementById(`btn-mode-quiz`);
+      const evalBanner = document.getElementById(`eval-banner`);
+
+      const isQuiz = appState.mode === `quiz`;
+      if (btnStudy) btnStudy.setAttribute(`aria-pressed`, isQuiz ? `false` : `true`);
+      if (btnQuiz) btnQuiz.setAttribute(`aria-pressed`, isQuiz ? `true` : `false`);
+      if (evalBanner) evalBanner.hidden = !isQuiz;
+
+      const filters = [`all`, `induction`, `auto`, `rl`, `energy`, `weak`];
+      for (let i = 0; i < filters.length; i++) {
+        const el = document.getElementById(`filter-` + filters[i]);
+        if (el) el.setAttribute(`aria-pressed`, appState.filter === filters[i] ? `true` : `false`);
+      }
+    }
+
+    function renderRail(filtered, activeIdx) {
+      const list = document.getElementById(`deck-index-list`);
+      const railCount = document.getElementById(`rail-count`);
+      if (railCount) {
+        railCount.textContent = filtered.length + ` carte` + (filtered.length > 1 ? `s` : ``);
+      }
+      if (!list) return;
+
+      let html = ``;
+      for (let i = 0; i < filtered.length; i++) {
+        const c = filtered[i];
+        const num = String(i + 1).padStart(2, `0`);
+        const rating = appState.ratings[c.id] || ``;
+        let dotClass = `status-dot`;
+        if (rating === `mastered`) dotClass += ` is-mastered`;
+        else if (rating === `partial`) dotClass += ` is-partial`;
+        else if (rating === `review`) dotClass += ` is-review`;
+        const currentAttr = i === activeIdx ? ` aria-current="true"` : ``;
+
+        html += `
+          <li>
+            <button type="button" class="deck-item-btn"${currentAttr} onclick="selectCard('${c.id}')">
+              <span class="deck-num">${num}</span>
+              <span class="deck-item-title">${c.shortTitle}</span>
+              <span class="${dotClass}" title="${getStatusLabel(rating)}"></span>
+            </button>
+          </li>
+        `;
+      }
+      list.innerHTML = html;
+    }
+
+    function renderActiveCard() {
+      const filtered = getFilteredCards();
+      const emptyState = document.getElementById(`empty-state`);
+      const scene = document.getElementById(`flashcard-scene`);
+      const stageControls = document.getElementById(`stage-controls`);
+
+      renderFilterAndModeUI();
+      renderStatsAndThemes();
+
+      if (!filtered.length) {
+        if (emptyState) emptyState.hidden = false;
+        if (scene) scene.hidden = true;
+        if (stageControls) stageControls.hidden = true;
+        renderRail([], -1);
+        return;
+      }
+
+      if (emptyState) emptyState.hidden = true;
+      if (scene) scene.hidden = false;
+      if (stageControls) stageControls.hidden = false;
+
+      const idx = ensureActiveCardInFilter(filtered);
+      const card = filtered[idx];
+      const rating = appState.ratings[card.id] || ``;
+
+      renderRail(filtered, idx);
+
+      const numLabel = `CARTE ` + String(idx + 1).padStart(2, `0`) + ` / ` + String(filtered.length).padStart(2, `0`);
+      const topicLabel = (TOPIC_META[card.topic] ? TOPIC_META[card.topic].label : card.topic).toUpperCase();
+
+      const frontIndex = document.getElementById(`front-index`);
+      const backIndex = document.getElementById(`back-index`);
+      const frontTopic = document.getElementById(`front-topic`);
+      const backTopic = document.getElementById(`back-topic`);
+      const frontStatus = document.getElementById(`front-status`);
+      const backStatus = document.getElementById(`back-status`);
+
+      if (frontIndex) frontIndex.textContent = numLabel;
+      if (backIndex) backIndex.textContent = numLabel;
+      if (frontTopic) frontTopic.textContent = topicLabel;
+      if (backTopic) backTopic.textContent = topicLabel;
+
+      const statusText = getStatusLabel(rating);
+      if (frontStatus) {
+        frontStatus.textContent = statusText;
+        applyStatusClass(frontStatus, rating);
+      }
+      if (backStatus) {
+        backStatus.textContent = statusText;
+        applyStatusClass(backStatus, rating);
+      }
+
+      // Front content
+      const qEl = document.getElementById(`card-question-text`);
+      const subEl = document.getElementById(`card-subprompt-text`);
+      const hintBox = document.getElementById(`hint-box`);
+      const hintText = document.getElementById(`hint-text`);
+      const hintBtnLabel = document.getElementById(`hint-btn-label`);
+
+      if (qEl) qEl.textContent = card.question;
+      if (subEl) subEl.textContent = card.subprompt;
+      if (hintText) hintText.textContent = card.hint;
+      if (hintBox) hintBox.hidden = !hintVisible;
+      if (hintBtnLabel) hintBtnLabel.textContent = hintVisible ? `Masquer l'indice` : `Afficher un indice`;
+
+      // Back content
+      const ansEl = document.getElementById(`card-answer-text`);
+      const formulaWell = document.getElementById(`formula-well`);
+      const formulaEl = document.getElementById(`card-formula-text`);
+      const diagramWell = document.getElementById(`diagram-well`);
+      const diagramSvg = document.getElementById(`card-diagram-svg`);
+      const diagramCaption = document.getElementById(`card-diagram-caption`);
+      const tipEl = document.getElementById(`card-tip-text`);
+
+      if (ansEl) ansEl.innerHTML = card.answerHtml;
+      if (formulaWell && formulaEl) {
+        if (card.formula) {
+          formulaWell.hidden = false;
+          formulaEl.innerHTML = card.formula;
+        } else {
+          formulaWell.hidden = true;
+          formulaEl.innerHTML = ``;
+        }
+      }
+      if (diagramWell && diagramSvg && diagramCaption) {
+        if (card.svgKey && SVGS[card.svgKey]) {
+          diagramWell.hidden = false;
+          diagramSvg.innerHTML = SVGS[card.svgKey];
+          diagramCaption.textContent = card.svgCaption;
+        } else {
+          diagramWell.hidden = true;
+          diagramSvg.innerHTML = ``;
+          diagramCaption.textContent = ``;
+        }
+      }
+      if (tipEl) tipEl.textContent = card.tip;
+
+      // Flip state
+      const inner = document.getElementById(`flashcard-inner`);
+      const flipMainLabel = document.getElementById(`flip-main-label`);
+      if (inner) {
+        if (isFlipped) inner.classList.add(`is-flipped`);
+        else inner.classList.remove(`is-flipped`);
+      }
+      if (flipMainLabel) {
+        flipMainLabel.textContent = isFlipped ? `Voir le recto (Espace)` : `Retourner (Espace)`;
+      }
+
+      // Rating buttons pressed state & quiz locking
+      const btnReview = document.getElementById(`btn-rate-review`);
+      const btnPartial = document.getElementById(`btn-rate-partial`);
+      const btnMastered = document.getElementById(`btn-rate-mastered`);
+      const evalPrompt = document.getElementById(`eval-prompt-label`);
+
+      const lockUntilFlipped = appState.mode === `quiz` && !isFlipped;
+      if (evalPrompt) {
+        evalPrompt.textContent = lockUntilFlipped
+          ? `Retournez d'abord la carte pour débloquer l'auto-évaluation`
+          : `Auto-évaluation de la carte active`;
+      }
+
+      if (btnReview) {
+        btnReview.setAttribute(`aria-pressed`, rating === `review` ? `true` : `false`);
+        btnReview.disabled = lockUntilFlipped;
+      }
+      if (btnPartial) {
+        btnPartial.setAttribute(`aria-pressed`, rating === `partial` ? `true` : `false`);
+        btnPartial.disabled = lockUntilFlipped;
+      }
+      if (btnMastered) {
+        btnMastered.setAttribute(`aria-pressed`, rating === `mastered` ? `true` : `false`);
+        btnMastered.disabled = lockUntilFlipped;
+      }
+
+      // Prev / Next disabled states when only 1 card
+      const btnPrev = document.getElementById(`btn-prev`);
+      const btnNext = document.getElementById(`btn-next`);
+      if (btnPrev) btnPrev.disabled = filtered.length <= 1;
+      if (btnNext) btnNext.disabled = filtered.length <= 1;
+
+      renderMathOn(scene);
+      refreshIcons();
+    }
+
+    function flipCard() {
+      isFlipped = !isFlipped;
+      renderActiveCard();
+    }
+
+    function toggleHint() {
+      hintVisible = !hintVisible;
+      const hintBox = document.getElementById(`hint-box`);
+      const hintBtnLabel = document.getElementById(`hint-btn-label`);
+      if (hintBox) hintBox.hidden = !hintVisible;
+      if (hintBtnLabel) hintBtnLabel.textContent = hintVisible ? `Masquer l'indice` : `Afficher un indice`;
+      renderMathOn(hintBox);
+    }
+
+    function selectCard(cardId) {
+      appState.activeCardId = cardId;
+      isFlipped = false;
+      hintVisible = false;
+      renderActiveCard();
+      persistState();
+    }
+
+    function nextCard() {
+      const filtered = getFilteredCards();
+      if (filtered.length <= 1) return;
+      const idx = ensureActiveCardInFilter(filtered);
+      const nextIdx = (idx + 1) % filtered.length;
+      appState.activeCardId = filtered[nextIdx].id;
+      isFlipped = false;
+      hintVisible = false;
+      renderActiveCard();
+      persistState();
+    }
+
+    function prevCard() {
+      const filtered = getFilteredCards();
+      if (filtered.length <= 1) return;
+      const idx = ensureActiveCardInFilter(filtered);
+      const prevIdx = (idx - 1 + filtered.length) % filtered.length;
+      appState.activeCardId = filtered[prevIdx].id;
+      isFlipped = false;
+      hintVisible = false;
+      renderActiveCard();
+      persistState();
+    }
+
+    function setStudyMode(mode) {
+      appState.mode = mode === `quiz` ? `quiz` : `study`;
+      isFlipped = false;
+      hintVisible = false;
+      renderActiveCard();
+      persistState();
+    }
+
+    function setTopicFilter(filter) {
+      appState.filter = filter;
+      isFlipped = false;
+      hintVisible = false;
+      renderActiveCard();
+      persistState();
+    }
+
+    function focusWeakCards() {
+      setTopicFilter(`weak`);
+    }
+
+    function rateCurrentCard(level) {
+      const filtered = getFilteredCards();
+      if (!filtered.length) return;
+      if (appState.mode === `quiz` && !isFlipped) return;
+
+      const idx = ensureActiveCardInFilter(filtered);
+      const card = filtered[idx];
+      appState.ratings[card.id] = level;
+
+      if (level === `mastered`) {
+        appState.streak = appState.streak + 1;
+      } else {
+        appState.streak = 0;
+      }
+
+      if (appState.mode === `quiz` && filtered.length > 1) {
+        const remaining = getFilteredCards();
+        if (remaining.length > 0) {
+          const currentPos = remaining.indexOf(card);
+          const nextPos = currentPos >= 0 ? (currentPos + 1) % remaining.length : 0;
+          appState.activeCardId = remaining[nextPos].id;
+        }
+        isFlipped = false;
+        hintVisible = false;
+      }
+
+      renderActiveCard();
+      persistState();
+    }
+
+    function shuffleActiveDeck() {
+      const arr = appState.deckOrder.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+      appState.deckOrder = arr;
+      const filtered = getFilteredCards();
+      if (filtered.length) appState.activeCardId = filtered[0].id;
+      isFlipped = false;
+      hintVisible = false;
+      renderActiveCard();
+      persistState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      const labelSpan = btn.querySelector(`span`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-armed`);
+        if (labelSpan) labelSpan.textContent = `Confirmer ?`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-danger-armed`);
+            if (labelSpan) labelSpan.textContent = `Réinitialiser`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-armed`);
+      if (labelSpan) labelSpan.textContent = `Réinitialiser`;
+
+      appState = cloneDefaultState();
+      isFlipped = false;
+      hintVisible = false;
+      renderActiveCard();
+      persistState();
+    }
+
+    document.addEventListener(`keydown`, function (e) {
+      const root = document.getElementById(`fc-app`);
+      if (!root || !e.target || !root.contains(e.target)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const tag = e.target.tagName ? e.target.tagName.toLowerCase() : ``;
+      if (tag === `input` || tag === `textarea` || tag === `select`) return;
+      if (e.code === `Space` && tag === `button`) return;
+
+      if (e.code === `Space`) {
+        e.preventDefault();
+        flipCard();
+      } else if (e.key === `ArrowRight`) {
+        e.preventDefault();
+        nextCard();
+      } else if (e.key === `ArrowLeft`) {
+        e.preventDefault();
+        prevCard();
+      } else if (e.key === `i` || e.key === `I`) {
+        e.preventDefault();
+        if (!isFlipped) toggleHint();
+      } else if (e.key === `1`) {
+        rateCurrentCard(`review`);
+      } else if (e.key === `2`) {
+        rateCurrentCard(`partial`);
+      } else if (e.key === `3`) {
+        rateCurrentCard(`mastered`);
+      }
+    });
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.mode === `study` || saved.mode === `quiz`) appState.mode = saved.mode;
+            if (typeof saved.filter === `string`) appState.filter = saved.filter;
+            if (Array.isArray(saved.deckOrder) && saved.deckOrder.length > 0) appState.deckOrder = saved.deckOrder;
+            if (typeof saved.activeCardId === `string`) appState.activeCardId = saved.activeCardId;
+            if (saved.ratings && typeof saved.ratings === `object`) appState.ratings = saved.ratings;
+            if (typeof saved.streak === `number`) appState.streak = saved.streak;
+          }
+        } catch (err) {
+          // Use defaults
+        }
+      }
+
+      renderActiveCard();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    
+  
+    Object.assign(window, { applyStatusClass, cloneDefaultState, ensureActiveCardInFilter, flipCard, focusWeakCards, getCardById, getFilteredCards, getStatusLabel, handleResetProgress, initApp, nextCard, persistState, prevCard, rateCurrentCard, refreshIcons, renderActiveCard, renderFilterAndModeUI, renderMathOn, renderRail, renderStatsAndThemes, selectCard, setStudyMode, setTopicFilter, shuffleActiveDeck, toggleHint });
+    document.addEventListener('DOMContentLoaded', initApp);
+  })();
+  </script>
+
+
+<!-- NAV-FLOTTANTE:début -->
+<style>
+  .nvf-btn{position:fixed;z-index:2147483000;display:inline-flex;align-items:center;justify-content:center;
+    border:0;cursor:pointer;text-decoration:none;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:#1e293b;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.28);
+    transition:transform .2s ease,opacity .25s ease,background-color .2s ease,visibility .25s}
+  .nvf-btn:hover{background:#0f172a;transform:translateY(-2px)}
+  .nvf-btn:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+  .nvf-btn svg{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .nvf-home{left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));
+    gap:8px;height:46px;padding:0 18px 0 14px;border-radius:999px;font-size:14px;font-weight:600;line-height:1}
+  .nvf-top{right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));
+    width:48px;height:48px;border-radius:50%;opacity:0;visibility:hidden;transform:translateY(12px)}
+  .nvf-top.nvf-show{opacity:1;visibility:visible;transform:translateY(0)}
+  .nvf-top.nvf-show:hover{transform:translateY(-2px)}
+  @media (max-width:480px){.nvf-home span{display:none}.nvf-home{width:46px;padding:0}}
+  @media print{.nvf-btn{display:none!important}}
+  @media (prefers-reduced-motion:reduce){.nvf-btn{transition:none}}
+</style>
+<a class="nvf-btn nvf-home" href="page_cours.html" aria-label="Retour à l’accueil" title="Retour à l’accueil">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
+  <span>Les cours</span>
+</a>
+<button type="button" class="nvf-btn nvf-top" id="nvfTop" aria-label="Remonter en haut de la page" title="Haut de page">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+<script>
+(function(){
+  var b=document.getElementById('nvfTop');if(!b)return;
+  var seuil=300,tick=false;
+  function maj(){
+    var y=window.pageYOffset||document.documentElement.scrollTop||0;
+    b.classList.toggle('nvf-show',y>seuil);tick=false;
+  }
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(maj);}},{passive:true});
+  b.addEventListener('click',function(){
+    var reduit=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:0,behavior:reduit?'auto':'smooth'});
+  });
+  maj();
+})();
+</script>
+<!-- NAV-FLOTTANTE:fin -->
+</body>
+</html>

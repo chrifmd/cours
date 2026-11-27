@@ -1,0 +1,2631 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Le Condensateur &amp; le Dipôle RC — Fiche de Révision &amp; Flashcards · Bac Tunisie</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --input-border: 1px solid var(--data-context);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared semantic & state tokens */
+      --positive: #2b6e52;
+      --positive-tint: #ebf5f0;
+      --warning: #785008;
+      --warning-tint: #fbf3df;
+      --error-tint: #fceceb;
+      --tag-amber-bg: #f5e6c4;
+      --secondary-tint: #e8f0f3;
+      --focus: #1f4e5f;
+
+      /* Narrative type scale */
+      --display-size:  clamp(2.25rem, 1.35rem + 3.2vw, 3.6rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.25rem);
+      --subhead-size:  clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size:     clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size:    clamp(0.72rem, 0.7rem + 0.12vw, 0.78rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Ring & elevation tokens */
+      --focus-ring: 0 0 0 2px var(--background), 0 0 0 4px var(--focus);
+      --card-shadow-hover: 0 4px 14px color-mix(in srgb, var(--on-surface) 7%, transparent);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Dossier Header & Section Bar (Briefing Treatments 1 & 2) */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      line-height: 1.2;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .hero-header {
+      padding-top: var(--space-md);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-md) 0 0;
+      max-width: 68ch;
+      line-height: 1.45;
+    }
+
+    /* Quick navigation anchors (scroll navigation, non-tab) */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+    .toc-link .index-num {
+      margin-right: var(--space-xs);
+    }
+
+    /* Typography & prose */
+    .section-block {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .subhead {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs);
+    }
+    .prose {
+      max-width: 66ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose-muted {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      margin: 0;
+    }
+
+    /* Briefing Treatment 3 & 4: Figure cards & Index badges */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card-compact {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .value,
+    .figure-card-compact .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-size: 1.65rem;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+    }
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      font-weight: 500;
+    }
+    .mono-val {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    /* Briefing Treatment 5: Warm stone aside / methodology callout */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-box-warn {
+      background: var(--warning-tint);
+      border-top: 2px solid var(--tertiary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Grids (Asymmetric & Adaptive) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Formula Block */
+    .formula-box {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-sm) 0;
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      overflow-x: auto;
+    }
+    .formula-box-gold {
+      background: var(--warning-tint);
+      border-left: 3px solid var(--primary-container);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-sm) 0;
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      overflow-x: auto;
+    }
+    .formula-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    /* Tags & Chips */
+    .tag-amber {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tag-amber-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .tag-slate {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--secondary-tint);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .tag-pine {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--positive-tint);
+      color: var(--positive);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .tag-brick {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--error-tint);
+      color: var(--error);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.dossier-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-md);
+      font-weight: 600;
+    }
+    table.dossier-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    table.dossier-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Buttons (Briefing rules: 4px radius, 44px touch target) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--input-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+    .btn-gold:hover:not(:disabled) {
+      filter: brightness(0.95);
+    }
+    .btn-positive {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+    .btn-positive:hover:not(:disabled) {
+      filter: brightness(0.92);
+    }
+    .btn-review {
+      background: var(--warning-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--tertiary);
+    }
+    .btn-review:hover:not(:disabled) {
+      background: var(--tag-amber-bg);
+    }
+    .btn-toggle.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Inputs & Controls */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 330px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .control-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    input[type="number"] {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--input-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      text-align: right;
+    }
+    input[type="number"]:focus {
+      border-color: var(--secondary);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .preset-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .preset-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    /* Oscilloscope SVG Container */
+    .chart-shell {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+    }
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .swatch {
+      width: 14px;
+      height: 3px;
+      display: inline-block;
+      border-radius: 1px;
+    }
+    .swatch-1 { background: var(--data-1); }
+    .swatch-2 { background: var(--data-2); }
+    .swatch-3 { background: var(--data-3); }
+    .swatch-4 { background: var(--data-4); }
+
+    /* Energy Split Bar */
+    .energy-bar-track {
+      display: flex;
+      height: 20px;
+      width: 100%;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: var(--card-border);
+      margin: var(--space-sm) 0;
+    }
+    .energy-bar-stored {
+      width: 50%;
+      background: var(--data-1);
+    }
+    .energy-bar-joule {
+      width: 50%;
+      background: var(--data-2);
+    }
+
+    /* Flashcards Section */
+    .fc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .fc-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .fc-filter-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .fc-filter-btn:hover {
+      background: var(--surface-container);
+    }
+    .fc-filter-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .fc-progress-track {
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-top: var(--space-sm);
+    }
+    .fc-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--positive);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .fc-stage {
+      perspective: 1200px;
+    }
+    .fc-card {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .fc-card:hover {
+      box-shadow: var(--card-shadow-hover);
+    }
+    .fc-card.is-flipped {
+      border-color: var(--secondary);
+      background: var(--surface-container-low);
+    }
+    .fc-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-sm);
+    }
+    .fc-question {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.65rem);
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+    .fc-answer-panel {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .fc-hint-panel {
+      background: var(--warning-tint);
+      border-left: 3px solid var(--primary-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .fc-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+    }
+    .fc-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Flashcards index map */
+    .fc-deck-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .fc-mini-tile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      font-size: 0.85rem;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .fc-mini-tile:hover {
+      background: var(--surface-container);
+    }
+    .fc-mini-tile.is-current {
+      border: 2px solid var(--secondary);
+      background: var(--secondary-tint);
+    }
+    .fc-status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      flex-shrink: 0;
+      background: var(--outline-variant);
+    }
+    .fc-status-dot.status-mastered { background: var(--positive); }
+    .fc-status-dot.status-review { background: var(--primary-container); }
+
+    /* Container query on card wrapper */
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 520px) {
+      .card-inner-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-lg);
+      }
+    }
+    @container (max-width: 519px) {
+      .card-inner-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-pending {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 860px) {
+      .split-asymmetric,
+      .split-equal,
+      .sim-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .figure-card,
+      .fc-card {
+        padding: var(--space-md);
+      }
+      .control-row {
+        grid-template-columns: minmax(0, 1fr) 80px;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration:  0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior:     auto !important;
+      }
+    }
+
+    .footer-source {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .is-hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO HEADER -->
+    <header class="hero-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Bac Tunisie · Physique</span>
+          <span class="dossier-meta">Dossier 01 · Dipôle RC &amp; Condensateur</span>
+        </div>
+        <span class="dossier-meta">Maths · Sc. Exp. · Sc. Tech.</span>
+      </div>
+
+      <h1 class="title">Le condensateur et le dipôle RC : lois, régime transitoire et énergie</h1>
+      <p class="standfirst">
+        Fiche de synthèse complète conforme au programme du baccalauréat tunisien : conventions, équations différentielles de charge et de décharge, détermination de \(\tau = RC\), bilan énergétique, simulateur d'oscilloscope et flashcards dynamiques.
+      </p>
+
+      <nav class="toc-strip" aria-label="Navigation rapide dans la fiche">
+        <a class="toc-link" href="#sec-fondamentaux"><span class="index-num">01</span> Condensateur &amp; Lois</a>
+        <a class="toc-link" href="#sec-equations"><span class="index-num">02</span> Charge &amp; Décharge</a>
+        <a class="toc-link" href="#sec-simulateur"><span class="index-num">03</span> Simulateur RC</a>
+        <a class="toc-link" href="#sec-tau"><span class="index-num">04</span> Constante de temps \(\tau\)</a>
+        <a class="toc-link" href="#sec-energie"><span class="index-num">05</span> Énergie &amp; Bilan</a>
+        <a class="toc-link" href="#sec-pieges"><span class="index-num">06</span> Synthèse &amp; Pièges</a>
+        <a class="toc-link" href="#sec-flashcards"><span class="index-num">07</span> Flashcards dynamiques</a>
+      </nav>
+    </header>
+
+    <!-- HEADLINE KPI SUMMARY -->
+    <section aria-label="Formules clés à retenir">
+      <div class="kpi-grid">
+        <div class="figure-card-compact">
+          <span class="mono-label">Relation fondamentale</span>
+          <div class="value">\(i(t) = C\,\dfrac{du_C}{dt}\)</div>
+          <p class="prose-muted">En convention récepteur, avec \(q = C\,u_C\) en coulombs (\(\text{C}\)).</p>
+        </div>
+        <div class="figure-card-compact">
+          <span class="mono-label">Constante de temps</span>
+          <div class="value">\(\tau = R \cdot C\)</div>
+          <p class="prose-muted">Homogène à un temps (\(\text{s}\)). Régime permanent atteint à \(t \approx 5\tau\).</p>
+        </div>
+        <div class="figure-card-compact">
+          <span class="mono-label">Charge à \(t = \tau\)</span>
+          <div class="value">\(u_C(\tau) = 0{,}632\,E\)</div>
+          <p class="prose-muted">En décharge : \(u_C(\tau) = 0{,}368\,E\) (soit \(36{,}8\,\%\) de \(E\)).</p>
+        </div>
+        <div class="figure-card-compact">
+          <span class="mono-label">Énergie emmagasinée</span>
+          <div class="value">\(E_C = \frac{1}{2} C\,u_C^2\)</div>
+          <p class="prose-muted">Rendement de charge sous tension constante \(E\) toujours égal à \(50\,\%\).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: CONDENSATEUR & CONVENTIONS -->
+    <section id="sec-fondamentaux" class="section-block reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 01</span>
+          <span class="dossier-meta">Lois du condensateur &amp; convention récepteur</span>
+        </div>
+        <span class="index-num">01 / 07</span>
+      </div>
+
+      <h2 class="section-heading">Un condensateur stocke de la charge et impose la continuité de sa tension</h2>
+
+      <div class="split-asymmetric">
+        <div class="section-block">
+          <p class="prose">
+            Un condensateur est constitué de deux armatures métalliques conductrices en regard, séparées par un isolant appelé <strong>diélectrique</strong> (air, papier, céramique, polyester). Soumis à une tension \(u_{AB} = u_C\), l'armature \(A\) qui reçoit le courant positif porte la charge \(q_A = +q\) et l'armature \(B\) porte la charge opposée \(q_B = -q\).
+          </p>
+
+          <div class="formula-box">
+            <span class="formula-caption">Relations charge–tension–intensité (convention récepteur)</span>
+            <p class="prose">
+              $$q(t) = C \cdot u_C(t) \qquad \text{et} \qquad i(t) = \frac{dq(t)}{dt} = C \frac{du_C(t)}{dt}$$
+            </p>
+            <p class="prose-muted">
+              Unités SI : \(q\) en coulomb (\(\text{C}\)), \(C\) en farad (\(\text{F}\)), \(u_C\) en volt (\(\text{V}\)), \(i\) en ampère (\(\text{A}\)).<br>
+              Conversions : \(1\,\text{mF} = 10^{-3}\,\text{F}\) · \(1\,\mu\text{F} = 10^{-6}\,\text{F}\) · \(1\,\text{nF} = 10^{-9}\,\text{F}\) · \(1\,\text{pF} = 10^{-12}\,\text{F}\).
+            </p>
+          </div>
+
+          <div class="aside-box">
+            <span class="mono-label">Propriété physique fondamentale (Bac Tunisie)</span>
+            <p class="prose" style="margin-top: var(--space-xs);">
+              <strong>Continuité de \(u_C(t)\) :</strong> La tension aux bornes d'un condensateur ne peut jamais subir de saut instantané (une discontinuité de \(u_C\) impliquerait une intensité \(i = C\,du_C/dt\) infinie). En revanche, l'intensité \(i(t)\) et la tension \(u_R(t) = R\,i(t)\) peuvent être discontinues à la fermeture ou au basculement de l'interrupteur \(K\).
+            </p>
+          </div>
+
+          <div class="figure-card-compact">
+            <span class="mono-label">Capacité d'un condensateur plan</span>
+            <p class="prose" style="margin-top: var(--space-xs);">
+              $$C = \varepsilon_0\,\varepsilon_r\,\frac{S}{d}$$
+            </p>
+            <p class="prose-muted">
+              \(S\) : surface d'une armature en regard (\(\text{m}^2\)) · \(d\) : distance entre les armatures, donc épaisseur du diélectrique (\(\text{m}\)) · \(\varepsilon_0 = 8{,}85 \times 10^{-12}\,\text{F}\cdot\text{m}^{-1}\) : permittivité du vide · \(\varepsilon_r\) : permittivité relative du diélectrique (\(\varepsilon_r \approx 1\) pour l'air et le vide).<br>
+              \(C\) est proportionnelle à \(S\) et à \(\varepsilon_r\), et inversement proportionnelle à \(d\).
+            </p>
+          </div>
+        </div>
+
+        <!-- SVG Schematic: Montage RC avec commutateur K à 2 positions (1) Charge et (2) Décharge -->
+        <div class="figure-card">
+          <span class="mono-label">Schéma normalisé · Montage Bac</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Circuit de charge (1) et de décharge (2)</h3>
+
+          <svg viewBox="0 0 420 300" class="chart-svg" role="img" aria-label="Schéma du circuit RC avec générateur E, commutateur K à deux positions (1) et (2), conducteur ohmique R et condensateur C en convention récepteur">
+            <!-- Cadre discret -->
+            <rect x="10" y="10" width="400" height="280" rx="4" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+
+            <!-- Fils principaux -->
+            <!-- Branche gauche: Générateur idéal E -->
+            <line x1="65" y1="245" x2="65" y2="165" stroke="var(--on-surface)" stroke-width="2"/>
+            <line x1="65" y1="145" x2="65" y2="65" stroke="var(--on-surface)" stroke-width="2"/>
+            <!-- Symbole générateur E -->
+            <line x1="47" y1="145" x2="83" y2="145" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <line x1="55" y1="165" x2="75" y2="165" stroke="var(--on-surface)" stroke-width="4"/>
+            <text x="26" y="160" font-family="var(--font-label)" font-size="14" font-weight="600" fill="var(--on-surface)">E</text>
+            <!-- Flèche f.e.m. E (convention générateur vers le haut) -->
+            <line x1="92" y1="185" x2="92" y2="125" stroke="var(--data-3)" stroke-width="2"/>
+            <polygon points="92,120 87,130 97,130" fill="var(--data-3)"/>
+            <text x="98" y="158" font-family="var(--font-label)" font-size="12" fill="var(--data-3)">E</text>
+
+            <!-- Fil haut vers position (1) du commutateur K -->
+            <line x1="65" y1="65" x2="145" y2="65" stroke="var(--on-surface)" stroke-width="2"/>
+            <circle cx="145" cy="65" r="4" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+            <text x="138" y="50" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--secondary)">(1)</text>
+
+            <!-- Branche centrale (décharge): point (2) vers fil du bas -->
+            <line x1="145" y1="130" x2="145" y2="245" stroke="var(--on-surface)" stroke-width="2"/>
+            <circle cx="145" cy="130" r="4" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+            <text x="120" y="135" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--tertiary)">(2)</text>
+
+            <!-- Point pivot du commutateur K -->
+            <circle cx="195" cy="95" r="4.5" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2"/>
+            <line x1="195" y1="95" x2="148" y2="68" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <line x1="195" y1="95" x2="149" y2="127" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="190" y="78" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--on-surface)">K</text>
+
+            <!-- Fil haut entre K et R -->
+            <line x1="195" y1="95" x2="235" y2="95" stroke="var(--on-surface)" stroke-width="2"/>
+            <!-- Flèche courant i(t) -->
+            <polygon points="222,95 212,90 212,100" fill="var(--data-4)"/>
+            <text x="208" y="84" font-family="var(--font-label)" font-size="13" font-weight="600" fill="var(--data-4)">i(t)</text>
+
+            <!-- Conducteur ohmique R -->
+            <rect x="235" y="82" width="66" height="26" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+            <text x="268" y="100" text-anchor="middle" font-family="var(--font-label)" font-size="14" font-weight="600" fill="var(--on-surface)">R</text>
+            <!-- Flèche u_R(t) (convention récepteur, vers la gauche) -->
+            <line x1="301" y1="68" x2="235" y2="68" stroke="var(--data-2)" stroke-width="2"/>
+            <polygon points="232,68 242,63 242,73" fill="var(--data-2)"/>
+            <text x="268" y="59" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--data-2)">u_R(t)</text>
+
+            <!-- Fil haut vers droite et condensateur C -->
+            <line x1="301" y1="95" x2="345" y2="95" stroke="var(--on-surface)" stroke-width="2"/>
+            <line x1="345" y1="95" x2="345" y2="155" stroke="var(--on-surface)" stroke-width="2"/>
+
+            <!-- Condensateur C (armature A en haut, B en bas) -->
+            <line x1="322" y1="155" x2="368" y2="155" stroke="var(--on-surface)" stroke-width="3"/>
+            <line x1="322" y1="173" x2="368" y2="173" stroke="var(--on-surface)" stroke-width="3"/>
+            <text x="376" y="170" font-family="var(--font-label)" font-size="14" font-weight="600" fill="var(--on-surface)">C</text>
+            <text x="355" y="148" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">A (+q)</text>
+            <text x="355" y="190" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">B (-q)</text>
+
+            <!-- Flèche u_C(t) (convention récepteur, vers le haut) -->
+            <line x1="304" y1="196" x2="304" y2="136" stroke="var(--data-1)" stroke-width="2.2"/>
+            <polygon points="304,132 299,142 309,142" fill="var(--data-1)"/>
+            <text x="296" y="170" text-anchor="end" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--data-1)">u_C(t)</text>
+
+            <!-- Fil du bas (masse commune) -->
+            <line x1="345" y1="173" x2="345" y2="245" stroke="var(--on-surface)" stroke-width="2"/>
+            <line x1="65" y1="245" x2="345" y2="245" stroke="var(--on-surface)" stroke-width="2"/>
+            <circle cx="145" cy="245" r="3" fill="var(--on-surface)"/>
+            <text x="205" y="266" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">Masse / Référence de potentiel (0 V)</text>
+          </svg>
+
+          <p class="prose-muted" style="margin-top: var(--space-sm);">
+            En convention récepteur, \(u_C\) et \(u_R\) sont orientées en sens contraire de \(i\). La loi des mailles donne \(u_R + u_C = E\) en position (1) et \(u_R + u_C = 0\) en position (2).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: ÉQUATIONS DIFFÉRENTIELLES -->
+    <section id="sec-equations" class="section-block reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 02</span>
+          <span class="dossier-meta">Mise en équation &amp; solutions temporelles</span>
+        </div>
+        <span class="index-num">02 / 07</span>
+      </div>
+
+      <h2 class="section-heading">Équations différentielles et solutions exactes de la charge et de la décharge</h2>
+
+      <div class="split-equal">
+        <!-- CHARGE -->
+        <article class="figure-card">
+          <span class="tag-slate">K en position (1) · Charge</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Réponse à un échelon de tension \(E\)</h3>
+          <p class="prose-muted">Condensateur initialement déchargé : \(u_C(0) = 0\).</p>
+
+          <div class="formula-box">
+            <span class="formula-caption">1. Loi des mailles &amp; équation différentielle</span>
+            <p class="prose">
+              $$u_R(t) + u_C(t) = E \implies R\,i(t) + u_C(t) = E$$
+              $$RC\frac{du_C}{dt} + u_C(t) = E \quad \Longleftrightarrow \quad \frac{du_C}{dt} + \frac{1}{\tau}u_C(t) = \frac{E}{\tau}$$
+            </p>
+          </div>
+
+          <div class="formula-box">
+            <span class="formula-caption">2. Solutions analytiques (\(t \ge 0\))</span>
+            <p class="prose">
+              $$u_C(t) = E\left(1 - e^{-t/\tau}\right)$$
+              $$i(t) = C\frac{du_C}{dt} = \frac{E}{R}\,e^{-t/\tau} = I_0\,e^{-t/\tau}$$
+              $$u_R(t) = R\,i(t) = E\,e^{-t/\tau}$$
+            </p>
+          </div>
+
+          <p class="prose-muted">
+            <strong>Valeurs limites :</strong> à \(t = 0^+\), \(u_C(0^+) = 0\) et \(u_R(0^+) = E\), d'où \(i(0^+) = E/R\). Pour \(t \ge 5\tau\), \(u_C \to E\) et \(i \to 0\) (le condensateur se comporte comme un interrupteur ouvert en régime permanent).
+          </p>
+        </article>
+
+        <!-- DÉCHARGE -->
+        <article class="figure-card">
+          <span class="tag-amber">K en position (2) · Décharge</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Régime libre du dipôle RC</h3>
+          <p class="prose-muted">Condensateur initialement chargé sous \(E\) : \(u_C(0) = E\).</p>
+
+          <div class="formula-box-gold">
+            <span class="formula-caption">1. Loi des mailles &amp; équation différentielle</span>
+            <p class="prose">
+              $$u_R(t) + u_C(t) = 0 \implies R\,i(t) + u_C(t) = 0$$
+              $$RC\frac{du_C}{dt} + u_C(t) = 0 \quad \Longleftrightarrow \quad \frac{du_C}{dt} + \frac{1}{\tau}u_C(t) = 0$$
+            </p>
+          </div>
+
+          <div class="formula-box-gold">
+            <span class="formula-caption">2. Solutions analytiques (\(t \ge 0\))</span>
+            <p class="prose">
+              $$u_C(t) = E\,e^{-t/\tau}$$
+              $$i(t) = C\frac{du_C}{dt} = -\frac{E}{R}\,e^{-t/\tau} = -I_0\,e^{-t/\tau}$$
+              $$u_R(t) = R\,i(t) = -E\,e^{-t/\tau}$$
+            </p>
+          </div>
+
+          <p class="prose-muted">
+            <strong>Signe négatif :</strong> \(i(t) &lt; 0\) et \(u_R(t) &lt; 0\) car, lors de la décharge, le courant circule dans le sens opposé au sens positif conventionnel choisi pour la charge.
+          </p>
+        </article>
+      </div>
+
+      <!-- Autres formes d'équations différentielles (q et u_R) -->
+      <div class="aside-box">
+        <span class="mono-label">Variantes exigibles au Bac tunisien : équations en \(q(t)\) et en \(u_R(t)\)</span>
+        <div class="card-grid-3" style="margin-top: var(--space-sm);">
+          <div>
+            <p class="prose"><strong>En charge \(q(t)\) :</strong></p>
+            <p class="prose-muted">Charge : \(\dfrac{dq}{dt} + \dfrac{1}{\tau}q = \dfrac{CE}{\tau}\)<br>Décharge : \(\dfrac{dq}{dt} + \dfrac{1}{\tau}q = 0\)</p>
+          </div>
+          <div>
+            <p class="prose"><strong>En tension \(u_R(t)\) :</strong></p>
+            <p class="prose-muted">En dérivant la loi des mailles par rapport à \(t\) :<br>\(\dfrac{du_R}{dt} + \dfrac{1}{\tau}u_R = 0\) (charge et décharge).</p>
+          </div>
+          <div>
+            <p class="prose"><strong>En intensité \(i(t)\) :</strong></p>
+            <p class="prose-muted">\(\dfrac{di}{dt} + \dfrac{1}{\tau}i = 0\)<br>avec \(i(0^+) = +\frac{E}{R}\) (charge) ou \(-\frac{E}{R}\) (décharge).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: SIMULATEUR INTERACTIF RC -->
+    <section id="sec-simulateur" class="section-block reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 03 · Outil Interactif</span>
+          <span class="dossier-meta">Oscilloscope &amp; explorateur paramétrique \(\tau = RC\)</span>
+        </div>
+        <span class="index-num">03 / 07</span>
+      </div>
+
+      <h2 class="section-heading">Laboratoire RC : observez l'influence de \(R\), \(C\) et \(E\) en temps réel</h2>
+      <p class="prose">
+        Ajustez les paramètres du circuit pour observer comment \(\tau = R \cdot C\) gouverne la vitesse de charge ou de décharge, le basculement de \(u_R(t)\) et la pente de la tangente à l'origine. Déplacez le curseur temporel pour mesurer les grandeurs instantanées à tout instant \(t\).
+      </p>
+
+      <div class="sim-layout">
+        <!-- Panneau de contrôle -->
+        <div class="figure-card">
+          <span class="mono-label">Paramètres du dipôle</span>
+          <div class="fc-btn-group" style="margin: var(--space-sm) 0 var(--space-md);">
+            <button type="button" id="btn-mode-charge" class="btn btn-secondary btn-toggle is-active" onclick="setSimMode('charge')">Charge (K → 1)</button>
+            <button type="button" id="btn-mode-decharge" class="btn btn-secondary btn-toggle" onclick="setSimMode('decharge')">Décharge (K → 2)</button>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="input-E">F.é.m. du générateur \(E\) (V)</label>
+            <div class="control-row">
+              <input type="range" id="slider-E" min="2" max="12" step="0.5" value="6" oninput="syncEFromSlider(this.value)">
+              <input type="number" id="input-E" min="2" max="12" step="0.5" value="6" oninput="syncEFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="input-R">Résistance \(R\) (\(\Omega\))</label>
+            <div class="control-row">
+              <input type="range" id="slider-R" min="10" max="200" step="5" value="40" oninput="syncRFromSlider(this.value)">
+              <input type="number" id="input-R" min="10" max="200" step="5" value="40" oninput="syncRFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="input-C">Capacité \(C\) (\(\mu\text{F}\))</label>
+            <div class="control-row">
+              <input type="range" id="slider-C" min="10" max="500" step="10" value="100" oninput="syncCFromSlider(this.value)">
+              <input type="number" id="input-C" min="10" max="500" step="10" value="100" oninput="syncCFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="slider-cursor">Curseur temporel \(t\) (en multiples de \(\tau\))</label>
+            <div class="control-row">
+              <input type="range" id="slider-cursor" min="0" max="6" step="0.05" value="1" oninput="setSimCursor(this.value)">
+              <input type="number" id="input-cursor" min="0" max="6" step="0.05" value="1" oninput="setSimCursorNum(this.value)">
+            </div>
+          </div>
+
+          <div style="border-top: var(--card-border); padding-top: var(--space-sm);">
+            <label class="checkbox-row">
+              <input type="checkbox" id="chk-ur" checked onchange="toggleOverlay('ur', this.checked)">
+              <span>Afficher \(u_R(t)\) (Voie 2)</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="chk-tangent" checked onchange="toggleOverlay('tangent', this.checked)">
+              <span>Tangente à \(t=0\) &amp; repère \(\tau\)</span>
+            </label>
+          </div>
+
+          <div style="border-top: var(--card-border); padding-top: var(--space-sm); margin-top: var(--space-sm);">
+            <span class="mono-label">Préréglages rapides</span>
+            <div class="preset-row">
+              <button type="button" class="preset-btn" onclick="applyPreset(6, 40, 100)">Ex. 4 (R=40 Ω)</button>
+              <button type="button" class="preset-btn" onclick="applyPreset(10, 100, 20)">Rapide (2 ms)</button>
+              <button type="button" class="preset-btn" onclick="applyPreset(8, 100, 220)">Lent (22 ms)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Oscilloscope et grandeurs calculées -->
+        <div class="section-block">
+          <div class="kpi-grid">
+            <div class="figure-card-compact">
+              <span class="mono-label">Constante \(\tau = RC\)</span>
+              <div class="value mono-val" id="out-tau">4,00 ms</div>
+              <span class="prose-muted">Régime permanent : <span id="out-5tau" class="mono-val">20,0 ms</span></span>
+            </div>
+            <div class="figure-card-compact">
+              <span class="mono-label">Intensité \(I_0 = E/R\)</span>
+              <div class="value mono-val" id="out-i0">150,0 mA</div>
+              <span class="prose-muted">Énergie max : <span id="out-emax" class="mono-val">1,80 mJ</span></span>
+            </div>
+            <div class="figure-card-compact">
+              <span class="mono-label">Au curseur \(t =\) <span id="out-t-cursor">4,00 ms</span></span>
+              <div class="value mono-val" id="out-uc-cursor">3,79 V</div>
+              <span class="prose-muted">\(u_R\): <span id="out-ur-cursor" class="mono-val">2,21 V</span> · \(i\): <span id="out-i-cursor" class="mono-val">55,2 mA</span></span>
+            </div>
+          </div>
+
+          <div class="figure-card">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+              <div>
+                <h3 class="subhead" id="osc-title" style="margin: 0;">Oscillogramme : réponse à la charge (\(u_C(0)=0\))</h3>
+                <span class="mono-label" id="osc-subtitle">Tensions \(u_C(t)\) et \(u_R(t)\) en volts · Axe horizontal sur \([0, 6\tau]\)</span>
+              </div>
+              <span class="tag-slate" id="osc-regime-badge">Régime transitoire</span>
+            </div>
+
+            <div class="chart-shell">
+              <svg id="rc-oscilloscope" viewBox="0 0 680 340" class="chart-svg" role="img" aria-label="Oscillogramme interactif de u_C(t) et u_R(t)"></svg>
+            </div>
+
+            <div class="legend-bar">
+              <span class="legend-item"><span class="swatch swatch-1"></span> \(u_C(t)\) aux bornes du condensateur</span>
+              <span class="legend-item" id="leg-ur"><span class="swatch swatch-2"></span> \(u_R(t)\) aux bornes du résistor</span>
+              <span class="legend-item" id="leg-tan"><span class="swatch swatch-3"></span> Tangente à l'origine &amp; repère \(t = \tau\)</span>
+              <span class="legend-item"><span class="swatch swatch-4"></span> Curseur de mesure \(t\)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: CONSTANTE DE TEMPS TAU -->
+    <section id="sec-tau" class="section-block reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 04</span>
+          <span class="dossier-meta">Analyse dimensionnelle &amp; 3 méthodes graphiques</span>
+        </div>
+        <span class="index-num">04 / 07</span>
+      </div>
+
+      <h2 class="section-heading">Déterminer \(\tau = RC\) : des méthodes classiques à la droite \(\frac{du_C}{dt} = f(u_C)\)</h2>
+
+      <div class="aside-box">
+        <span class="mono-label">Analyse dimensionnelle de \(\tau = R \cdot C\)</span>
+        <p class="prose" style="margin-top: var(--space-xs);">
+          D'après la loi d'Ohm \(U = R \cdot I\), on a \([R] = \dfrac{[U]}{[I]}\). D'après \(i = C \dfrac{du_C}{dt}\) (ou \(q = I \cdot t = C \cdot U\)), on a \([C] = \dfrac{[I] \cdot [T]}{[U]}\). Par produit :
+          $$[\tau] = [R] \cdot [C] = \frac{[U]}{[I]} \cdot \frac{[I] \cdot [T]}{[U]} = [T]$$
+          La constante de temps \(\tau\) est donc homogène à une durée et s'exprime en <strong>secondes (\(\text{s}\))</strong> dans le Système International.
+        </p>
+      </div>
+
+      <div class="card-grid-3">
+        <article class="figure-card">
+          <span class="index-num">MÉTHODE 01</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Pourcentage à \(t = \tau\)</h3>
+          <p class="prose-muted">
+            <strong>En charge :</strong> \(u_C(\tau) = E(1 - e^{-1}) \approx 0{,}632\,E\). On repère \(63\,\%\) de l'asymptote \(E\) sur l'axe vertical, puis on lit l'abscisse \(\tau\).<br><br>
+            <strong>En décharge :</strong> \(u_C(\tau) = E\,e^{-1} \approx 0{,}368\,E\). On repère \(37\,\%\) de la valeur initiale \(E\).
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <span class="index-num">MÉTHODE 02</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Tangente à l'origine</h3>
+          <p class="prose-muted">
+            <strong>En charge :</strong> la tangente à \(t=0\) a pour équation \(y(t) = \dfrac{E}{\tau}t\). Elle coupe l'asymptote horizontale \(u_C = E\) à l'instant \(t = \tau\).<br><br>
+            <strong>En décharge :</strong> la tangente à \(t=0\) a pour équation \(y(t) = E\left(1 - \dfrac{t}{\tau}\right)\). Elle coupe l'axe des temps (\(u_C = 0\)) à l'instant \(t = \tau\).
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <span class="index-num">MÉTHODE 03 · TYPE BAC</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Droite \(\dfrac{du_C}{dt} = f(u_C)\)</h3>
+          <p class="prose-muted">
+            À partir de l'équation différentielle de charge \(\dfrac{du_C}{dt} + \dfrac{1}{\tau}u_C = \dfrac{E}{\tau}\), on isole la dérivée :
+            $$\frac{du_C}{dt} = -\frac{1}{\tau} u_C + \frac{E}{\tau}$$
+            L'ordonnée à l'origine donne \(\dfrac{E}{\tau}\), la pente vaut \(-\dfrac{1}{\tau}\) et l'intersection avec l'axe des abscisses donne directement \(E\).
+          </p>
+        </article>
+      </div>
+
+      <!-- Illustration Exercice 4 du source Tunis Academy -->
+      <div class="figure-card">
+        <div class="split-asymmetric" style="align-items: center;">
+          <div>
+            <span class="tag-slate">Application directe · Exercice type Bac</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm);">Exploitation de la caractéristique \(\dfrac{du_C}{dt} = f(u_C)\)</h3>
+            <p class="prose">
+              Comme dans l'étude expérimentale par acquisition informatique (voir l'Exercice 4 de la série Tunis Academy avec \(R = 40\,\Omega\)), la courbe \(\dfrac{du_C}{dt} = f(u_C)\) est une droite décroissante :
+            </p>
+            <ul class="prose-muted" style="padding-left: var(--space-lg); margin-top: var(--space-sm);">
+              <li>Lorsque \(\dfrac{du_C}{dt} = 0\), le régime permanent est atteint : l'abscisse correspondante donne la f.e.m. <strong>\(E\)</strong>.</li>
+              <li>La pente de la droite vaut \(a = \dfrac{\Delta(du_C/dt)}{\Delta u_C} = -\dfrac{1}{\tau}\), d'où \(\tau = -\dfrac{1}{a}\).</li>
+              <li>On déduit enfin la capacité du condensateur : \(C = \dfrac{\tau}{R}\).</li>
+            </ul>
+          </div>
+
+          <div>
+            <svg viewBox="0 0 380 230" class="chart-svg" role="img" aria-label="Graphique de la droite du_C/dt en fonction de u_C montrant l'ordonnée à l'origine E/tau, la pente -1/tau et l'abscisse à l'origine E">
+              <rect x="4" y="4" width="372" height="222" rx="4" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <!-- Grille -->
+              <line x1="60" y1="55" x2="340" y2="55" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+              <line x1="60" y1="115" x2="340" y2="115" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+              <line x1="175" y1="30" x2="175" y2="175" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+              <line x1="290" y1="30" x2="290" y2="175" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+
+              <!-- Axes -->
+              <line x1="60" y1="175" x2="345" y2="175" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <polygon points="350,175 341,171 341,179" fill="var(--on-surface)"/>
+              <line x1="60" y1="185" x2="60" y2="25" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <polygon points="60,20 56,29 64,29" fill="var(--on-surface)"/>
+
+              <!-- Droite affine -->
+              <line x1="60" y1="45" x2="290" y2="175" stroke="var(--data-1)" stroke-width="3"/>
+              <circle cx="60" cy="45" r="4.5" fill="var(--data-2)"/>
+              <circle cx="290" cy="175" r="4.5" fill="var(--data-3)"/>
+
+              <!-- Labels -->
+              <text x="68" y="34" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">du_C/dt (V·s⁻¹)</text>
+              <text x="336" y="196" text-anchor="end" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">u_C (V)</text>
+              <text x="53" y="48" text-anchor="end" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">E / τ</text>
+              <text x="290" y="196" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--positive)">E</text>
+              <text x="195" y="102" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">pente = −1/τ</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: ÉNERGIE EMMAGASINÉE & BILAN ÉNERGÉTIQUE -->
+    <section id="sec-energie" class="section-block reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 05</span>
+          <span class="dossier-meta">Énergie électrostatique &amp; rendement de charge</span>
+        </div>
+        <span class="index-num">05 / 07</span>
+      </div>
+
+      <h2 class="section-heading">Énergie emmagasinée : un condensateur restitue l'énergie sans perte propre</h2>
+
+      <div class="split-equal">
+        <div class="figure-card">
+          <span class="mono-label">Expression de l'énergie</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Puissance reçue et énergie électrique \(E_C\)</h3>
+          <p class="prose">
+            La puissance instantanée reçue par le condensateur en convention récepteur est :
+            $$p(t) = u_C(t) \cdot i(t) = C\,u_C(t)\frac{du_C}{dt} = \frac{d}{dt}\left(\frac{1}{2}C\,u_C^2(t)\right)$$
+            En intégrant depuis l'état déchargé (\(u_C = 0\)), on obtient l'énergie électrostatique emmagasinée :
+          </p>
+          <div class="formula-box">
+            <p class="prose" style="margin: 0;">
+              $$E_C(t) = \frac{1}{2} C\,u_C^2(t) = \frac{q^2(t)}{2C} = \frac{1}{2} q(t)\,u_C(t)$$
+            </p>
+          </div>
+          <p class="prose-muted">
+            Au cours de la charge : \(E_C(t) = \frac{1}{2} C E^2 \left(1 - e^{-t/\tau}\right)^2\).<br>
+            Au cours de la décharge : \(E_C(t) = \frac{1}{2} C E^2\,e^{-2t/\tau}\) (décroissance de constante de temps \(\tau/2\)).
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <span class="mono-label">Bilan énergétique de la charge</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">Où passe l'énergie fournie par le générateur ?</h3>
+          <p class="prose">
+            Entre \(t=0\) et le régime permanent (\(q_f = C E\)), le générateur de tension constante \(E\) débite une énergie totale :
+            $$W_G = \int_0^{+\infty} E\,i(t)\,dt = E \cdot q_f = C E^2$$
+            Or le condensateur ne stocke que \(E_{C,\max} = \frac{1}{2} C E^2\). La conservation de l'énergie impose que la différence soit dissipée par effet Joule dans le résistor \(R\) :
+            $$W_J = W_G - E_{C,\max} = \frac{1}{2} C E^2$$
+          </p>
+
+          <div class="energy-bar-track" aria-label="Répartition énergétique de la charge : 50 % emmagasiné, 50 % dissipé par effet Joule">
+            <div class="energy-bar-stored"></div>
+            <div class="energy-bar-joule"></div>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-family: var(--font-label); font-size: var(--label-size);">
+            <span style="color: var(--secondary); font-weight: 600;">50 % stockée dans C (\(\frac{1}{2}CE^2\))</span>
+            <span style="color: var(--tertiary); font-weight: 600;">50 % effet Joule dans R (\(\frac{1}{2}CE^2\))</span>
+          </div>
+          <p class="prose-muted" style="margin-top: var(--space-sm);">
+            <strong>Rendement de charge :</strong> \(\eta = \dfrac{E_{C,\max}}{W_G} = 50\,\%\), quelle que soit la valeur de \(R\) ou de \(C\).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: SYNTHÈSE & PIÈGES CLASSIQUES -->
+    <section id="sec-pieges" class="section-block reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 06</span>
+          <span class="dossier-meta">Tableau comparatif &amp; réflexes d'examen</span>
+        </div>
+        <span class="index-num">06 / 07</span>
+      </div>
+
+      <h2 class="section-heading">Comparatif Charge vs Décharge et pièges à éviter au Bac</h2>
+
+      <div class="table-wrap">
+        <table class="dossier-table">
+          <thead>
+            <tr>
+              <th>Grandeur / Propriété</th>
+              <th>Charge (\(K \to 1\), \(u_C(0)=0\))</th>
+              <th>Décharge (\(K \to 2\), \(u_C(0)=E\))</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Équation différentielle en \(u_C\)</strong></td>
+              <td>\(\dfrac{du_C}{dt} + \dfrac{1}{\tau}u_C = \dfrac{E}{\tau}\)</td>
+              <td>\(\dfrac{du_C}{dt} + \dfrac{1}{\tau}u_C = 0\)</td>
+            </tr>
+            <tr>
+              <td><strong>Expression de \(u_C(t)\)</strong></td>
+              <td>\(E\left(1 - e^{-t/\tau}\right)\)</td>
+              <td>\(E\,e^{-t/\tau}\)</td>
+            </tr>
+            <tr>
+              <td><strong>Valeur à \(t = 0^+\)</strong></td>
+              <td>\(u_C(0^+)=0\text{ V}\) · \(u_R(0^+)=+E\) · \(i(0^+)=+\dfrac{E}{R}\)</td>
+              <td>\(u_C(0^+)=E\) · \(u_R(0^+)=-E\) · \(i(0^+)=-\dfrac{E}{R}\)</td>
+            </tr>
+            <tr>
+              <td><strong>Valeur à \(t = \tau\)</strong></td>
+              <td>\(u_C(\tau) \approx 0{,}632\,E\) · \(i(\tau) \approx 0{,}368\,I_0\)</td>
+              <td>\(u_C(\tau) \approx 0{,}368\,E\) · \(i(\tau) \approx -0{,}368\,I_0\)</td>
+            </tr>
+            <tr>
+              <td><strong>Régime permanent (\(t \ge 5\tau\))</strong></td>
+              <td>\(u_C \to E\) · \(i \to 0\) · \(E_C \to \frac{1}{2}CE^2\)</td>
+              <td>\(u_C \to 0\) · \(i \to 0\) · \(E_C \to 0\)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="aside-box-warn">
+        <span class="mono-label">4 pièges classiques corrigés</span>
+        <div class="card-inner-split" style="margin-top: var(--space-sm);">
+          <div class="card-wrapper">
+            <p class="prose"><strong>1. Inverser les flèches à l'oscilloscope :</strong> si la masse est entre \(R\) et \(C\), une voie mesure \(u_C\) et l'autre mesure \(-u_R\) (penser à activer le bouton « INV »).</p>
+            <p class="prose" style="margin-top: var(--space-sm);"><strong>2. Oublier le signe « − » en décharge :</strong> \(i(t) = C\frac{du_C}{dt}\) devient négatif car \(u_C(t)\) décroît ; ainsi \(u_R(t) = R\,i(t)\) est aussi négatif.</p>
+          </div>
+          <div class="card-wrapper">
+            <p class="prose"><strong>3. Confondre \(\tau\) et \(5\tau\) :</strong> à \(t = \tau\), le condensateur n'est chargé qu'à \(63{,}2\,\%\) ; il faut attendre \(t \approx 5\tau\) pour atteindre \(99{,}3\,\%\) (régime permanent).</p>
+            <p class="prose" style="margin-top: var(--space-sm);"><strong>4. Erreurs d'unités :</strong> toujours convertir \(C\) en farads (\(\mu\text{F} \to 10^{-6}\,\text{F}\)) et \(\tau\) en secondes (\(\text{ms} \to 10^{-3}\,\text{s}\)) avant tout calcul d'énergie ou de \(C = \tau/R\).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 07: FLASHCARDS DYNAMIQUES -->
+    <section id="sec-flashcards" class="section-block reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 07 · Entraînement Actif</span>
+          <span class="dossier-meta">Flashcards dynamiques &amp; suivi de maîtrise</span>
+        </div>
+        <span class="index-num">07 / 07</span>
+      </div>
+
+      <h2 class="section-heading">Testez vos réflexes Bac avec les flashcards dynamiques</h2>
+      <p class="prose">
+        Formulez mentalement votre réponse avant de retourner la carte, puis évaluez votre maîtrise. Votre progression et vos cartes « À revoir » sont automatiquement mémorisées entre vos sessions.
+      </p>
+
+      <!-- Barre de statistiques flashcards -->
+      <div class="figure-card-compact">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-lg);">
+            <div>
+              <span class="mono-label">Maîtrisées</span>
+              <div class="mono-val" style="font-size: 1.25rem; color: var(--positive);" id="fc-stat-mastered">0 / 17</div>
+            </div>
+            <div>
+              <span class="mono-label">À revoir</span>
+              <div class="mono-val" style="font-size: 1.25rem; color: var(--tertiary);" id="fc-stat-review">0</div>
+            </div>
+            <div>
+              <span class="mono-label">Série en cours</span>
+              <div class="mono-val" style="font-size: 1.25rem; color: var(--secondary);" id="fc-stat-streak">0</div>
+            </div>
+          </div>
+          <div style="text-align: right;">
+            <span class="mono-label">Taux de maîtrise</span>
+            <div class="mono-val" style="font-size: 1.25rem;" id="fc-stat-pct">0 %</div>
+          </div>
+        </div>
+        <div class="fc-progress-track" aria-label="Barre de progression des flashcards maîtrisées">
+          <div class="fc-progress-fill" id="fc-progress-bar"></div>
+        </div>
+      </div>
+
+      <!-- Filtres & actions de paquet -->
+      <div class="fc-toolbar">
+        <div class="fc-filters" role="group" aria-label="Filtrer les flashcards par thème">
+          <button type="button" class="fc-filter-btn is-active" data-cat="all" onclick="setFcFilter('all')">Toutes (17)</button>
+          <button type="button" class="fc-filter-btn" data-cat="lois" onclick="setFcFilter('lois')">Lois &amp; Conventions</button>
+          <button type="button" class="fc-filter-btn" data-cat="eq" onclick="setFcFilter('eq')">Équations diff.</button>
+          <button type="button" class="fc-filter-btn" data-cat="tau" onclick="setFcFilter('tau')">Constante \(\tau\)</button>
+          <button type="button" class="fc-filter-btn" data-cat="energie" onclick="setFcFilter('energie')">Énergie &amp; Pièges</button>
+          <button type="button" class="fc-filter-btn" data-cat="review" onclick="setFcFilter('review')">À revoir (<span id="fc-review-count-btn">0</span>)</button>
+        </div>
+
+        <div class="fc-btn-group">
+          <button type="button" class="btn btn-secondary" onclick="shuffleFcDeck()">Mélanger</button>
+          <button type="button" class="btn btn-secondary" id="btn-reset-fc" onclick="resetFcProgress(this)">Réinitialiser</button>
+        </div>
+      </div>
+
+      <!-- État vide si filtre "À revoir" vide -->
+      <div id="fc-empty-state" class="figure-card is-hidden">
+        <span class="tag-pine">Aucune carte en attente</span>
+        <h3 class="subhead" style="margin-top: var(--space-sm);">Votre file « À revoir » est vide</h3>
+        <p class="prose-muted">
+          Toutes les cartes marquées comme difficiles apparaîtront ici. Affichez l'ensemble du paquet pour continuer à réviser.
+        </p>
+        <div style="margin-top: var(--space-md);">
+          <button type="button" class="btn btn-primary" onclick="setFcFilter('all')">Afficher toutes les cartes</button>
+        </div>
+      </div>
+
+      <!-- Scène Flashcard interactive -->
+      <div id="fc-stage-container" class="fc-stage">
+        <article class="fc-card" id="fc-card-surface">
+          <div class="fc-card-top">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm);">
+              <span class="tag-slate" id="fc-cat-badge">Lois &amp; Conventions</span>
+              <span class="tag-amber" id="fc-diff-badge">Fondamental</span>
+              <span class="tag-pine is-hidden" id="fc-status-badge">Maîtrisée</span>
+            </div>
+            <span class="mono-label" id="fc-counter">Carte 01 / 17</span>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="fc-question" id="fc-question-text">Chargement de la question…</div>
+
+            <div id="fc-hint-box" class="fc-hint-panel is-hidden"></div>
+
+            <div id="fc-answer-box" class="fc-answer-panel is-hidden">
+              <span class="mono-label" style="color: var(--secondary);">Réponse &amp; Justification Bac</span>
+              <div class="prose" id="fc-answer-text"></div>
+              <p class="prose-muted" id="fc-tip-text" style="border-top: var(--card-border); padding-top: var(--space-xs); margin-top: var(--space-xs);"></p>
+            </div>
+          </div>
+
+          <div class="fc-actions-row">
+            <div class="fc-btn-group">
+              <button type="button" class="btn btn-secondary" id="btn-fc-prev" onclick="prevFcCard()">Précédente</button>
+              <button type="button" class="btn btn-secondary" id="btn-fc-hint" onclick="toggleFcHint()">Indice</button>
+              <button type="button" class="btn btn-gold" id="btn-fc-flip" onclick="flipFcCard()">Voir la réponse</button>
+              <button type="button" class="btn btn-secondary" id="btn-fc-next" onclick="nextFcCard()">Suivante</button>
+            </div>
+
+            <div class="fc-btn-group" id="fc-eval-group">
+              <button type="button" class="btn btn-review" onclick="markFcCard('review')">À revoir</button>
+              <button type="button" class="btn btn-positive" onclick="markFcCard('mastered')">Maîtrisée</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Mini-carte de navigation du paquet -->
+      <div>
+        <span class="mono-label">Accès direct aux cartes du paquet actif</span>
+        <div class="fc-deck-grid" id="fc-deck-grid" style="margin-top: var(--space-sm);"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER SOURCES -->
+    <footer class="footer-source">
+      <span>Sources pédagogiques : Programme officiel de Physique du Baccalauréat Tunisien &amp; Tunis Academy (Magazine RLC Forcées Tome I, Exercice 4).</span>
+      <span>Raccourcis flashcards : Espace (retourner) · Flèches ← / → (naviguer).</span>
+      <p>&copy simphysique.tn - chrif.md@gmail.com</p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+
+  <script>
+    /* =========================================================================
+       1. DONNÉES DES FLASHCARDS (17 cartes conformes au Baccalauréat Tunisien)
+       ========================================================================= */
+    const FLASHCARDS = [
+      {
+        id: 'fc-01',
+        category: 'lois',
+        categoryLabel: 'Lois & Conventions',
+        difficulty: 'Fondamental',
+        question: `Quelle est la relation entre l'intensité \\(i(t)\\) et la tension \\(u_C(t)\\) aux bornes d'un condensateur en convention récepteur ?`,
+        hint: `Exprimez d'abord la charge \\(q(t)\\) en fonction de \\(C\\) et \\(u_C(t)\\), puis dérivez par rapport au temps.`,
+        answer: `En convention récepteur, \\(q(t) = C \\cdot u_C(t)\\) et \\(i(t) = \\dfrac{dq(t)}{dt} = C\\dfrac{du_C(t)}{dt}\\).`,
+        tip: `Astuce Bac : vérifiez toujours que la flèche de \\(u_C\\) pointe vers l'armature où arrive la flèche de \\(i\\) (armature portant \\(+q\\)).`
+      },
+      {
+        id: 'fc-02',
+        category: 'lois',
+        categoryLabel: 'Lois & Conventions',
+        difficulty: 'Fondamental',
+        question: `Pourquoi la tension \\(u_C(t)\\) est-elle toujours continue aux bornes d'un condensateur, contrairement à \\(i(t)\\) ?`,
+        hint: `Que vaudrait \\(i = C\\frac{du_C}{dt}\\) si \\(u_C(t)\\) sautait instantanément ?`,
+        answer: `Une discontinuité de \\(u_C(t)\\) impliquerait une dérivée \\(\\dfrac{du_C}{dt}\\) infinie, donc une intensité \\(i(t)\\) et une puissance instantanée infinies, ce qui est physiquement impossible.`,
+        tip: `Réflexe de rédaction : écrivez « par continuité de la tension aux bornes du condensateur, \\(u_C(0^+) = u_C(0^-)\\) » avant de calculer \\(i(0^+)\\).`
+      },
+      {
+        id: 'fc-03',
+        category: 'lois',
+        categoryLabel: 'Lois & Conventions',
+        difficulty: 'Calcul',
+        question: `Que valent \\(u_C(0^+)\\), \\(u_R(0^+)\\) et \\(i(0^+)\\) à l'instant où l'on ferme un circuit RC série initialement déchargé sous une tension \\(E\\) ?`,
+        hint: `Appliquez la continuité de \\(u_C\\) puis la loi des mailles \\(u_R + u_C = E\\) à \\(t = 0^+\\).`,
+        answer: `\\(u_C(0^+) = 0\\text{ V}\\) (continuité). La loi des mailles donne \\(u_R(0^+) = E - u_C(0^+) = E\\), d'où \\(i(0^+) = \\dfrac{E}{R}\\).`,
+        tip: `En régime transitoire initial, un condensateur déchargé se comporte instantanément comme un fil (court-circuit).`
+      },
+      {
+        id: 'fc-04',
+        category: 'lois',
+        categoryLabel: 'Lois & Conventions',
+        difficulty: 'Méthode Bac',
+        question: `Comment se comporte un condensateur en régime permanent sous tension continue \\(E\\) ?`,
+        hint: `Que vaut \\(\\frac{du_C}{dt}\\) lorsque \\(u_C(t)\\) atteint son palier ?`,
+        answer: `Lorsque \\(u_C(t) = E\\) devient constante, \\(\\dfrac{du_C}{dt} = 0\\) donc \\(i(t) = 0\\) et \\(u_R(t) = 0\\). Le condensateur se comporte comme un interrupteur ouvert.`,
+        tip: `Cette propriété permet de trouver la valeur asymptotique sans même résoudre l'équation différentielle.`
+      },
+      {
+        id: 'fc-17',
+        category: 'lois',
+        categoryLabel: 'Lois & Conventions',
+        difficulty: 'Calcul',
+        question: `Un condensateur plan a des armatures carrées de côté \\(a = 10\\text{ cm}\\), séparées par de l'air d'épaisseur \\(d = 1\\text{ mm}\\). Donner l'expression de sa capacité \\(C\\), la calculer, puis dire comment \\(C\\) varie si l'on double la distance \\(d\\) entre les armatures. (On donne \\(\\varepsilon_0 = 8{,}85 \\times 10^{-12}\\text{ F}\\cdot\\text{m}^{-1}\\) et \\(\\varepsilon_r \\approx 1\\) pour l'air.)`,
+        hint: `Exprimez d'abord la surface \\(S\\) d'une armature en \\(\\text{m}^2\\), et convertissez \\(d\\) en mètres avant d'appliquer la formule.`,
+        answer: `\\(C = \\varepsilon_0\\,\\varepsilon_r\\,\\dfrac{S}{d}\\) avec \\(S = a^2 = (0{,}10)^2 = 1{,}0 \\times 10^{-2}\\text{ m}^2\\) et \\(d = 1 \\times 10^{-3}\\text{ m}\\). D'où \\(C = 8{,}85 \\times 10^{-12} \\times 1 \\times \\dfrac{1{,}0 \\times 10^{-2}}{1 \\times 10^{-3}} = 8{,}85 \\times 10^{-11}\\text{ F} \\approx 88{,}5\\text{ pF}\\). \\(C\\) est inversement proportionnelle à \\(d\\) : si \\(d\\) double, \\(C\\) est divisée par 2 (\\(\\approx 44{,}3\\text{ pF}\\)).`,
+        tip: `Piège classique : oublier de convertir \\(\\text{cm}\\) et \\(\\text{mm}\\) en mètres, ce qui fausse le résultat de plusieurs puissances de 10. Un diélectrique tel que \\(\\varepsilon_r = 4\\) multiplierait \\(C\\) par 4.`
+      },
+      {
+        id: 'fc-05',
+        category: 'eq',
+        categoryLabel: 'Équations diff.',
+        difficulty: 'Fondamental',
+        question: `Établir l'équation différentielle vérifiée par \\(u_C(t)\\) lors de la charge d'un dipôle RC sous une tension constante \\(E\\).`,
+        hint: `Partez de la loi des mailles \\(u_R(t) + u_C(t) = E\\) et remplacez \\(u_R\\) par \\(R\\,i\\).`,
+        answer: `Loi des mailles : \\(u_R + u_C = E\\). Or \\(u_R = R\\,i = RC\\dfrac{du_C}{dt}\\). On obtient : $$RC\\frac{du_C}{dt} + u_C(t) = E \\iff \\frac{du_C}{dt} + \\frac{1}{\\tau}u_C(t) = \\frac{E}{\\tau}$$`,
+        tip: `Précisez toujours l'expression de \\(\\tau = RC\\) juste après avoir écrit la forme normalisée.`
+      },
+      {
+        id: 'fc-06',
+        category: 'eq',
+        categoryLabel: 'Équations diff.',
+        difficulty: 'Fondamental',
+        question: `Quelle est la solution analytique de \\(u_C(t)\\) et de \\(i(t)\\) lors de la charge (avec \\(u_C(0) = 0\\)) ?`,
+        hint: `La solution combine une constante \\(E\\) et une exponentielle décroissante \\(-E\\,e^{-t/\\tau}\\).`,
+        answer: `$$u_C(t) = E\\left(1 - e^{-t/\\tau}\\right) \\qquad \\text{et} \\qquad i(t) = C\\frac{du_C}{dt} = \\frac{E}{R}e^{-t/\\tau}$$`,
+        tip: `Pour vérifier votre formule au brouillon, testez \\(t = 0\\) (\\(u_C=0\\)) et \\(t \\to +\\infty\\) (\\(u_C \\to E\\)).`
+      },
+      {
+        id: 'fc-07',
+        category: 'eq',
+        categoryLabel: 'Équations diff.',
+        difficulty: 'Méthode Bac',
+        question: `Comment établir l'équation différentielle vérifiée par la tension \\(u_R(t)\\) (ou l'intensité \\(i(t)\\)) lors de la charge ?`,
+        hint: `Dérivez la loi des mailles \\(u_R(t) + u_C(t) = E\\) par rapport au temps \\(t\\).`,
+        answer: `En dérivant \\(u_R + u_C = E\\) par rapport à \\(t\\) (avec \\(E\\) constante) : \\(\\dfrac{du_R}{dt} + \\dfrac{du_C}{dt} = 0\\). Or \\(\\dfrac{du_C}{dt} = \\dfrac{i}{C} = \\dfrac{u_R}{RC}\\), d'où : $$\\frac{du_R}{dt} + \\frac{1}{\\tau}u_R(t) = 0$$`,
+        tip: `L'équation différentielle homogène est identique en charge et en décharge pour \\(u_R(t)\\) et \\(i(t)\\) ; seule la condition initiale change.`
+      },
+      {
+        id: 'fc-08',
+        category: 'eq',
+        categoryLabel: 'Équations diff.',
+        difficulty: 'Calcul',
+        question: `Lors de la décharge d'un condensateur initialement chargé sous \\(E\\), quelles sont les expressions de \\(u_C(t)\\), \\(u_R(t)\\) et \\(i(t)\\) ?`,
+        hint: `Attention au signe de \\(i(t) = C\\frac{du_C}{dt}\\) lorsque \\(u_C(t)\\) décroît !`,
+        answer: `$$u_C(t) = E\\,e^{-t/\\tau}, \\qquad i(t) = -\\frac{E}{R}e^{-t/\\tau}, \\qquad u_R(t) = -E\\,e^{-t/\\tau}$$`,
+        tip: `Au Bac tunisien, on vous demande souvent pourquoi \\(u_R(t) < 0\\) : répondez que le courant de décharge circule en sens inverse du sens positif choisi.`
+      },
+      {
+        id: 'fc-09',
+        category: 'tau',
+        categoryLabel: 'Constante τ',
+        difficulty: 'Fondamental',
+        question: `Démontrer par analyse dimensionnelle que le produit \\(\\tau = R \\cdot C\\) est homogène à un temps.`,
+        hint: `Utilisez \\(U = R\\,I\\) et \\(Q = I\\,t = C\\,U\\).`,
+        answer: `On a \\([R] = \\dfrac{[U]}{[I]}\\) et \\([C] = \\dfrac{[Q]}{[U]} = \\dfrac{[I]\\cdot[T]}{[U]}\\). D'où : $$[\\tau] = [R]\\cdot[C] = \\frac{[U]}{[I]} \\cdot \\frac{[I]\\cdot[T]}{[U]} = [T]$$ \\(\\tau\\) s'exprime donc en secondes (\\(\\text{s}\\)).`,
+        tip: `Écrivez clairement les crochets de dimension \\([R]\\), \\([C]\\), \\([T]\\) sur votre copie.`
+      },
+      {
+        id: 'fc-10',
+        category: 'tau',
+        categoryLabel: 'Constante τ',
+        difficulty: 'Méthode Bac',
+        question: `Quelles sont les deux valeurs caractéristiques de \\(u_C(\\tau)\\) permettant de lire \\(\\tau\\) graphiquement ?`,
+        hint: `Calculez \\(1 - e^{-1}\\) et \\(e^{-1}\\).`,
+        answer: `En charge : \\(u_C(\\tau) = E(1 - e^{-1}) \\approx 0{,}632\\,E\\) (soit \\(63\\,\\%\\) de \\(E\\)).<br>En décharge : \\(u_C(\\tau) = E\\,e^{-1} \\approx 0{,}368\\,E\\) (soit \\(37\\,\\%\\) de \\(E\\)).`,
+        tip: `Si la valeur initiale de décharge n'est pas \\(E\\) mais \\(U_0\\), prenez \\(0{,}368\\,U_0\\).`
+      },
+      {
+        id: 'fc-11',
+        category: 'tau',
+        categoryLabel: 'Constante τ',
+        difficulty: 'Méthode Bac',
+        question: `Comment utiliser la tangente à l'origine pour déterminer \\(\\tau\\) sur la courbe \\(u_C(t)\\) ?`,
+        hint: `Où cette tangente coupe-t-elle l'asymptote du régime permanent ?`,
+        answer: `En charge, la tangente à \\(t=0\\) (de pente \\(E/\\tau\\)) coupe l'asymptote horizontale \\(u_C = E\\) à l'abscisse \\(t = \\tau\\). En décharge, elle coupe l'axe des temps \\(u_C = 0\\) à \\(t = \\tau\\).`,
+        tip: `La méthode de la tangente à l'origine reste valable sur la courbe \\(u_R(t)\\) ou \\(i(t)\\) : la tangente à \\(t=0\\) coupe toujours l'axe des temps en \\(t = \\tau\\).`
+      },
+      {
+        id: 'fc-12',
+        category: 'tau',
+        categoryLabel: 'Constante τ',
+        difficulty: 'Calcul',
+        question: `Sur le graphe expérimental \\(\\dfrac{du_C}{dt} = f(u_C)\\) (comme à l'Exercice 4), comment lire \\(E\\) et \\(\\tau\\) ?`,
+        hint: `Isolez \\(\\frac{du_C}{dt}\\) dans l'équation différentielle de charge \\(\\frac{du_C}{dt} + \\frac{1}{\\tau}u_C = \\frac{E}{\\tau}\\).`,
+        answer: `On a \\(\\dfrac{du_C}{dt} = -\\dfrac{1}{\\tau}u_C + \\dfrac{E}{\\tau}\\). La pente de cette droite vaut \\(-\\dfrac{1}{\\tau}\\) (d'où \\(\\tau\\), puis \\(C = \\tau/R\\)) et l'intersection avec l'axe horizontal (\\(du_C/dt = 0\\)) donne directement \\(u_C = E\\).`,
+        tip: `L'ordonnée à l'origine vaut \\(E/\\tau\\), ce qui offre une deuxième façon de vérifier \\(\\tau\\) une fois \\(E\\) connu.`
+      },
+      {
+        id: 'fc-13',
+        category: 'energie',
+        categoryLabel: 'Énergie & Pièges',
+        difficulty: 'Fondamental',
+        question: `Donner les trois expressions équivalentes de l'énergie électrique \\(E_C\\) emmagasinée dans un condensateur.`,
+        hint: `Utilisez \\(q = C\\,u_C\\) pour passer de la forme en \\(u_C\\) à celle en \\(q\\).`,
+        answer: `$$E_C = \\frac{1}{2}C\\,u_C^2 = \\frac{q^2}{2C} = \\frac{1}{2}q\\,u_C$$`,
+        tip: `L'énergie est toujours positive et s'exprime en joules (\\(\\text{J}\\)).`
+      },
+      {
+        id: 'fc-14',
+        category: 'energie',
+        categoryLabel: 'Énergie & Pièges',
+        difficulty: 'Méthode Bac',
+        question: `Lors d'une charge complète sous tension constante \\(E\\), quel est le rendement énergétique \\(\\eta\\) et pourquoi ?`,
+        hint: `Comparez \\(W_G = E \\cdot q_f\\) et \\(E_{C,\\max} = \\frac{1}{2}CE^2\\).`,
+        answer: `Le générateur fournit \\(W_G = E\\cdot(CE) = CE^2\\), tandis que le condensateur stocke \\(E_{C,\\max} = \\frac{1}{2}CE^2\\). L'autre moitié \\(W_J = \\frac{1}{2}CE^2\\) est dissipée par effet Joule dans \\(R\\). Le rendement vaut donc toujours \\(\\eta = 50\\,\\%\\).`,
+        tip: `Piège fréquent : diminuer \\(R\\) accélère la charge (\\(\\tau\\) diminue), mais ne change pas l'énergie perdue par effet Joule !`
+      },
+      {
+        id: 'fc-15',
+        category: 'energie',
+        categoryLabel: 'Énergie & Pièges',
+        difficulty: 'Calcul',
+        question: `Un condensateur de \\(C = 100\\,\\mu\\text{F}\\) chargé sous \\(E = 6\\text{ V}\\) se décharge entièrement dans \\(R = 40\\,\\Omega\\). Quelle énergie thermique \\(W_J\\) est dissipée dans \\(R\\) ?`,
+        hint: `Lors d'une décharge complète, toute l'énergie initiale du condensateur est convertie en chaleur dans \\(R\\).`,
+        answer: `\\(W_J = E_{C,0} = \\dfrac{1}{2} C E^2 = 0{,}5 \\times 100 \\times 10^{-6} \\times 6^2 = 1{,}8 \\times 10^{-3}\\text{ J} = 1{,}8\\text{ mJ}\\).`,
+        tip: `Notez que la valeur de \\(R = 40\\,\\Omega\\) n'intervient pas dans le calcul de \\(W_J\\) total, mais seulement dans la durée \\(5\\tau\\) de la décharge.`
+      },
+      {
+        id: 'fc-16',
+        category: 'energie',
+        categoryLabel: 'Énergie & Pièges',
+        difficulty: 'Méthode Bac',
+        question: `Sur un oscilloscope bicourbe, la masse est placée entre \\(R\\) et \\(C\\) (point commun). Quelle opération faut-il faire pour visualiser simultanément \\(u_C(t)\\) et \\(u_R(t)\\) ?`,
+        hint: `Si la masse est reliée entre \\(R\\) et \\(C\\), les deux tensions mesurées par rapport à la masse n'ont pas la même orientation par rapport au courant \\(i\\).`,
+        answer: `L'une des voies mesure \\(+u_C(t)\\) et l'autre mesure \\(-u_R(t)\\). Il faut donc activer la touche d'inversion (<strong>INV</strong>) sur la voie reliée au conducteur ohmique pour afficher \\(+u_R(t)\\).`,
+        tip: `C'est une question récurrente dans les sujets du Bac tunisien sur les branchements d'oscilloscope.`
+      }
+    ];
+
+    /* =========================================================================
+       2. ÉTAT GLOBAL & PERSISTANCE (notebookAppApi)
+       ========================================================================= */
+    const DEFAULT_STATE = {
+      sim: {
+        mode: 'charge',
+        E: 6,
+        R: 40,
+        C: 100,
+        cursorTau: 1,
+        showUr: true,
+        showTangent: true
+      },
+      fc: {
+        filter: 'all',
+        order: FLASHCARDS.map(function(c) { return c.id; }),
+        currentIdx: 0,
+        mastered: [],
+        review: [],
+        streak: 0
+      }
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let fcFlipped = false;
+    let fcHintOpen = false;
+
+    function cloneDefaultState() {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* Ignore transient host serialization issues without breaking UI */
+        }
+      }
+    }
+
+    function mergeSavedState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (saved.sim && typeof saved.sim === 'object') {
+        if (saved.sim.mode === 'charge' || saved.sim.mode === 'decharge') appState.sim.mode = saved.sim.mode;
+        if (typeof saved.sim.E === 'number' && saved.sim.E >= 2 && saved.sim.E <= 12) appState.sim.E = saved.sim.E;
+        if (typeof saved.sim.R === 'number' && saved.sim.R >= 10 && saved.sim.R <= 200) appState.sim.R = saved.sim.R;
+        if (typeof saved.sim.C === 'number' && saved.sim.C >= 10 && saved.sim.C <= 500) appState.sim.C = saved.sim.C;
+        if (typeof saved.sim.cursorTau === 'number' && saved.sim.cursorTau >= 0 && saved.sim.cursorTau <= 6) appState.sim.cursorTau = saved.sim.cursorTau;
+        if (typeof saved.sim.showUr === 'boolean') appState.sim.showUr = saved.sim.showUr;
+        if (typeof saved.sim.showTangent === 'boolean') appState.sim.showTangent = saved.sim.showTangent;
+      }
+      if (saved.fc && typeof saved.fc === 'object') {
+        if (typeof saved.fc.filter === 'string') appState.fc.filter = saved.fc.filter;
+        if (Array.isArray(saved.fc.order) && saved.fc.order.length === FLASHCARDS.length) appState.fc.order = saved.fc.order;
+        if (typeof saved.fc.currentIdx === 'number' && saved.fc.currentIdx >= 0) appState.fc.currentIdx = saved.fc.currentIdx;
+        if (Array.isArray(saved.fc.mastered)) appState.fc.mastered = saved.fc.mastered;
+        if (Array.isArray(saved.fc.review)) appState.fc.review = saved.fc.review;
+        if (typeof saved.fc.streak === 'number') appState.fc.streak = saved.fc.streak;
+      }
+    }
+
+    /* =========================================================================
+       3. SIMULATEUR RC INTERACTIF (Oscilloscope SVG)
+       ========================================================================= */
+    function formatFr(num, decimals) {
+      return num.toFixed(decimals).replace('.', ',');
+    }
+
+    function syncSimInputsToUI() {
+      const s = appState.sim;
+      const btnC = document.getElementById('btn-mode-charge');
+      const btnD = document.getElementById('btn-mode-decharge');
+      if (btnC) btnC.classList.toggle('is-active', s.mode === 'charge');
+      if (btnD) btnD.classList.toggle('is-active', s.mode === 'decharge');
+
+      const elSE = document.getElementById('slider-E');
+      const elNE = document.getElementById('input-E');
+      if (elSE) elSE.value = s.E;
+      if (elNE) elNE.value = s.E;
+
+      const elSR = document.getElementById('slider-R');
+      const elNR = document.getElementById('input-R');
+      if (elSR) elSR.value = s.R;
+      if (elNR) elNR.value = s.R;
+
+      const elSC = document.getElementById('slider-C');
+      const elNC = document.getElementById('input-C');
+      if (elSC) elSC.value = s.C;
+      if (elNC) elNC.value = s.C;
+
+      const elSCur = document.getElementById('slider-cursor');
+      const elNCur = document.getElementById('input-cursor');
+      if (elSCur) elSCur.value = s.cursorTau;
+      if (elNCur) elNCur.value = s.cursorTau;
+
+      const chkUr = document.getElementById('chk-ur');
+      const chkTan = document.getElementById('chk-tangent');
+      if (chkUr) chkUr.checked = s.showUr;
+      if (chkTan) chkTan.checked = s.showTangent;
+    }
+
+    function setSimMode(mode) {
+      appState.sim.mode = mode === 'decharge' ? 'decharge' : 'charge';
+      syncSimInputsToUI();
+      renderSimulator();
+      persistState();
+    }
+
+    function syncEFromSlider(val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+      appState.sim.E = num;
+      const el = document.getElementById('input-E');
+      if (el) el.value = num;
+      renderSimulator();
+      persistState();
+    }
+    function syncEFromNumber(val) {
+      const num = Math.min(12, Math.max(2, parseFloat(val) || 6));
+      appState.sim.E = num;
+      const el = document.getElementById('slider-E');
+      if (el) el.value = num;
+      renderSimulator();
+      persistState();
+    }
+
+    function syncRFromSlider(val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+      appState.sim.R = num;
+      const el = document.getElementById('input-R');
+      if (el) el.value = num;
+      renderSimulator();
+      persistState();
+    }
+    function syncRFromNumber(val) {
+      const num = Math.min(200, Math.max(10, parseFloat(val) || 40));
+      appState.sim.R = num;
+      const el = document.getElementById('slider-R');
+      if (el) el.value = num;
+      renderSimulator();
+      persistState();
+    }
+
+    function syncCFromSlider(val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+      appState.sim.C = num;
+      const el = document.getElementById('input-C');
+      if (el) el.value = num;
+      renderSimulator();
+      persistState();
+    }
+    function syncCFromNumber(val) {
+      const num = Math.min(500, Math.max(10, parseFloat(val) || 100));
+      appState.sim.C = num;
+      const el = document.getElementById('slider-C');
+      if (el) el.value = num;
+      renderSimulator();
+      persistState();
+    }
+
+    function setSimCursor(val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+      appState.sim.cursorTau = num;
+      const el = document.getElementById('input-cursor');
+      if (el) el.value = num;
+      renderSimulator();
+      persistState();
+    }
+    function setSimCursorNum(val) {
+      const num = Math.min(6, Math.max(0, parseFloat(val) || 0));
+      appState.sim.cursorTau = num;
+      const el = document.getElementById('slider-cursor');
+      if (el) el.value = num;
+      renderSimulator();
+      persistState();
+    }
+
+    function toggleOverlay(which, checked) {
+      if (which === 'ur') appState.sim.showUr = !!checked;
+      if (which === 'tangent') appState.sim.showTangent = !!checked;
+      renderSimulator();
+      persistState();
+    }
+
+    function applyPreset(E, R, C) {
+      appState.sim.E = E;
+      appState.sim.R = R;
+      appState.sim.C = C;
+      syncSimInputsToUI();
+      renderSimulator();
+      persistState();
+    }
+
+    function renderSimulator() {
+      const { mode, E, R, C, cursorTau, showUr, showTangent } = appState.sim;
+      const C_farad = C * 1e-6;
+      const tau_s = R * C_farad;
+      const tau_ms = tau_s * 1000;
+      const fiveTau_ms = 5 * tau_ms;
+      const I0_mA = (E / R) * 1000;
+      const Emax_mJ = 0.5 * C_farad * E * E * 1000;
+
+      const t_ms = cursorTau * tau_ms;
+      const expFactor = Math.exp(-cursorTau);
+      const uc_t = mode === 'charge' ? E * (1 - expFactor) : E * expFactor;
+      const ur_t = mode === 'charge' ? E * expFactor : -E * expFactor;
+      const i_t = (ur_t / R) * 1000;
+
+      const outTau = document.getElementById('out-tau');
+      const out5Tau = document.getElementById('out-5tau');
+      const outI0 = document.getElementById('out-i0');
+      const outEmax = document.getElementById('out-emax');
+      const outTCur = document.getElementById('out-t-cursor');
+      const outUcCur = document.getElementById('out-uc-cursor');
+      const outUrCur = document.getElementById('out-ur-cursor');
+      const outICur = document.getElementById('out-i-cursor');
+
+      if (outTau) outTau.textContent = `${formatFr(tau_ms, 2)} ms`;
+      if (out5Tau) out5Tau.textContent = `${formatFr(fiveTau_ms, 1)} ms`;
+      if (outI0) outI0.textContent = `${formatFr(I0_mA, 1)} mA`;
+      if (outEmax) outEmax.textContent = `${formatFr(Emax_mJ, 2)} mJ`;
+      if (outTCur) outTCur.textContent = `${formatFr(t_ms, 2)} ms`;
+      if (outUcCur) outUcCur.textContent = `${formatFr(uc_t, 2)} V`;
+      if (outUrCur) outUrCur.textContent = `${formatFr(ur_t, 2)} V`;
+      if (outICur) outICur.textContent = `${formatFr(i_t, 1)} mA`;
+
+      const oscTitle = document.getElementById('osc-title');
+      if (oscTitle) {
+        oscTitle.textContent = mode === 'charge'
+          ? `Oscillogramme : réponse à la charge (u_C(0) = 0 V)`
+          : `Oscillogramme : décharge libre (u_C(0) = ${formatFr(E, 1)} V)`;
+      }
+      const regimeBadge = document.getElementById('osc-regime-badge');
+      if (regimeBadge) {
+        if (cursorTau >= 5) {
+          regimeBadge.textContent = `Régime permanent (t ≥ 5τ)`;
+          regimeBadge.className = `tag-pine`;
+        } else {
+          regimeBadge.textContent = `Régime transitoire (t < 5τ)`;
+          regimeBadge.className = `tag-slate`;
+        }
+      }
+
+      const legUr = document.getElementById('leg-ur');
+      const legTan = document.getElementById('leg-tan');
+      if (legUr) legUr.classList.toggle('is-hidden', !showUr);
+      if (legTan) legTan.classList.toggle('is-hidden', !showTangent);
+
+      const svg = document.getElementById('rc-oscilloscope');
+      if (!svg) return;
+
+      /* Géométrie du repère SVG (680 x 340) */
+      const padL = 56;
+      const padR = 32;
+      const padT = 24;
+      const padB = 40;
+      const W = 680 - padL - padR;
+      const H = 340 - padT - padB;
+
+      /* Échelle verticale : en charge [0, 1.1E], en décharge avec u_R [-1.1E, +1.1E] */
+      const yMin = (mode === 'decharge' && showUr) ? -E * 1.12 : -E * 0.1;
+      const yMax = E * 1.12;
+
+      function xPx(tauRatio) {
+        return padL + (tauRatio / 6) * W;
+      }
+      function yPx(volts) {
+        return padT + ((yMax - volts) / (yMax - yMin)) * H;
+      }
+
+      let html = `<rect x="0" y="0" width="680" height="340" rx="4" fill="var(--background)"/>`;
+
+      /* Grille verticale (0τ à 6τ) */
+      for (let k = 0; k <= 6; k++) {
+        const xp = xPx(k);
+        const dash = k === 0 ? '' : 'stroke-dasharray="3 3"';
+        const strokeCol = k === 0 ? 'var(--on-surface)' : (k === 5 ? 'var(--data-3)' : 'var(--outline-variant)');
+        const strokeW = k === 0 ? '1.5' : (k === 5 ? '1.4' : '1');
+        html += `<line x1="${xp}" y1="${padT}" x2="${xp}" y2="${padT + H}" stroke="${strokeCol}" stroke-width="${strokeW}" ${dash}/>`;
+        const tickLabel = k === 0 ? `0` : `${k}τ`;
+        html += `<text x="${xp}" y="${padT + H + 18}" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">${tickLabel}</text>`;
+        if (k > 0) {
+          html += `<text x="${xp}" y="${padT + H + 32}" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">${formatFr(k * tau_ms, 1)} ms</text>`;
+        }
+      }
+
+      /* Ligne horizontale 0 V et asymptote E */
+      const yZero = yPx(0);
+      const yE = yPx(E);
+      html += `<line x1="${padL}" y1="${yZero}" x2="${padL + W}" y2="${yZero}" stroke="var(--on-surface)" stroke-width="1.5"/>`;
+      html += `<line x1="${padL}" y1="${yE}" x2="${padL + W}" y2="${yE}" stroke="var(--outline)" stroke-width="1" stroke-dasharray="4 4"/>`;
+      html += `<text x="${padL - 8}" y="${yZero + 4}" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">0</text>`;
+      html += `<text x="${padL - 8}" y="${yE + 4}" text-anchor="end" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">E=${formatFr(E, 0)}V</text>`;
+
+      if (mode === 'decharge' && showUr) {
+        const yNegE = yPx(-E);
+        html += `<line x1="${padL}" y1="${yNegE}" x2="${padL + W}" y2="${yNegE}" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>`;
+        html += `<text x="${padL - 8}" y="${yNegE + 4}" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">-${formatFr(E, 0)}V</text>`;
+      }
+
+      /* Zone régime permanent t >= 5τ */
+      const x5 = xPx(5);
+      html += `<rect x="${x5}" y="${padT}" width="${padL + W - x5}" height="${H}" fill="var(--data-3)" fill-opacity="0.06"/>`;
+      html += `<text x="${x5 + 6}" y="${padT + 14}" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--positive)">5τ (99,3 %)</text>`;
+
+      /* Courbes u_C(t) et u_R(t) échantillonnées */
+      const steps = 120;
+      let pathUc = '';
+      let pathUr = '';
+      for (let i = 0; i <= steps; i++) {
+        const tr = (i / steps) * 6;
+        const ex = Math.exp(-tr);
+        const vc = mode === 'charge' ? E * (1 - ex) : E * ex;
+        const vr = mode === 'charge' ? E * ex : -E * ex;
+        const cmd = i === 0 ? 'M' : 'L';
+        pathUc += `${cmd}${xPx(tr).toFixed(1)},${yPx(vc).toFixed(1)} `;
+        pathUr += `${cmd}${xPx(tr).toFixed(1)},${yPx(vr).toFixed(1)} `;
+      }
+
+      /* Tangente à l'origine et repère τ */
+      if (showTangent) {
+        const x1 = xPx(1);
+        if (mode === 'charge') {
+          html += `<line x1="${xPx(0)}" y1="${yZero}" x2="${x1}" y2="${yE}" stroke="var(--data-3)" stroke-width="1.8" stroke-dasharray="5 3"/>`;
+          html += `<line x1="${x1}" y1="${yE}" x2="${x1}" y2="${yZero}" stroke="var(--data-3)" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+          html += `<circle cx="${x1}" cy="${yE}" r="4" fill="var(--data-3)"/>`;
+          const y63 = yPx(0.632 * E);
+          html += `<line x1="${padL}" y1="${y63}" x2="${x1}" y2="${y63}" stroke="var(--data-3)" stroke-width="1" stroke-dasharray="2 3"/>`;
+          html += `<circle cx="${x1}" cy="${y63}" r="4" fill="var(--background)" stroke="var(--data-3)" stroke-width="2"/>`;
+          html += `<text x="${padL + 6}" y="${y63 - 5}" font-family="var(--font-label)" font-size="10" fill="var(--positive)">0,63 E</text>`;
+        } else {
+          html += `<line x1="${xPx(0)}" y1="${yE}" x2="${x1}" y2="${yZero}" stroke="var(--data-3)" stroke-width="1.8" stroke-dasharray="5 3"/>`;
+          html += `<circle cx="${x1}" cy="${yZero}" r="4" fill="var(--data-3)"/>`;
+          const y37 = yPx(0.368 * E);
+          html += `<line x1="${padL}" y1="${y37}" x2="${x1}" y2="${y37}" stroke="var(--data-3)" stroke-width="1" stroke-dasharray="2 3"/>`;
+          html += `<line x1="${x1}" y1="${y37}" x2="${x1}" y2="${yZero}" stroke="var(--data-3)" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+          html += `<circle cx="${x1}" cy="${y37}" r="4" fill="var(--background)" stroke="var(--data-3)" stroke-width="2"/>`;
+          html += `<text x="${padL + 6}" y="${y37 - 5}" font-family="var(--font-label)" font-size="10" fill="var(--positive)">0,37 E</text>`;
+        }
+      }
+
+      /* Tracé des courbes principales */
+      if (showUr) {
+        html += `<path d="${pathUr}" fill="none" stroke="var(--data-2)" stroke-width="2.2" stroke-linejoin="round"/>`;
+      }
+      html += `<path d="${pathUc}" fill="none" stroke="var(--data-1)" stroke-width="3" stroke-linejoin="round"/>`;
+
+      /* Étiquettes directes en fin de courbe */
+      const endUcY = yPx(mode === 'charge' ? E * (1 - Math.exp(-6)) : E * Math.exp(-6));
+      html += `<text x="${padL + W - 4}" y="${endUcY - 8}" text-anchor="end" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-1)">u_C(t)</text>`;
+      if (showUr) {
+        const endUrY = yPx(mode === 'charge' ? E * Math.exp(-6) : -E * Math.exp(-6));
+        html += `<text x="${padL + W - 4}" y="${mode === 'charge' ? endUrY - 8 : endUrY + 14}" text-anchor="end" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">u_R(t)</text>`;
+      }
+
+      /* Curseur interactif t */
+      const xCur = xPx(cursorTau);
+      const yCurUc = yPx(uc_t);
+      html += `<line x1="${xCur}" y1="${padT}" x2="${xCur}" y2="${padT + H}" stroke="var(--data-4)" stroke-width="1.6"/>`;
+      html += `<circle cx="${xCur}" cy="${yCurUc}" r="5.5" fill="var(--data-1)" stroke="var(--background)" stroke-width="2"/>`;
+      if (showUr) {
+        const yCurUr = yPx(ur_t);
+        html += `<circle cx="${xCur}" cy="${yCurUr}" r="5" fill="var(--data-2)" stroke="var(--background)" stroke-width="2"/>`;
+      }
+
+      svg.innerHTML = html;
+    }
+
+    /* =========================================================================
+       4. MOTEUR DE FLASHCARDS DYNAMIQUES
+       ========================================================================= */
+    function getFilteredCardIds() {
+      const f = appState.fc.filter;
+      const orderedCards = appState.fc.order
+        .map(function(id) { return FLASHCARDS.find(function(c) { return c.id === id; }); })
+        .filter(Boolean);
+
+      return orderedCards
+        .filter(function(card) {
+          if (f === 'all') return true;
+          if (f === 'review') return appState.fc.review.indexOf(card.id) !== -1;
+          return card.category === f;
+        })
+        .map(function(c) { return c.id; });
+    }
+
+    function renderKaTeXInElement(el) {
+      if (!el) return;
+      if (typeof window.renderMathInElement === 'function') {
+        try {
+          window.renderMathInElement(el, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '\\(', right: '\\)', display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (err) {
+          /* Fallback: raw math stays readable */
+        }
+      }
+    }
+
+    function renderFlashcards() {
+      const total = FLASHCARDS.length;
+      const masteredCount = appState.fc.mastered.length;
+      const reviewCount = appState.fc.review.length;
+      const pct = Math.round((masteredCount / total) * 100);
+
+      const statMastered = document.getElementById('fc-stat-mastered');
+      const statReview = document.getElementById('fc-stat-review');
+      const statStreak = document.getElementById('fc-stat-streak');
+      const statPct = document.getElementById('fc-stat-pct');
+      const progressBar = document.getElementById('fc-progress-bar');
+      const revBtnCount = document.getElementById('fc-review-count-btn');
+
+      if (statMastered) statMastered.textContent = `${masteredCount} / ${total}`;
+      if (statReview) statReview.textContent = `${reviewCount}`;
+      if (statStreak) statStreak.textContent = `${appState.fc.streak}`;
+      if (statPct) statPct.textContent = `${pct} %`;
+      if (progressBar) progressBar.style.width = `${pct}%`;
+      if (revBtnCount) revBtnCount.textContent = `${reviewCount}`;
+
+      /* Mettre à jour les boutons de filtre actifs */
+      const filterBtns = document.querySelectorAll('.fc-filter-btn');
+      filterBtns.forEach(function(btn) {
+        btn.classList.toggle('is-active', btn.dataset.cat === appState.fc.filter);
+      });
+
+      const activeIds = getFilteredCardIds();
+      const emptyState = document.getElementById('fc-empty-state');
+      const stageContainer = document.getElementById('fc-stage-container');
+      const deckGrid = document.getElementById('fc-deck-grid');
+
+      if (activeIds.length === 0) {
+        if (emptyState) emptyState.classList.remove('is-hidden');
+        if (stageContainer) stageContainer.classList.add('is-hidden');
+        if (deckGrid) deckGrid.innerHTML = '';
+        return;
+      }
+
+      if (emptyState) emptyState.classList.add('is-hidden');
+      if (stageContainer) stageContainer.classList.remove('is-hidden');
+
+      if (appState.fc.currentIdx >= activeIds.length) appState.fc.currentIdx = 0;
+      if (appState.fc.currentIdx < 0) appState.fc.currentIdx = activeIds.length - 1;
+
+      const currentId = activeIds[appState.fc.currentIdx];
+      const card = FLASHCARDS.find(function(c) { return c.id === currentId; });
+      if (!card) return;
+
+      const isMastered = appState.fc.mastered.indexOf(card.id) !== -1;
+      const isReview = appState.fc.review.indexOf(card.id) !== -1;
+
+      const catBadge = document.getElementById('fc-cat-badge');
+      const diffBadge = document.getElementById('fc-diff-badge');
+      const statusBadge = document.getElementById('fc-status-badge');
+      const counterEl = document.getElementById('fc-counter');
+      const qEl = document.getElementById('fc-question-text');
+      const hintBox = document.getElementById('fc-hint-box');
+      const ansBox = document.getElementById('fc-answer-box');
+      const ansText = document.getElementById('fc-answer-text');
+      const tipText = document.getElementById('fc-tip-text');
+      const flipBtn = document.getElementById('btn-fc-flip');
+      const hintBtn = document.getElementById('btn-fc-hint');
+      const cardSurface = document.getElementById('fc-card-surface');
+
+      if (catBadge) catBadge.textContent = card.categoryLabel;
+      if (diffBadge) diffBadge.textContent = card.difficulty;
+      if (statusBadge) {
+        if (isMastered) {
+          statusBadge.textContent = 'Maîtrisée';
+          statusBadge.className = 'tag-pine';
+        } else if (isReview) {
+          statusBadge.textContent = 'À revoir';
+          statusBadge.className = 'tag-brick';
+        } else {
+          statusBadge.className = 'is-hidden';
+        }
+      }
+
+      const idxDisplay = String(appState.fc.currentIdx + 1).padStart(2, '0');
+      const lenDisplay = String(activeIds.length).padStart(2, '0');
+      if (counterEl) counterEl.textContent = `Carte ${idxDisplay} / ${lenDisplay}`;
+
+      if (qEl) qEl.innerHTML = card.question;
+      if (hintBox) {
+        hintBox.innerHTML = `<strong>Indice :</strong> ${card.hint}`;
+        hintBox.classList.toggle('is-hidden', !fcHintOpen);
+      }
+      if (ansText) ansText.innerHTML = card.answer;
+      if (tipText) tipText.innerHTML = card.tip;
+      if (ansBox) ansBox.classList.toggle('is-hidden', !fcFlipped);
+
+      if (flipBtn) flipBtn.textContent = fcFlipped ? 'Masquer la réponse' : 'Voir la réponse';
+      if (hintBtn) hintBtn.textContent = fcHintOpen ? 'Masquer indice' : 'Indice';
+      if (cardSurface) cardSurface.classList.toggle('is-flipped', fcFlipped);
+
+      /* Rendu KaTeX sur la carte */
+      renderKaTeXInElement(cardSurface);
+
+      /* Grille d'accès rapide */
+      if (deckGrid) {
+        deckGrid.innerHTML = activeIds.map(function(id, idx) {
+          const item = FLASHCARDS.find(function(c) { return c.id === id; });
+          const num = String(idx + 1).padStart(2, '0');
+          let dotClass = '';
+          if (appState.fc.mastered.indexOf(id) !== -1) dotClass = 'status-mastered';
+          else if (appState.fc.review.indexOf(id) !== -1) dotClass = 'status-review';
+          const currentCls = idx === appState.fc.currentIdx ? 'is-current' : '';
+          return `<button type="button" class="fc-mini-tile ${currentCls}" onclick="jumpToFcCard(${idx})">
+            <span style="display: flex; align-items: center; gap: var(--space-xs); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+              <span class="index-num">${num}</span>
+              <span style="overflow: hidden; text-overflow: ellipsis;">${item ? item.categoryLabel : ''}</span>
+            </span>
+            <span class="fc-status-dot ${dotClass}" aria-hidden="true"></span>
+          </button>`;
+        }).join('');
+      }
+    }
+
+    function setFcFilter(cat) {
+      appState.fc.filter = cat;
+      appState.fc.currentIdx = 0;
+      fcFlipped = false;
+      fcHintOpen = false;
+      renderFlashcards();
+      persistState();
+    }
+
+    function flipFcCard() {
+      fcFlipped = !fcFlipped;
+      renderFlashcards();
+    }
+
+    function toggleFcHint() {
+      fcHintOpen = !fcHintOpen;
+      renderFlashcards();
+    }
+
+    function prevFcCard() {
+      const activeIds = getFilteredCardIds();
+      if (activeIds.length === 0) return;
+      appState.fc.currentIdx = (appState.fc.currentIdx - 1 + activeIds.length) % activeIds.length;
+      fcFlipped = false;
+      fcHintOpen = false;
+      renderFlashcards();
+      persistState();
+    }
+
+    function nextFcCard() {
+      const activeIds = getFilteredCardIds();
+      if (activeIds.length === 0) return;
+      appState.fc.currentIdx = (appState.fc.currentIdx + 1) % activeIds.length;
+      fcFlipped = false;
+      fcHintOpen = false;
+      renderFlashcards();
+      persistState();
+    }
+
+    function jumpToFcCard(idx) {
+      appState.fc.currentIdx = idx;
+      fcFlipped = false;
+      fcHintOpen = false;
+      renderFlashcards();
+      persistState();
+    }
+
+    function markFcCard(status) {
+      const activeIds = getFilteredCardIds();
+      if (activeIds.length === 0) return;
+      const cardId = activeIds[appState.fc.currentIdx];
+
+      appState.fc.mastered = appState.fc.mastered.filter(function(id) { return id !== cardId; });
+      appState.fc.review = appState.fc.review.filter(function(id) { return id !== cardId; });
+
+      if (status === 'mastered') {
+        appState.fc.mastered.push(cardId);
+        appState.fc.streak += 1;
+      } else if (status === 'review') {
+        appState.fc.review.push(cardId);
+        appState.fc.streak = 0;
+      }
+
+      /* Avancer automatiquement à la carte suivante */
+      const updatedIds = getFilteredCardIds();
+      if (updatedIds.length > 0) {
+        if (appState.fc.filter === 'review' && status === 'mastered') {
+          if (appState.fc.currentIdx >= updatedIds.length) appState.fc.currentIdx = 0;
+        } else {
+          appState.fc.currentIdx = (appState.fc.currentIdx + 1) % updatedIds.length;
+        }
+      }
+      fcFlipped = false;
+      fcHintOpen = false;
+      renderFlashcards();
+      persistState();
+    }
+
+    function shuffleFcDeck() {
+      const arr = appState.fc.order.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+      appState.fc.order = arr;
+      appState.fc.currentIdx = 0;
+      fcFlipped = false;
+      fcHintOpen = false;
+      renderFlashcards();
+      persistState();
+    }
+
+    function resetFcProgress(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Confirmer la remise à zéro';
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'Réinitialiser';
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'Réinitialiser';
+      }
+      appState.fc = JSON.parse(JSON.stringify(DEFAULT_STATE.fc));
+      fcFlipped = false;
+      fcHintOpen = false;
+      renderFlashcards();
+      persistState();
+    }
+
+    /* =========================================================================
+       5. RÉVÉLATION AU SCROLL & RACCOURCIS CLAVIER
+       ========================================================================= */
+    function initScrollReveals() {
+      const sections = document.querySelectorAll('.reveal-section');
+      if (!('IntersectionObserver' in window)) return;
+
+      sections.forEach(function(sec) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top > window.innerHeight * 0.95) {
+          sec.classList.add('is-pending');
+        }
+      });
+
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('is-pending');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      sections.forEach(function(sec) {
+        observer.observe(sec);
+      });
+    }
+
+    function initKeyboardShortcuts() {
+      document.addEventListener('keydown', function(e) {
+        const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+        if (e.code === 'Space' && e.target.tagName !== 'BUTTON') {
+          const fcSection = document.getElementById('sec-flashcards');
+          if (fcSection) {
+            const rect = fcSection.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+              e.preventDefault();
+              flipFcCard();
+            }
+          }
+        } else if (e.key === 'ArrowRight') {
+          const fcSection = document.getElementById('sec-flashcards');
+          if (fcSection) {
+            const rect = fcSection.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+              nextFcCard();
+            }
+          }
+        } else if (e.key === 'ArrowLeft') {
+          const fcSection = document.getElementById('sec-flashcards');
+          if (fcSection) {
+            const rect = fcSection.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+              prevFcCard();
+            }
+          }
+        }
+      });
+    }
+
+    /* =========================================================================
+       6. INITIALISATION GLOBALE
+       ========================================================================= */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            mergeSavedState(saved);
+          }
+        } catch (err) {
+          appState = cloneDefaultState();
+        }
+      }
+
+      syncSimInputsToUI();
+      renderSimulator();
+      renderFlashcards();
+      initScrollReveals();
+      initKeyboardShortcuts();
+
+      /* Rendre les formules KaTeX sur toute la page */
+      renderKaTeXInElement(document.body);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      /* Petit délai pour laisser les scripts KaTeX defer terminer si nécessaire */
+      if (typeof window.renderMathInElement === 'function') {
+        initApp();
+      } else {
+        window.addEventListener('load', initApp, { once: true });
+      }
+    });
+  </script>
+
+<!-- NAV-FLOTTANTE:début -->
+<style>
+  .nvf-btn{position:fixed;z-index:2147483000;display:inline-flex;align-items:center;justify-content:center;
+    border:0;cursor:pointer;text-decoration:none;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:#1e293b;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.28);
+    transition:transform .2s ease,opacity .25s ease,background-color .2s ease,visibility .25s}
+  .nvf-btn:hover{background:#0f172a;transform:translateY(-2px)}
+  .nvf-btn:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+  .nvf-btn svg{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .nvf-home{left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));
+    gap:8px;height:46px;padding:0 18px 0 14px;border-radius:999px;font-size:14px;font-weight:600;line-height:1}
+  .nvf-top{right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));
+    width:48px;height:48px;border-radius:50%;opacity:0;visibility:hidden;transform:translateY(12px)}
+  .nvf-top.nvf-show{opacity:1;visibility:visible;transform:translateY(0)}
+  .nvf-top.nvf-show:hover{transform:translateY(-2px)}
+  @media (max-width:480px){.nvf-home span{display:none}.nvf-home{width:46px;padding:0}}
+  @media print{.nvf-btn{display:none!important}}
+  @media (prefers-reduced-motion:reduce){.nvf-btn{transition:none}}
+</style>
+<a class="nvf-btn nvf-home" href="page_cours.html" aria-label="Retour à l’accueil" title="Retour à l’accueil">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
+  <span>Les cours</span>
+</a>
+<button type="button" class="nvf-btn nvf-top" id="nvfTop" aria-label="Remonter en haut de la page" title="Haut de page">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+<script>
+(function(){
+  var b=document.getElementById('nvfTop');if(!b)return;
+  var seuil=300,tick=false;
+  function maj(){
+    var y=window.pageYOffset||document.documentElement.scrollTop||0;
+    b.classList.toggle('nvf-show',y>seuil);tick=false;
+  }
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(maj);}},{passive:true});
+  b.addEventListener('click',function(){
+    var reduit=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:0,behavior:reduit?'auto':'smooth'});
+  });
+  maj();
+})();
+</script>
+<!-- NAV-FLOTTANTE:fin -->
+</body>
+</html>
